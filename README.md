@@ -6,7 +6,7 @@ An original, free browser course on chemical signalling, behaviour and evidence-
 
 ## Current coverage
 
-The entire 15-chapter, 60-lesson curriculum from [issue #1](https://github.com/snowch/human-biochemistry-lab/issues/1) is scaffolded. Chapter 1, **Chemical communication**, has four available lessons; the other 14 chapters and 56 lesson routes are clearly labelled planned and contain no lesson material. Only available lessons count toward reading progress. This is an educational draft, not medical advice. An independent Codex agent performs AI-assisted scientific editorial review; the course has not received qualified human scientific or medical approval.
+The entire 15-chapter, 60-lesson curriculum from [issue #1](https://github.com/snowch/human-biochemistry-lab/issues/1) is scaffolded. Chapters 1–2, **Chemical communication** and **Biological regulation**, have eight available lessons; the other 13 chapters and 52 lesson routes are clearly labelled planned and contain no lesson material. Only available lessons count toward reading progress. This is an educational draft, not medical advice. An independent Codex agent performs AI-assisted scientific editorial review; the course has not received qualified human scientific or medical approval.
 
 ## Development
 
@@ -29,4 +29,4 @@ See [content and evidence schema](docs/content.md), [design and attribution](doc
 
 ## Privacy and limitations
 
-Reading progress may be kept on this browser. No telemetry, accounts, external tracking, health measurements or individual predictions are used in this slice. The receptor model is explicitly abstract; values have no clinical meaning. External reading requires internet access. The optional offline download is confined to this application.
+Reading progress may be kept on this browser. No telemetry, accounts, external tracking, health measurements or individual predictions are used in this slice. The receptor and feedback models are explicitly abstract; their values have no clinical meaning. External reading requires internet access. The optional offline download is confined to this application.

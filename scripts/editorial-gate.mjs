@@ -18,6 +18,8 @@ export const reviewSourcePaths = Object.freeze([
   'src/communication-diagram.svg',
   'src/receptor-lab.js',
   'src/receptor-model.mjs',
+  'src/feedback-model.mjs',
+  'src/feedback-lab.js',
 ]);
 
 export async function readReviewSources(rootDir = defaultRoot) {

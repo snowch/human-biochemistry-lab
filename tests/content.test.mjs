@@ -42,7 +42,36 @@ test('full curriculum has exactly 15 consecutive chapters, each with four lesson
   assert.deepEqual(chapters.map(chapter=>chapter.number).sort((a,b)=>a-b),Array.from({length:15},(_,index)=>index+1));
   assert.equal(chapters.reduce((sum,chapter)=>sum+chapter.lessons.length,0),60);
   assert(chapters.every(chapter => ['planned','published'].includes(chapter.status)));
+  const published=chapters.filter(chapter=>chapter.status==='published');
+  const planned=chapters.filter(chapter=>chapter.status==='planned');
+  assert.equal(published.length,2);
+  assert.equal(published.reduce((sum,chapter)=>sum+chapter.lessons.length,0),8);
+  assert.equal(planned.length,13);
+  assert.equal(planned.reduce((sum,chapter)=>sum+chapter.lessons.length,0),52);
   assert.deepEqual(validateContent(chapters,evidence),[]);
+});
+
+test('published lessons accept the receptor and feedback typed labs only with a nonempty prompt', async () => {
+  const {chapters,evidence}=await readContent();
+  const receptor=chapters.find(chapter=>chapter.number===1).lessons;
+  const feedback=chapters.find(chapter=>chapter.number===2).lessons;
+  assert(receptor.every(lesson=>lesson.lab.kind==='receptor'));
+  assert(feedback.every(lesson=>lesson.lab.kind==='feedback'));
+  assert.deepEqual(validateContent(chapters,evidence),[]);
+  const lesson=feedback[0];
+  for (const invalid of [
+    {kind:'unknown',prompt:'Fixture prompt'},
+    {kind:'Feedback',prompt:'Fixture prompt'},
+    {kind:'feedback',prompt:'   '},
+    {kind:'feedback'},
+    {kind:'feedback',prompt:'Fixture prompt',unexpected:true},
+    {prompt:'Fixture prompt'},
+    null,
+    [],
+  ]) {
+    lesson.lab=invalid;
+    includesError(validateContent(chapters,evidence),/invalid lab/);
+  }
 });
 
 test('explicit planned metadata is valid, unknown or absent status is not', async () => {

@@ -250,5 +250,185 @@
     "limitations": "How other factors affect heart rate section. Heart rate alone cannot identify a specific hormonal change. No heart-rate thresholds, medication advice or personal interpretation supplied.",
     "dateChecked": "2026-12-06",
     "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
+  },
+  {
+    "id": "cc5-dynamic-stability",
+    "lessonId": "homeostasis",
+    "claim": "Homeostasis is dynamic regulation for relative internal stability within workable ranges; multiple regulatory mechanisms can interact.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Homeostasis: The Underappreciated and Far Too Often Ignored Central Organizing Principle of Physiology",
+      "authors": "George E. Billman",
+      "year": 2020,
+      "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2020.00200/full"
+    },
+    "design": "Peer-reviewed narrative and historical review",
+    "population": "General physiology; no single study sample",
+    "outcomeType": "Homeostatic regulation concept",
+    "limitations": "Homeostasis: a Definition and Feedback Regulation sections. A conceptual overview, not a clinical definition of safe ranges or a quantitative individual prediction. The lab implements one isolated feedback loop, omitting other processes.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
+  },
+  {
+    "id": "cc5-temperature",
+    "lessonId": "homeostasis",
+    "claim": "Nervous-system temperature regulation can promote skin blood flow and sweating when heat loss is required; sweat evaporation contributes to heat loss.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Anatomy and Physiology 2e, 1.5 Homeostasis",
+      "authors": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix",
+      "year": 2022,
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-5-homeostasis"
+    },
+    "design": "Introductory human physiology textbook",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Temperature regulation mechanism",
+    "limitations": "Negative Feedback section, specifically paragraphs on temperature regulation. Only the qualitative heat-loss mechanism is used, not the numerical temperature set point, textbook glucose example or recommendations to change body temperature.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
+  },
+  {
+    "id": "cc6-negative-loop",
+    "lessonId": "negative-feedback",
+    "claim": "In negative feedback, information about the regulated variable influences effectors so that their response counteracts deviations; feedback is a closed loop.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Homeostasis: The Underappreciated and Far Too Often Ignored Central Organizing Principle of Physiology",
+      "authors": "George E. Billman",
+      "year": 2020,
+      "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2020.00200/full"
+    },
+    "design": "Peer-reviewed narrative and historical review",
+    "population": "General physiology; no single study sample",
+    "outcomeType": "Control and regulation mechanism",
+    "limitations": "Feedback Regulation section and explanatory text around Figure 5. A simplified feedback concept, not a claim that every physiological process follows a single fixed-reference controller or that any particular strength is beneficial.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
+  },
+  {
+    "id": "cc6-thyroid-feedback",
+    "lessonId": "negative-feedback",
+    "claim": "Hypothalamic signals stimulate pituitary TSH secretion, TSH stimulates thyroid hormone release, and thyroid hormones exert inhibitory feedback on hypothalamic and pituitary signals.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Physiology of the Hypothalamic-Pituitary-Thyroid Axis (Endotext)",
+      "authors": "Stefano Mariotti and Paolo Beck-Peccoz",
+      "year": 2021,
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK278958/"
+    },
+    "design": "Specialist endocrine reference review",
+    "population": "General human physiology; no single study sample; also discusses animal and molecular studies",
+    "outcomeType": "Hypothalamic-pituitary-thyroid signalling mechanism",
+    "limitations": "Abstract, explanation of Figure 10, and Summary of the Main Steps Involved in the HPT Axis. Other regulators contribute; the toy model is not a thyroid model or a test-interpretation guide.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
+  },
+  {
+    "id": "cc7-signal-timing",
+    "lessonId": "delays-and-changing-baselines",
+    "claim": "Circulating hormones differ in the time over which they persist and are cleared, so concentration at an observation time depends in part on earlier events.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Endocrinology: An Integrated Approach, chapter 1: Principles of endocrinology",
+      "authors": "Stephen Nussey and Saffron Whitehead",
+      "year": 2001,
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK20/?report=reader"
+    },
+    "design": "Endocrinology textbook",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Hormone transport and clearance",
+    "limitations": "Transport of hormones in the circulation and their half-lives section. General timing principle only; the fictional feedback delay does not correspond to clearance of a specific hormone or a measured duration.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
+  },
+  {
+    "id": "cc7-circadian",
+    "lessonId": "delays-and-changing-baselines",
+    "claim": "Biological clocks are involved in daily rhythmic changes in human hormone release and body temperature, and their timing can be influenced by environmental and behavioural factors.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Circadian Rhythms",
+      "authors": "National Institute of General Medical Sciences",
+      "year": 2023,
+      "url": "https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms"
+    },
+    "design": "Public scientific educational overview",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Circadian physiological variation",
+    "limitations": "What Are Circadian Rhythms? and What Scientists Know About How Circadian Rhythms Are Controlled. Content reviewed September 2023; web page updated May 20, 2025. No circadian phase or hormone prediction for an individual.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
+  },
+  {
+    "id": "cc7-tsh-rhythm",
+    "lessonId": "delays-and-changing-baselines",
+    "claim": "TSH secretion in humans has pulsatile and daily variation.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Physiology of the Hypothalamic-Pituitary-Thyroid Axis (Endotext)",
+      "authors": "Stefano Mariotti and Paolo Beck-Peccoz",
+      "year": 2021,
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK278958/"
+    },
+    "design": "Specialist endocrine reference review",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Endocrine secretion pattern",
+    "limitations": "Physiological Regulation of TSH Secretion in Humans, paragraphs on pulsatile secretion and circadian variation (references 288–293). No sample times, quantitative concentrations, clinical interpretation or sleep intervention advice represented.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
+  },
+  {
+    "id": "cc7-regulatory-range",
+    "lessonId": "delays-and-changing-baselines",
+    "claim": "The operational conditions of some regulated variables can change through higher levels of control; multiple feedback systems interact.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Homeostasis: The Underappreciated and Far Too Often Ignored Central Organizing Principle of Physiology",
+      "authors": "George E. Billman",
+      "year": 2020,
+      "url": "https://www.frontiersin.org/journals/physiology/articles/10.3389/fphys.2020.00200/full"
+    },
+    "design": "Peer-reviewed narrative and historical review",
+    "population": "General physiology; no single study sample",
+    "outcomeType": "Physiological regulation concept",
+    "limitations": "Feedback Regulation section discussing adjustment of operational range. The model's imposed reference step is an illustration only; a measured daily fluctuation does not demonstrate a changed biological set point.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
+  },
+  {
+    "id": "cc8-pulse-recovery",
+    "lessonId": "adaptation-and-recovery",
+    "claim": "Heart rate may rise with physical activity and does not necessarily return to a resting rate immediately when activity stops.",
+    "category": "supported finding",
+    "source": {
+      "title": "All About Heart Rate",
+      "authors": "American Heart Association",
+      "year": 2024,
+      "url": "https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse"
+    },
+    "design": "Public educational summary",
+    "population": "General adult health; no single study sample",
+    "outcomeType": "Associated physiological indicator",
+    "limitations": "Heart rate, blood pressure and exercise section. Heart rate is not a direct measurement of hormones, nor a sufficient assessment of general recovery. No personal measurement, exercise prescription, thresholds or clinical interpretation requested.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
+  },
+  {
+    "id": "cc8-clock-adjustment",
+    "lessonId": "adaptation-and-recovery",
+    "claim": "After time-zone travel, biological rhythms can become temporarily out of alignment and can re-synchronise to local environmental cues; chronic or recurrent disruptions may prevent full adjustment.",
+    "category": "supported finding",
+    "source": {
+      "title": "Circadian disruption: What do we actually mean?",
+      "authors": "Céline Vetter",
+      "year": 2018,
+      "url": "https://stacks.cdc.gov/view/cdc/78374"
+    },
+    "design": "Peer-reviewed narrative review",
+    "population": "Human-focused review of experimental and observational studies; also discusses other species",
+    "outcomeType": "Circadian timing and adaptation",
+    "limitations": "Abstract and discussion of terminology around adaptation and disruption; full author manuscript available as PDF at linked CDC Stacks record. Published online 2018. A subjective report cannot establish internal phase or complete re-synchronisation, and the lab does not model a biological clock.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   }
 ]

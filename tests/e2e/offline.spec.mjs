@@ -24,8 +24,10 @@ test('explicit offline save, cold lesson load, failed retry, and scoped removal'
   await expect(cold.locator('main')).toBeVisible();
   await expect(cold.locator('[data-receptor-lab]')).toBeVisible();
   await cold.goto('chapters/biological-regulation/');
-  await expect(cold.locator('main')).toContainText(/planned/i);
+  await expect(cold.locator('main')).toContainText(/available/i);
   await cold.goto('lessons/homeostasis/');
+  await expect(cold.locator('[data-feedback-lab]')).toBeVisible();
+  await cold.goto('lessons/what-a-biomarker-measures/');
   await expect(cold.locator('main')).toContainText(/planned/i);
   await expect(cold.locator('#mark-read')).toHaveCount(0);
   await cold.locator('#offline > summary').click();
