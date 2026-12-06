@@ -1,0 +1,24 @@
+{
+  "id": "mood-and-emotion",
+  "number": 7,
+  "title": "Mood and emotion",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "serotonin-beyond-the-happiness-myth",
+      "title": "Serotonin beyond the happiness myth"
+    },
+    {
+      "id": "gaba-and-glutamate",
+      "title": "GABA and glutamate"
+    },
+    {
+      "id": "appraisal-and-regulation",
+      "title": "Appraisal and regulation"
+    },
+    {
+      "id": "why-mood-cannot-be-read-from-one-chemical",
+      "title": "Why mood cannot be read from one chemical"
+    }
+  ]
+}

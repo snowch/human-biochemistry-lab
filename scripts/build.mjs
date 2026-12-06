@@ -7,6 +7,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createOfflineManifest } from './offline-manifest.mjs';
 import { validateReports } from './editorial-gate.mjs';
+import { validateContent } from './validate-content.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = resolve(root, 'dist');
@@ -16,16 +17,21 @@ const chapterFiles = (await readdir(resolve(root, 'content')))
 const chapters = (await Promise.all(chapterFiles.map(name => readJSON('content/' + name))))
   .sort((a, b) => a.number - b.number);
 const entries = await readJSON('content/evidence.json');
+const schemaErrors = validateContent(chapters, entries);
+if (schemaErrors.length) throw new Error(schemaErrors.join('\n'));
+const publishedChapters = chapters.filter(chapter => chapter.status === 'published');
 const editorialErrors = await validateReports(chapters, entries, { rootDir: root });
 if (editorialErrors.length) throw new Error(editorialErrors.join('\n'));
-const reviews = new Map(await Promise.all(chapters.map(async chapter => [chapter.id, await readJSON('content/reviews/' + chapter.id + '.json')])));
+const reviews = new Map(await Promise.all(publishedChapters.map(async chapter => [chapter.id, await readJSON('content/reviews/' + chapter.id + '.json')])));
 const evidenceById = new Map(entries.map(entry => [entry.id, entry]));
 const lessons = chapters.flatMap(chapter => chapter.lessons.map((lesson, index) => ({
   ...lesson,
   chapter,
   number: chapter.number + '.' + (index + 1),
 })));
-if (lessons.length === 0) throw new Error('No lessons to build');
+const publishedLessons = lessons.filter(lesson => lesson.chapter.status === 'published');
+const plannedLessons = lessons.filter(lesson => lesson.chapter.status === 'planned');
+if (publishedLessons.length === 0) throw new Error('No published lessons to build');
 for (const lesson of lessons) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(lesson.id)) throw new Error('Invalid lesson ID: ' + lesson.id);
 }
@@ -39,6 +45,9 @@ const externalURL = value => {
   return esc(url.href);
 };
 const href = (base, lesson) => base + 'lessons/' + lesson.id + '/';
+const chapterHref = (base, chapter) => base + 'chapters/' + chapter.id + '/';
+const statusText = status => status === 'published' ? 'Available' : 'Planned';
+const statusBadge = status => '<span class="status-badge" data-status="' + esc(status) + '">' + statusText(status) + '</span>';
 const paragraphs = values => values.map(value => '<p>' + esc(value) + '</p>').join('\n');
 const sourceLink = (id, lesson) => {
   const entry = evidenceById.get(id);
@@ -46,20 +55,20 @@ const sourceLink = (id, lesson) => {
   return '<a class="citation" href="#evidence-' + esc(id) + '">Evidence ' + (lesson.evidence.indexOf(id) + 1) + '</a>';
 };
 const lessonSearch = lesson => [lesson.number, lesson.title, lesson.question, lesson.outcome,
-  lesson.chapter.title, ...lesson.definitions.map(d => d.term)].join(' ');
+  lesson.chapter.title, statusText(lesson.chapter.status), ...(lesson.definitions ?? []).map(d => d.term)].join(' ');
 const lessonRows = (base, chapter, currentId = '') => chapter.lessons.map(lesson => {
   const full = lessons.find(item => item.id === lesson.id);
-  return `<li data-search-item data-search-text="${esc(lessonSearch(full))}">
+  return `<li data-search-item data-status="${esc(chapter.status)}" data-search-text="${esc(lessonSearch(full))}">
     <a class="lesson-row" data-lesson-link="${esc(full.id)}" href="${href(base, full)}"${full.id === currentId ? ' aria-current="page"' : ''}>
       <span class="lesson-number">${esc(full.number)}</span>
       <span>${esc(full.title)}</span>
-      <span class="read-indicator" data-read-indicator="${esc(full.id)}" hidden>Read</span>
-      ${currentId ? '' : '<span class="row-arrow" aria-hidden="true">→</span>'}
+      ${chapter.status === 'published' ? `<span class="read-indicator" data-read-indicator="${esc(full.id)}" hidden>Read</span>` : ''}
+      <span class="row-arrow" aria-hidden="true">→</span>
     </a>
   </li>`;
 }).join('\n');
 
-const offline = `<details id="offline" class="offline"><summary>Offline access <span id="offline-badge"></span></summary><p id="offline-status" role="status" aria-live="polite">Offline access requires JavaScript and a supported browser.</p><progress id="offline-progress" hidden></progress><p class="actions"><button type="button" id="offline-save" disabled>Save offline copy</button> <button type="button" id="offline-check" disabled>Check for updates</button> <button type="button" id="offline-remove" disabled>Remove offline copy</button> <button type="button" id="offline-reload" hidden>Reload saved course</button></p><small>Core lessons and assets only. Research links require internet. Removing this copy does not clear reading progress.</small></details>`;
+const offline = `<details id="offline" class="offline"><summary>Offline access <span id="offline-badge"></span></summary><p id="offline-status" role="status" aria-live="polite">Offline access requires JavaScript and a supported browser.</p><progress id="offline-progress" hidden></progress><p class="actions"><button type="button" id="offline-save" disabled>Save offline copy</button> <button type="button" id="offline-check" disabled>Check for updates</button> <button type="button" id="offline-remove" disabled>Remove offline copy</button> <button type="button" id="offline-reload" hidden>Reload saved course</button></p><small>Course pages, available lessons and assets only. Research links require internet. Removing this copy does not clear reading progress.</small></details>`;
 
 const header = base => `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -72,24 +81,25 @@ const header = base => `<a class="skip" href="#main">Skip to content</a>
     </nav>
   </div>
 </header>`;
-const footer = base => `<footer class="site-footer">
+const footer = (base, reviewed) => `<footer class="site-footer">
   <div>${offline}</div>
   <div class="foot-links"><a href="${base}">Course home</a> <a href="https://github.com/snowch/human-biochemistry-lab">Source on GitHub</a> <a href="https://snowch.github.io/labs/">Discover other labs</a></div>
-  <p>Educational draft · AI-assisted scientific editorial review · No qualified human scientific or medical approval.</p>
+  <p>Educational project${reviewed ? ' · Available lessons have AI-assisted scientific editorial review' : ''} · No qualified human scientific or medical approval.</p>
 </footer>`;
 
-function layout({ base, title, description, main, lesson }) {
+function layout({ base, title, description, main, lesson, reviewed = false }) {
+  const published = lesson?.chapter.status === 'published';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(description)}"><meta name="course-version" content="{{OFFLINE_VERSION}}">
 <title>${esc(title)} · Human Biochemistry Lab</title>
-<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}assets/site.css">${lesson ? `<link rel="stylesheet" href="${base}assets/receptor-lab.css">` : ''}
-<script type="module" src="${base}assets/site.js"></script><script type="module" src="${base}assets/offline.js"></script>${lesson?.lab.kind === 'receptor' ? `<script type="module" src="${base}assets/receptor-lab.js"></script>` : ''}
+<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}assets/site.css">${published ? `<link rel="stylesheet" href="${base}assets/receptor-lab.css">` : ''}
+<script type="module" src="${base}assets/site.js"></script><script type="module" src="${base}assets/offline.js"></script>${published && lesson.lab.kind === 'receptor' ? `<script type="module" src="${base}assets/receptor-lab.js"></script>` : ''}
 </head>
-<body data-base="${base}" data-lesson-ids="${esc(lessons.map(l => l.id).join(' '))}"${lesson ? ` data-current-lesson="${esc(lesson.id)}"` : ''}>
+<body data-base="${base}" data-lesson-ids="${esc(publishedLessons.map(l => l.id).join(' '))}"${published ? ` data-current-lesson="${esc(lesson.id)}"` : ''}>
 ${header(base)}
 ${main}
-${footer(base)}
+${footer(base, reviewed || published)}
 </body></html>\n`;
 }
 
@@ -103,24 +113,24 @@ const heroDiagram = `<figure class="hero-diagram">
 
 const homeMain = `<main id="main" tabindex="-1">
   <section class="hero wrap">
-    <div><p class="eyebrow">Free interactive course · Chapter 1 preview</p>
+    <div><p class="eyebrow">Free interactive course · In development</p>
       <h1>How your chemistry influences you, and how you influence it.</h1>
       <p class="lede">Explore the chemical messages that help regulate your body and brain. Learn to tell a plausible explanation from an outcome that was actually measured.</p>
-      <div class="actions hero-actions"><a class="button primary" href="${href('./', lessons[0])}" data-start-resume>Start the course →</a><a class="button secondary" href="#course">Explore lessons</a></div>
+      <div class="actions hero-actions"><a class="button primary" href="${href('./', publishedLessons[0])}" data-start-resume>Start the course →</a><a class="button secondary" href="#course">Explore lessons</a></div>
       <p class="small">No biology background or coding needed · 8–15 minutes per lesson · No accounts</p>
     </div>${heroDiagram}
   </section>
   <section class="wrap method-row" aria-label="Learning approach"><strong>Learn by doing</strong><ol><li>Predict</li><li>Explore</li><li>Interpret</li><li>Check</li></ol></section>
   <section id="course" class="wrap section">
-    <div class="section-heading"><p class="eyebrow">Course contents</p><h2>Start with chemical communication</h2><p>The course preview includes ${lessons.length} available lessons across ${chapters.length} chapter${chapters.length === 1 ? '' : 's'}. The wider curriculum is in development; only published lessons appear below.</p></div>
+    <div class="section-heading"><p class="eyebrow">Course contents</p><h2>Explore the full curriculum</h2><p>${chapters.length} chapters · ${lessons.length} lesson titles · ${publishedLessons.length} available · ${plannedLessons.length} planned. Start with an available lesson; planned chapters list the intended topics but have no lesson content yet.</p></div>
     <div class="progress-box" data-js-only hidden>
-      <div><strong>Reading progress</strong><p id="progress-label" role="status">0 of ${lessons.length} marked as read</p><p class="small">Reading completion is not a mastery score. This browser stores only lesson IDs and your last visited lesson.</p></div>
-      <progress id="reading-progress" value="0" max="${lessons.length}" aria-labelledby="progress-label"></progress>
+      <div><strong>Reading progress</strong><p id="progress-label" role="status">0 of ${publishedLessons.length} marked as read</p><p class="small">Reading completion counts available lessons only; it is not a mastery score. This browser stores only lesson IDs and your last visited lesson.</p></div>
+      <progress id="reading-progress" value="0" max="${publishedLessons.length}" aria-labelledby="progress-label"></progress>
       <div class="actions"><button id="export-progress">Export reading progress</button><button id="reset-progress">Clear reading progress</button></div>
       <p class="small" data-progress-storage role="status"></p>
     </div>
     <div data-search-scope>${search('home-search')}
-    <div class="chapter-grid">${chapters.map(chapter => `<article class="chapter-card" data-search-group><div class="chapter-heading"><span class="eyebrow">Chapter ${chapter.number} · ${chapter.lessons.length} lessons</span><h3>${esc(chapter.title)}</h3><p>${esc(chapter.description)}</p></div><ol class="lesson-list">${lessonRows('./', chapter)}</ol></article>`).join('\n')}</div></div>
+    <div class="chapter-grid">${chapters.map(chapter => `<article class="chapter-card" data-search-group><div class="chapter-heading"><div class="chapter-meta"><span class="eyebrow">Chapter ${chapter.number} · ${chapter.lessons.length} lessons</span>${statusBadge(chapter.status)}</div><h3><a href="${chapterHref('./', chapter)}" data-chapter-link="${esc(chapter.id)}">${esc(chapter.title)}</a></h3>${chapter.status === 'published' ? `<p>${esc(chapter.description)}</p>` : '<p class="small">Outline only · Lessons coming soon</p>'}</div><ol class="lesson-list">${lessonRows('./', chapter)}</ol></article>`).join('\n')}</div></div>
   </section>
   <section id="method" class="wrap section notes-grid">
     <article><h2>How to read the evidence</h2><p>Each lesson distinguishes established mechanisms, supported findings, mixed or limited evidence, and hypotheses or illustrations. These are editorial descriptions, not clinical GRADE ratings. Claim-linked research notes identify what a source supports and what it cannot establish. Each published chapter has an independent AI-assisted scientific editorial review. <a href="https://github.com/snowch/human-biochemistry-lab/blob/main/docs/editorial.md">Read the review protocol</a> (external).</p><p>A mathematical model helps you explore an idea. It is not a measurement of your body or a forecast of your own response. An increase in a reported feeling does not by itself show a change in a particular chemical.</p></article>
@@ -129,11 +139,11 @@ const homeMain = `<main id="main" tabindex="-1">
   </section>
 </main>`;
 
-function sidebar(base, lesson) {
+function sidebar(base, chapterId, lessonId = '') {
   return `<aside class="sidebar"><details id="contents-panel" open>
-    <summary>Chapter contents</summary>
+    <summary>Course contents</summary>
     <nav aria-label="Course contents" data-search-scope>${search('lesson-search')}
-    ${chapters.map(chapter => `<section class="side-chapter" data-search-group><h2><span>Chapter ${chapter.number}</span>${esc(chapter.title)}</h2><ol class="lesson-list">${lessonRows(base, chapter, lesson.id)}</ol></section>`).join('\n')}
+    ${chapters.map(chapter => `<details class="side-chapter" data-search-group${chapter.id === chapterId || chapter.status === 'published' ? ' open' : ''}><summary><span class="side-chapter-title"><span class="small">Chapter ${chapter.number}</span>${esc(chapter.title)} ${statusBadge(chapter.status)}</span></summary><a class="outline-link" href="${chapterHref(base, chapter)}" data-chapter-link="${esc(chapter.id)}"${chapter.id === chapterId && !lessonId ? ' aria-current="page"' : ''}>Chapter outline →</a><ol class="lesson-list">${lessonRows(base, chapter, lessonId)}</ol></details>`).join('\n')}
     <a class="small" href="${base}#method">How to read the evidence</a>
     </nav>
   </details></aside>`;
@@ -195,12 +205,12 @@ function independentCheck(lesson) {
 }
 function lessonMain(lesson, index) {
   const base = '../../';
-  const prev = lessons[index - 1];
-  const next = lessons[index + 1];
+  const prev = publishedLessons[index - 1];
+  const next = publishedLessons[index + 1];
   return `<div class="lesson-layout">
-  ${sidebar(base, lesson)}
+  ${sidebar(base, lesson.chapter.id, lesson.id)}
   <main id="main" tabindex="-1" class="lesson-main">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${base}">Course</a><span aria-hidden="true">›</span><a href="${base}#course">${esc(lesson.chapter.title)}</a><span aria-hidden="true">›</span><span>Lesson ${esc(lesson.number)}</span></nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${base}">Course</a><span aria-hidden="true">›</span><a href="${chapterHref(base, lesson.chapter)}">${esc(lesson.chapter.title)}</a><span aria-hidden="true">›</span><span>Lesson ${esc(lesson.number)}</span></nav>
     <p class="eyebrow">Lesson ${esc(lesson.number)} · Educational draft</p>
     <h1>${esc(lesson.title)}</h1>
     <p class="lesson-question">${esc(lesson.question)}</p>
@@ -228,6 +238,35 @@ function lessonMain(lesson, index) {
     </nav>
   </main></div>`;
 }
+function chapterMain(chapter) {
+  const base = '../../';
+  const available = chapter.status === 'published';
+  return `<div class="lesson-layout">
+    ${sidebar(base, chapter.id)}
+    <main id="main" tabindex="-1" class="lesson-main outline-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${base}">Course</a><span aria-hidden="true">›</span><span>Chapter ${chapter.number}</span></nav>
+      <div class="chapter-meta"><p class="eyebrow">Chapter ${chapter.number} · Outline</p>${statusBadge(chapter.status)}</div>
+      <h1>${esc(chapter.title)}</h1>
+      ${available ? `<p class="lede">${esc(chapter.description)}</p>` : '<p class="lede">This chapter is planned. Its lesson titles are listed below; lesson content is not available yet.</p>'}
+      <section aria-labelledby="chapter-lessons" class="chapter-card outline-card">
+        <div class="chapter-heading"><h2 id="chapter-lessons">${available ? 'Available lessons' : 'Planned lessons'}</h2></div>
+        <ol class="lesson-list">${lessonRows(base, chapter)}</ol>
+      </section>
+      <div class="actions"><a class="button secondary" href="${base}#course">Back to course contents</a>${available ? `<a class="button primary" href="${href(base, chapter.lessons[0])}">Start this chapter →</a>` : ''}</div>
+    </main></div>`;
+}
+function plannedLessonMain(lesson) {
+  const base = '../../';
+  return `<div class="lesson-layout">
+    ${sidebar(base, lesson.chapter.id, lesson.id)}
+    <main id="main" tabindex="-1" class="lesson-main outline-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${base}">Course</a><span aria-hidden="true">›</span><a href="${chapterHref(base, lesson.chapter)}">${esc(lesson.chapter.title)}</a><span aria-hidden="true">›</span><span>Lesson ${esc(lesson.number)}</span></nav>
+      <div class="chapter-meta"><p class="eyebrow">Lesson ${esc(lesson.number)} · Outline</p>${statusBadge('planned')}</div>
+      <h1>${esc(lesson.title)}</h1>
+      <p class="lede">Coming soon. This lesson is planned; its content is not available yet.</p>
+      <div class="actions"><a class="button secondary" href="${chapterHref(base, lesson.chapter)}">Back to chapter outline</a><a class="button secondary" href="${base}#course">Course contents</a></div>
+    </main></div>`;
+}
 async function writePage(path, html) {
   const target = resolve(dist, path);
   await mkdir(dirname(target), { recursive: true });
@@ -241,12 +280,21 @@ for (const filename of ['site.css','site.js','icon.svg','communication-diagram.s
   await copyFile(resolve(root, 'src', filename), resolve(dist, 'assets', filename));
 }
 await writePage('index.html', layout({ base: './', title: 'Course overview',
-  description: 'An original interactive introduction to chemical communication, behaviour and evidence.', main: homeMain }));
-for (const [index, lesson] of lessons.entries()) {
+  description: 'An original interactive introduction to chemical communication, behaviour and evidence.', main: homeMain, reviewed: true }));
+for (const chapter of chapters) {
+  await writePage('chapters/' + chapter.id + '/index.html', layout({
+    base: '../../', title: 'Chapter ' + chapter.number + ': ' + chapter.title,
+    description: chapter.description ?? 'Planned chapter outline', main: chapterMain(chapter),
+    reviewed: chapter.status === 'published',
+  }));
+}
+for (const lesson of lessons) {
+  const available = lesson.chapter.status === 'published';
   await writePage('lessons/' + lesson.id + '/index.html', layout({
-    base: '../../', title: lesson.title, description: lesson.question, lesson, main: lessonMain(lesson, index),
+    base: '../../', title: lesson.title, description: available ? lesson.question : 'Planned lesson outline',
+    lesson, main: available ? lessonMain(lesson, publishedLessons.indexOf(lesson)) : plannedLessonMain(lesson),
   }));
 }
 await writePage('.nojekyll', '');
 await createOfflineManifest(dist);
-console.log(`Built ${lessons.length} lesson pages and course overview in dist/.`);
+console.log(`Built ${chapters.length} chapter outlines, ${publishedLessons.length} available lessons, ${plannedLessons.length} planned lesson outlines and the course overview in dist/.`);

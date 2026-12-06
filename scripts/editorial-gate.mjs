@@ -2,7 +2,7 @@
 // not the reviewer identity. Approval must come from a separate editorial agent;
 // generating a digest never approves a chapter.
 import { createHash } from 'node:crypto';
-import { readFile, readdir } from 'node:fs/promises';
+import { lstat, readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -57,6 +57,9 @@ function chapterEvidence(chapter, evidence) {
  * The chapter/report JSON is never rewritten here.
  */
 export function computeReviewDigest(chapter, evidence, sources) {
+  if (chapter?.status !== 'published') {
+    throw new Error('Only published chapters can have a scientific editorial review digest.');
+  }
   const reviewedSources = {};
   for (const path of reviewSourcePaths) {
     if (typeof sources?.[path] !== 'string') throw new Error('Missing scientific review source: ' + path);
@@ -76,7 +79,10 @@ export function computeReviewDigest(chapter, evidence, sources) {
  * The gate checks integrity and completeness, not the research or authorship itself.
  */
 export function validateReport(chapter, evidence, sources, report) {
-  const name = 'Scientific editorial review for ' + chapter.id;
+  const name = 'Scientific editorial review for ' + (chapter?.id ?? '(unknown chapter)');
+  if (chapter?.status !== 'published') {
+    return [name + ': only published chapters can receive scientific editorial approval'];
+  }
   const errors = [];
   const require = (condition, message) => { if (!condition) errors.push(name + ': ' + message); };
   if (!report || typeof report !== 'object' || Array.isArray(report)) {
@@ -133,14 +139,42 @@ export function validateReport(chapter, evidence, sources, report) {
 }
 
 export async function validateReports(chapters, evidence, { rootDir = defaultRoot } = {}) {
+  // The caller must validate the complete content schema before this review
+  // gate. Only explicit planned records are exempt from report requirements.
+  if (!Array.isArray(chapters)) return ['Scientific editorial review: invalid chapter list'];
+  const errors = chapters.filter(chapter => !['planned', 'published'].includes(chapter?.status))
+    .map(chapter => 'Scientific editorial review for ' + (chapter?.id ?? '(unknown chapter)') +
+      ': invalid chapter status (must be planned or published)');
+  if (errors.length) return errors;
+  // A planned chapter must have no review report at all, even an unread
+  // or malformed one. Planned metadata cannot imply scientific approval.
+  for (const chapter of chapters.filter(chapter => chapter.status === 'planned')) {
+    if (typeof chapter.id !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(chapter.id)) {
+      errors.push('Scientific editorial review: invalid planned chapter ID');
+      continue;
+    }
+    const path = 'content/reviews/' + chapter.id + '.json';
+    try {
+      await lstat(resolve(rootDir, path));
+      errors.push('Scientific editorial review for ' + chapter.id +
+        ': planned chapters must not have a review report (' + path + ')');
+    } catch (error) {
+      if (error.code !== 'ENOENT') {
+        errors.push('Scientific editorial review for ' + chapter.id +
+          ': could not check for a prohibited planned review report (' + path + '): ' + error.message);
+      }
+    }
+  }
+  if (errors.length) return errors;
+  const published = chapters.filter(chapter => chapter.status === 'published');
+  if (!published.length) return errors;
   let sources;
   try {
     sources = await readReviewSources(rootDir);
   } catch (error) {
     return ['Scientific editorial review: failed to load reviewed source files: ' + error.message];
   }
-  const errors = [];
-  for (const chapter of chapters) {
+  for (const chapter of published) {
     const path = 'content/reviews/' + chapter.id + '.json';
     try {
       const report = JSON.parse(await readFile(resolve(rootDir, path), 'utf8'));
@@ -168,6 +202,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       const evidence = JSON.parse(await readFile(resolve(contentDir, 'evidence.json'), 'utf8'));
       const chapter = chapters.find(chapter => chapter.id === id);
       if (!chapter) throw new Error('Unknown chapter: ' + id);
+      if (chapter.status !== 'published') throw new Error('Cannot generate a scientific editorial review digest for non-published chapter: ' + id);
       const sources = await readReviewSources();
       console.log(computeReviewDigest(chapter, evidence, sources));
     } catch (error) {

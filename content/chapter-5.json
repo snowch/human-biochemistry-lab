@@ -1,0 +1,24 @@
+{
+  "id": "stress-and-recovery",
+  "number": 5,
+  "title": "Stress and recovery",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "acute-stress-and-arousal",
+      "title": "Acute stress and arousal"
+    },
+    {
+      "id": "cortisol-and-the-hpa-axis",
+      "title": "Cortisol and the HPA axis"
+    },
+    {
+      "id": "recovery-and-autonomic-regulation",
+      "title": "Recovery and autonomic regulation"
+    },
+    {
+      "id": "evidence-for-relaxation-practices",
+      "title": "Evidence for relaxation practices"
+    }
+  ]
+}

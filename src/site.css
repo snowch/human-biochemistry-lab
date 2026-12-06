@@ -259,3 +259,26 @@ thead { background: var(--surface-soft); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* The curriculum includes honest outline routes, distinct from available lessons. */
+.chapter-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem .8rem; margin-bottom: .65rem; }
+.chapter-meta .eyebrow { margin: 0; }
+.status-badge { display: inline-block; font-size: .79rem; font-weight: 650; padding: .12rem .48rem; line-height: 1.4; border: 1px solid var(--line); border-radius: 1rem; white-space: nowrap; text-transform: none; letter-spacing: normal; }
+.status-badge[data-status="published"] { color: var(--positive); background: var(--accent-soft); border-color: currentColor; }
+.status-badge[data-status="planned"] { color: var(--muted); background: var(--surface); }
+.chapter-heading h3 a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); }
+.chapter-heading h3 a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.chapter-card { display: flex; flex-direction: column; }
+.chapter-card > .lesson-list { flex: 1 1 auto; }
+.chapter-card .chapter-heading { flex: 1 0 auto; }
+.side-chapter { margin: 0; border-block-start: 1px solid var(--line); padding-block: .25rem; }
+.side-chapter:last-of-type { border-block-end: 1px solid var(--line); margin-bottom: 1rem; }
+.side-chapter > summary { font-size: .94rem; line-height: 1.3; }
+.side-chapter-title { display: inline; }
+.side-chapter-title .small { display: block; font-size: .77rem; font-weight: 450; margin-bottom: .15rem; }
+.side-chapter-title .status-badge { font-size: .72rem; margin-inline-start: .25rem; vertical-align: baseline; }
+.outline-link { display: block; padding: .4rem .5rem; min-height: 44px; font-size: .84rem; }
+.outline-main .chapter-card { max-width: 45rem; margin-block: 1.4rem; }
+.outline-main .chapter-card h2 { font-size: 1.2rem; margin: 0; }
+.outline-main .actions { margin-top: 1.5rem; }
+.outline-main { min-height: min(68vh, 34rem); }

@@ -129,18 +129,36 @@ for (const scope of all('[data-search-scope]')) {
   const items = [...scope.querySelectorAll('[data-search-item]')];
   const groups = [...scope.querySelectorAll('[data-search-group]')];
   const count = scope.querySelector('[data-search-count]');
+  let beforeSearch = null;
   function filterLessons() {
     const words = field.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
-    let matched = 0;
+    if (words.length && beforeSearch === null) {
+      beforeSearch = new Map(groups.filter(group => group.tagName === 'DETAILS').map(group => [group, group.open]));
+    }
+    let available = 0;
+    let planned = 0;
     for (const item of items) {
       const searchText = item.dataset.searchText.toLocaleLowerCase();
       item.hidden = !words.every(word => searchText.includes(word));
-      if (!item.hidden) matched++;
+      if (!item.hidden) {
+        if (item.dataset.status === 'published') available++;
+        if (item.dataset.status === 'planned') planned++;
+      }
     }
     for (const group of groups) {
-      group.hidden = !group.querySelector('[data-search-item]:not([hidden])');
+      const matches = group.querySelector('[data-search-item]:not([hidden])');
+      group.hidden = !matches;
+      if (group.tagName === 'DETAILS') {
+        if (words.length && matches) group.open = true;
+        else if (!words.length && beforeSearch?.has(group)) group.open = beforeSearch.get(group);
+      }
     }
-    count.textContent = words.length ? (matched === 0 ? 'No matching lessons. Try another term.' : matched + ' of ' + items.length + ' matching lessons') : items.length + ' lessons available';
+    if (!words.length) beforeSearch = null;
+    const matched = available + planned;
+    const status = available + ' available · ' + planned + ' planned';
+    count.textContent = words.length
+      ? (matched === 0 ? 'No matching lessons. Try another term.' : matched + ' of ' + items.length + ' matching lesson titles · ' + status)
+      : items.length + ' lesson titles · ' + status;
   }
   field?.addEventListener('input', filterLessons);
   if (field && count) filterLessons();

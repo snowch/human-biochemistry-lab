@@ -1,6 +1,7 @@
 {
   "id": "chemical-communication",
   "number": 1,
+  "status": "published",
   "title": "Chemical communication",
   "description": "Follow a chemical message from its source to its target, and discover why a body's response is not simply a reading of its chemical concentration.",
   "lessons": [
