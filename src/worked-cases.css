@@ -1,0 +1,73 @@
+/* Fixed, calculated evidence and static concept diagrams; no app configuration. */
+.worked-example { min-width: 0; }
+.worked-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; align-items:start; }
+.worked-card { min-width:0; border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); padding:clamp(.8rem,1.8vw,1.15rem); }
+.worked-card h3 { font-size:1.08rem; margin-bottom:.5rem; }
+.worked-card .case-description { font-size:.89rem; color:var(--muted); margin-bottom:.7rem; }
+.worked-figure { margin: .8rem 0 1rem; min-width:0; }
+.worked-figure figcaption { font-size:.9rem; color:var(--muted); line-height:1.45; margin-block:.45rem 0; }
+.worked-note { color:var(--muted); font-size:.9rem; line-height:1.5; }
+.worked-legend { display:flex; gap:.4rem .9rem; flex-wrap:wrap; font-size:.85rem; margin-bottom:.35rem; }
+.worked-legend span { display:inline-flex; gap:.35rem; align-items:center; }
+.worked-legend i { width:1.3rem; height:0; display:inline-block; }
+.worked-key-a { border-top:3px solid var(--case-a); }
+.worked-key-b { border-top:3px dashed var(--case-b); }
+.worked-key-reference { border-top:3px dotted var(--case-ref); }
+.worked-example,.concept-figure { --case-a:#126b7d; --case-b:#ad4b28; --case-ref:#52616d; --diagram-cell:#dcf0e9; --diagram-border:#397d6d; --diagram-signal:#d79930; --diagram-vessel:#d5e9f2; --diagram-inhibit:#a44a2b; }
+:root[data-theme=dark] .worked-example,:root[data-theme=dark] .concept-figure { --case-a:#81d8e9; --case-b:#ffb48c; --case-ref:#d1d9da; --diagram-cell:#2c5149; --diagram-border:#95ddc9; --diagram-signal:#efc06a; --diagram-vessel:#294454; --diagram-inhibit:#ffa98c; }
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme=light]) .worked-example,:root:not([data-theme=light]) .concept-figure { --case-a:#81d8e9; --case-b:#ffb48c; --case-ref:#d1d9da; --diagram-cell:#2c5149; --diagram-border:#95ddc9; --diagram-signal:#efc06a; --diagram-vessel:#294454; --diagram-inhibit:#ffa98c; }
+}
+.worked-chart,.worked-diagram { display:block; width:100%; max-width:590px; height:auto; margin:.4rem auto; }
+.worked-chart { background:var(--surface); border:1px solid var(--line); border-radius:.45rem; }
+.worked-chart text,.worked-diagram text { fill:var(--ink); font-family:system-ui,sans-serif; }
+.worked-axis-text { font-size:13px; }
+.worked-gridline { stroke:var(--line); stroke-width:.7; }
+.worked-axis { stroke:var(--ink); stroke-width:1.2; }
+.worked-event { stroke:var(--muted); stroke-width:.85; stroke-dasharray:3 4; }
+.worked-trace-a,.worked-trace-b,.worked-trace-reference { stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+.worked-trace-a { stroke:var(--case-a); }
+.worked-trace-b { stroke:var(--case-b); stroke-dasharray:7 4; }
+.worked-trace-reference { stroke:var(--case-ref); stroke-dasharray:1 4; }
+.worked-point { fill:var(--case-a); stroke:var(--surface); stroke-width:1; }
+.worked-table { max-width:100%; overflow-x:auto; margin:.65rem 0 1rem; }
+.worked-table table { width:100%; border-collapse:collapse; table-layout:auto; font-size:.91rem; font-variant-numeric:tabular-nums; }
+.worked-table caption { color:var(--muted); text-align:left; padding:.2rem 0 .5rem; }
+.worked-table th,.worked-table td { text-align:left; vertical-align:top; padding:.48rem .4rem; border-bottom:1px solid var(--line); }
+.worked-table th { font-weight:600; overflow-wrap:normal; word-break:normal; }
+.worked-table td { white-space:normal; }
+.worked-table:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.worked-comparison { padding:.65rem .8rem; background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:.3rem; }
+.worked-details { margin-top:.5rem; }
+.worked-details summary { font-size:.88rem; font-weight:600; min-height:44px; color:var(--accent); cursor:pointer; }
+.worked-details .worked-table { margin-top:.2rem; }
+.feedback-grid > .feedback-case[data-feedback-case="upward-strong"],
+.feedback-grid > .feedback-case[data-feedback-case="strong-upward-reference"],
+.feedback-grid > .feedback-case[data-feedback-case="downward-reference-off"] { grid-column:1/-1; }
+.diagram-cell { fill:var(--diagram-cell); stroke:var(--diagram-border); stroke-width:2; }
+.diagram-vessel { fill:var(--diagram-vessel); stroke:var(--diagram-border); stroke-width:1.6; }
+.diagram-signal { fill:var(--diagram-signal); stroke:var(--diagram-border); stroke-width:.65; }
+.diagram-path,.diagram-arrow { stroke:var(--diagram-border); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.diagram-inhibit { stroke:var(--diagram-inhibit); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.worked-diagram .diagram-label { font-size:13px; font-weight:650; letter-spacing:normal; text-transform:none; }
+.diagram-caption { font-size:12px; }
+.concept-figure { max-width:540px; border:1px solid var(--line); padding:.85rem; border-radius:var(--radius); background:var(--surface); }
+.signal-figure img { display:block; width:100%; max-width:360px; height:auto; margin:auto; border-radius:.4rem; }
+.thyroid-diagram { max-width:420px; }
+.diagram-source { text-align:center; border:1px solid var(--line); background:var(--surface-soft); padding:.55rem; border-radius:.5rem; max-width:320px; margin:auto; }
+.diagram-branch-arrow { font-size:1.5rem; text-align:center; color:var(--accent); line-height:1; }
+.tissue-branches { margin-top:.5rem; }
+.tissue-branches .worked-card { text-align:center; height:100%; }
+.tissue-icon { max-width:94px; width:100%; height:auto; display:block; margin:.35rem auto; }
+@media(max-width:720px) {
+  .worked-grid { grid-template-columns:1fr; }
+  .tissue-branches { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.55rem; }
+  .tissue-branches .worked-card { padding:.55rem; }
+  .tissue-branches h3 { font-size:.98rem; }
+  .worked-table th,.worked-table td { padding:.4rem .27rem; font-size:.86rem; }
+}
+@media(max-width:380px) {
+ .worked-card { padding:.65rem; }
+ .worked-table th,.worked-table td { font-size:.82rem; padding:.36rem .2rem; }
+}
+@media(forced-colors:active) { .worked-trace-a,.worked-trace-b,.worked-trace-reference,.worked-gridline,.worked-axis,.diagram-inhibit,.diagram-path,.diagram-arrow { stroke:currentColor; } }

@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createOfflineManifest } from './offline-manifest.mjs';
 import { validateReports } from './editorial-gate.mjs';
 import { validateContent } from './validate-content.mjs';
-import { compareFeedback, resetFeedback, formatIndex } from '../src/feedback-model.mjs';
+import { renderWorkedCase, renderConceptIntro } from './worked-cases.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = resolve(root, 'dist');
@@ -50,10 +50,14 @@ const chapterHref = (base, chapter) => base + 'chapters/' + chapter.id + '/';
 const statusText = status => status === 'published' ? 'Available' : 'Planned';
 const statusBadge = status => '<span class="status-badge" data-status="' + esc(status) + '">' + statusText(status) + '</span>';
 const paragraphs = values => values.map(value => '<p>' + esc(value) + '</p>').join('\n');
+const optionalLabs = new Map([
+  ['receptors-and-target-cells', 'receptor'],
+  ['adaptation-and-recovery', 'feedback'],
+]);
 const sourceLink = (id, lesson) => {
   const entry = evidenceById.get(id);
   if (!entry) throw new Error('Unknown evidence ID ' + id);
-  return '<a class="citation" href="#evidence-' + esc(id) + '">Evidence ' + (lesson.evidence.indexOf(id) + 1) + '</a>';
+  return '<a class="citation" href="#evidence-' + esc(id) + '" aria-label="Evidence ' + (lesson.evidence.indexOf(id) + 1) + ': ' + esc(entry.source.title) + '">Evidence ' + (lesson.evidence.indexOf(id) + 1) + '</a>';
 };
 const lessonSearch = lesson => [lesson.number, lesson.title, lesson.question, lesson.outcome,
   lesson.chapter.title, statusText(lesson.chapter.status), ...(lesson.definitions ?? []).map(d => d.term)].join(' ');
@@ -69,7 +73,7 @@ const lessonRows = (base, chapter, currentId = '') => chapter.lessons.map(lesson
   </li>`;
 }).join('\n');
 
-const offline = `<details id="offline" class="offline"><summary>Offline access <span id="offline-badge"></span></summary><p id="offline-status" role="status" aria-live="polite">Offline access requires JavaScript and a supported browser.</p><progress id="offline-progress" hidden></progress><p class="actions"><button type="button" id="offline-save" disabled>Save offline copy</button> <button type="button" id="offline-check" disabled>Check for updates</button> <button type="button" id="offline-remove" disabled>Remove offline copy</button> <button type="button" id="offline-reload" hidden>Reload saved course</button></p><small>Course pages, available lessons and assets only. Research links require internet. Removing this copy does not clear reading progress.</small></details>`;
+const offline = `<details id="offline" class="offline"><summary>Offline access <span id="offline-badge"></span></summary><p id="offline-status" role="status" aria-live="polite">Offline access requires JavaScript and a supported browser.</p><progress id="offline-progress" hidden></progress><p class="actions"><button type="button" id="offline-save" disabled>Save offline copy</button> <button type="button" id="offline-check" disabled>Check for updates</button> <button type="button" id="offline-remove" disabled hidden>Remove offline copy</button> <button type="button" id="offline-reload" hidden>Reload saved course</button></p><small>Course pages, available lessons and assets only. Research links require internet. Removing this copy does not clear reading progress.</small></details>`;
 
 const header = base => `<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
@@ -78,24 +82,23 @@ const header = base => `<a class="skip" href="#main">Skip to content</a>
       <a href="${base}#course">Contents</a>
       <a href="${base}#method">Method &amp; evidence</a>
       <a href="#offline">Offline</a>
-      <label class="theme-control" data-js-only hidden><span class="visually-hidden">Theme</span><select id="theme-select" aria-label="Theme"><option value="system">System theme</option><option value="light">Light theme</option><option value="dark">Dark theme</option></select></label>
     </nav>
   </div>
 </header>`;
 const footer = (base, reviewed) => `<footer class="site-footer">
   <div>${offline}</div>
-  <div class="foot-links"><a href="${base}">Course home</a> <a href="https://github.com/snowch/human-biochemistry-lab">Source on GitHub</a> <a href="https://snowch.github.io/labs/">Discover other labs</a></div>
+  <div class="foot-links"><a href="${base}">Course home</a> <a href="https://github.com/snowch/human-biochemistry-lab">Source on GitHub</a> <a href="https://snowch.github.io/labs/">Discover other labs</a> <label class="theme-control" data-js-only hidden><span class="visually-hidden">Theme</span><select id="theme-select" aria-label="Theme"><option value="system">System theme</option><option value="light">Light theme</option><option value="dark">Dark theme</option></select></label></div>
   <p>Educational project${reviewed ? ' · Available lessons have AI-assisted scientific editorial review' : ''} · No qualified human scientific or medical approval.</p>
 </footer>`;
 
 function layout({ base, title, description, main, lesson, reviewed = false }) {
   const published = lesson?.chapter.status === 'published';
-  const labKind = published ? lesson.lab.kind : null;
+  const labKind = published ? optionalLabs.get(lesson.id) : null;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(description)}"><meta name="course-version" content="{{OFFLINE_VERSION}}">
 <title>${esc(title)} · Human Biochemistry Lab</title>
-<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}assets/site.css">${labKind ? `<link rel="stylesheet" href="${base}assets/${labKind}-lab.css">` : ''}
+<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}assets/site.css">${published ? `<link rel="stylesheet" href="${base}assets/worked-cases.css">` : ''}${labKind ? `<link rel="stylesheet" href="${base}assets/${labKind}-lab.css">` : ''}
 <script type="module" src="${base}assets/site.js"></script><script type="module" src="${base}assets/offline.js"></script>${labKind ? `<script type="module" src="${base}assets/${labKind}-lab.js"></script>` : ''}
 </head>
 <body data-base="${base}" data-lesson-ids="${esc(publishedLessons.map(l => l.id).join(' '))}"${published ? ` data-current-lesson="${esc(lesson.id)}"` : ''}>
@@ -113,6 +116,13 @@ const heroDiagram = `<figure class="hero-diagram">
   <figcaption>Conceptual illustration, not to scale. The same signal can be recognised by one target and not another; the target's receptors and response machinery matter.</figcaption>
 </figure>`;
 
+function readingTools({ home = false } = {}) {
+  return `<details class="reading-tools" id="reading-tools" data-reading-tools data-js-only hidden>
+    <summary>Reading tools</summary>
+    <p class="small">Export a record of the lessons you marked as read. ${home ? 'When browser storage is available, progress is saved here; clearing affects only this course.' : 'The export contains reading progress, not private notes.'}</p>
+    <div class="actions"><button type="button" id="export-progress">Export reading progress</button>${home ? '<button type="button" id="reset-progress">Clear reading progress</button>' : ''}</div>
+  </details>`;
+}
 const homeMain = `<main id="main" tabindex="-1">
   <section class="hero wrap">
     <div><p class="eyebrow">Free interactive course · In development</p>
@@ -126,17 +136,17 @@ const homeMain = `<main id="main" tabindex="-1">
   <section id="course" class="wrap section">
     <div class="section-heading"><p class="eyebrow">Course contents</p><h2>Explore the full curriculum</h2><p>${chapters.length} chapters · ${lessons.length} lesson titles · ${publishedLessons.length} available · ${plannedLessons.length} planned. Start with an available lesson; planned chapters list the intended topics but have no lesson content yet.</p></div>
     <div class="progress-box" data-js-only hidden>
-      <div><strong>Reading progress</strong><p id="progress-label" role="status">0 of ${publishedLessons.length} marked as read</p><p class="small">Reading completion counts available lessons only; it is not a mastery score. This browser stores only lesson IDs and your last visited lesson.</p></div>
+      <p id="progress-label" role="status">0 of ${publishedLessons.length} marked as read</p>
       <progress id="reading-progress" value="0" max="${publishedLessons.length}" aria-labelledby="progress-label"></progress>
-      <div class="actions"><button id="export-progress">Export reading progress</button><button id="reset-progress">Clear reading progress</button></div>
       <p class="small" data-progress-storage role="status"></p>
+      ${readingTools({home:true})}
     </div>
     <div data-search-scope>${search('home-search')}
     <div class="chapter-grid">${chapters.map(chapter => `<article class="chapter-card" data-search-group><div class="chapter-heading"><div class="chapter-meta"><span class="eyebrow">Chapter ${chapter.number} · ${chapter.lessons.length} lessons</span>${statusBadge(chapter.status)}</div><h3><a href="${chapterHref('./', chapter)}" data-chapter-link="${esc(chapter.id)}">${esc(chapter.title)}</a></h3>${chapter.status === 'published' ? `<p>${esc(chapter.description)}</p>` : '<p class="small">Outline only · Lessons coming soon</p>'}</div><ol class="lesson-list">${lessonRows('./', chapter)}</ol></article>`).join('\n')}</div></div>
   </section>
   <section id="method" class="wrap section notes-grid">
-    <article><h2>How to read the evidence</h2><p>Each lesson distinguishes established mechanisms, supported findings, mixed or limited evidence, and hypotheses or illustrations. These are editorial descriptions, not clinical GRADE ratings. Claim-linked research notes identify what a source supports and what it cannot establish. Each published chapter has an independent AI-assisted scientific editorial review. <a href="https://github.com/snowch/human-biochemistry-lab/blob/main/docs/editorial.md">Read the review protocol</a> (external).</p><p>A mathematical model helps you explore an idea. It is not a measurement of your body or a forecast of your own response. An increase in a reported feeling does not by itself show a change in a particular chemical.</p></article>
-    <article><h2>Your learning stays yours</h2><p>There is no account, analytics or server-side storage of observations. The course may store reading progress locally; use the export or clear controls above. Optional lesson notes remain on the current page only and are not included in reading progress exports.</p><p>Local browser storage is not encrypted by this course. If you use a shared browser, others with that profile may see your reading progress.</p></article>
+    <article><h2>How to read the evidence</h2><p>Each lesson distinguishes established mechanisms, supported findings, mixed or limited evidence, and hypotheses or illustrations. These are editorial descriptions, not clinical GRADE ratings. Claim-linked research notes identify what a source supports and what it cannot establish. Each published chapter has an independent AI-assisted scientific editorial review. <a href="https://github.com/snowch/human-biochemistry-lab/blob/main/docs/editorial.md">Read the review protocol</a> (external). <a href="https://github.com/snowch/course-and-lab-shared/blob/main/docs/course-design-guide.md">Shared course and lab design guide</a> (external).</p><p>A mathematical model helps you explore an idea. It is not a measurement of your body or a forecast of your own response. An increase in a reported feeling does not by itself show a change in a particular chemical.</p></article>
+    <article><h2>Your learning stays yours</h2><p>There is no account, analytics or server-side storage of observations. The course may store reading progress locally; use Reading tools above to export or clear it. Reading completion counts available lessons only, not mastery. Your prediction and checked-answer choices and fictional exploration settings may be kept for this browser tab's session. Private notes remain on the current page only. Neither is included in reading progress exports.</p><p>Local browser storage is not encrypted by this course. If you use a shared browser, others with that profile may see your reading progress.</p></article>
     ${draftNote}
   </section>
 </main>`;
@@ -162,88 +172,51 @@ function prediction(lesson) {
     <noscript><ol>${lesson.prediction.options.map(option => `<li>${esc(option)}</li>`).join('')}</ol><p>Choose a prediction in your head, then compare against the worked example.</p></noscript>
   </section>`;
 }
-function fallbackLab() {
-  return `<div class="model-fallback"><p>Worked example • conceptual, dimensionless model</p>
-    <p>With signal index 4, half-saturation index 2, and available receptor indices 8 and 3:</p>
-    <table><caption>Example values (arbitrary model units, not real concentrations)</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Target A</th><th scope="col">Target B</th></tr></thead><tbody>
-    <tr><th scope="row">Fractional occupancy</th><td>66.7%</td><td>66.7%</td></tr>
-    <tr><th scope="row">Response index</th><td>5.33</td><td>2.00</td></tr></tbody></table>
-    <p>Both targets experience the same signal and have the same occupied fraction; the model response is larger in A because more receptors are available. These are mathematical indices, not biological predictions. JavaScript enables adjustable controls.</p>
-  </div>`;
-}
-// Each paper path reproduces the comparisons asked for by its lesson, using
-// the same calculation and rounding as the interactive lab.
-const feedbackCases = {
-  'homeostasis': [
-    ['upward-off', 'Upward disturbance, no feedback in B', { strength: 'off', delay: 0 }],
-    ['downward-off', 'Downward disturbance, no feedback in B', { disturbance: -4, strength: 'off', delay: 0 }],
-  ],
-  'negative-feedback': [
-    ['upward-strong', 'Upward disturbance, strong feedback in B', { strength: 'strong', delay: 0 }],
-    ['upward-weak', 'Upward disturbance, weak feedback in B', { strength: 'weak', delay: 0 }],
-    ['downward-weak', 'Downward disturbance, weak feedback in B', { disturbance: -4, strength: 'weak', delay: 0 }],
-  ],
-  'delays-and-changing-baselines': [
-    ['strong-no-delay', 'Strong feedback in B, no delay', { strength: 'strong', delay: 0 }],
-    ['strong-delayed', 'Strong feedback in B, delay of two steps', { strength: 'strong', delay: 2 }],
-    ['strong-upward-reference', 'Strong feedback in B, no delay, upward reference change', { strength: 'strong', delay: 0, referenceChange: 2 }],
-  ],
-  'adaptation-and-recovery': [
-    ['unchanged-reference', 'Weak feedback in B, unchanged reference', { strength: 'weak', delay: 0 }],
-    ['downward-reference', 'Weak feedback in B, downward reference change', { strength: 'weak', delay: 0, referenceChange: -2 }],
-    ['downward-reference-off', 'No feedback in B, downward reference change', { strength: 'off', delay: 0, referenceChange: -2 }],
-  ],
-};
-function fallbackFeedbackLab(lesson) {
-  const cases = feedbackCases[lesson.id] ?? [['default', 'Default comparison', {}]];
-  const selectedSteps = new Set([0, 3, 4, 6, 7, 8, 9, 12, 13, 24]);
-  const numericCell = value => `<td>${esc(formatIndex(value))}</td>`;
-  return `<div class="model-fallback" data-feedback-fallback>
-    <p>Worked comparisons • conceptual, dimensionless feedback model</p>
-    <p>If the interactive controls are unavailable, use these computed tables in their place. A always uses weak feedback with no delay. Both scenarios share the disturbance at step 3 and the reference, initially 0. All levels, disturbances and reference values are arbitrary model indices; steps are not real time.</p>
-    ${cases.map(([id, title, override], index) => {
-      const { settings, rows } = compareFeedback({ ...resetFeedback(), ...override });
-      const selected = rows.filter(row => selectedSteps.has(row.step));
-      const signed = value => value > 0 ? '+' + value : String(value);
-      return `<details data-feedback-fallback-case="${esc(id)}" data-feedback-settings="${esc(JSON.stringify(settings))}"${index === 0 ? ' open' : ''}>
-        <summary>Case ${index + 1}: ${esc(title)}</summary>
-        <p class="small">B feedback: ${esc(settings.strength)} · B delay: ${settings.delay} steps · Shared disturbance: ${signed(settings.disturbance)} · ${settings.referenceChange === 0 ? 'Reference unchanged' : 'Reference changes to ' + signed(settings.referenceChange) + ' at step 12'}.</p>
-        <table><caption>Selected computed steps (rounded to two decimal places)</caption><thead><tr><th scope="col">Step</th><th scope="col">Reference</th><th scope="col">Disturbance</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
-        ${selected.map(row => `<tr data-feedback-fallback-step="${row.step}"><th scope="row">${row.step}</th>${numericCell(row.reference)}${numericCell(row.disturbance)}${numericCell(row.A)}${numericCell(row.B)}</tr>`).join('')}
-        </tbody></table>
-      </details>`;
-    }).join('')}
-    <p>Compare the cases using the lesson's prompt. These values are calculated from an illustrative feedback rule, not actual hormone levels, a person's response or a clinical prediction. JavaScript enables changing the settings and seeing every step.</p>
-  </div>`;
-}
-function lab(lesson) {
-  if (lesson.lab.kind === 'feedback') {
-    return `<section id="investigation" class="lesson-section">
-      <p class="eyebrow">02 · Explore</p><h2>Feedback loop explorer</h2><p>${esc(lesson.lab.prompt)}</p>
-      <div data-feedback-lab data-lesson-id="${esc(lesson.id)}">${fallbackFeedbackLab(lesson)}</div>
-    </section>`;
-  }
-  if (lesson.lab.kind !== 'receptor') throw new Error('Unknown lab: ' + lesson.lab.kind);
-  return `<section id="investigation" class="lesson-section">
-    <p class="eyebrow">02 · Explore</p><h2>Receptor explorer</h2><p>${esc(lesson.lab.prompt)}</p>
-    <div data-receptor-lab data-lesson-id="${esc(lesson.id)}">${fallbackLab()}</div>
+function workedComparison(lesson, base) {
+  return `<section id="investigation" class="lesson-section worked-section">
+    <p class="eyebrow">02 · Explore</p><h2>Worked comparison</h2><p>${esc(lesson.lab.prompt)}</p>
+    ${renderWorkedCase(lesson, base)}
   </section>`;
+}
+function optionalExploration(lesson) {
+  const kind = optionalLabs.get(lesson.id);
+  if (!kind) return '';
+  const label = kind === 'receptor' ? 'Explore other signal and receptor levels (optional)' : 'Explore other feedback settings (optional)';
+  return `<details class="supplementary optional-exploration" data-js-only hidden>
+    <summary>${label}</summary>
+    <div data-${kind}-lab data-lesson-id="${esc(lesson.id)}"><p>Interactive exploration is unavailable. The fixed comparison above remains available.</p></div>
+  </details>`;
+}
+function conceptSections(lesson) {
+  return lesson.sections.map(section => `<section class="concept-section"><h2>${esc(section.heading)}</h2>${section.paragraphs.map((paragraph, index) => {
+    const citations = index === section.paragraphs.length - 1 && section.evidenceIds.length
+      ? ' <span class="inline-citations">' + section.evidenceIds.map(id => sourceLink(id, lesson)).join(' · ') + '</span>'
+      : '';
+    return '<p>' + esc(paragraph) + citations + '</p>';
+  }).join('')}</section>`).join('\n');
+}
+function glossary(lesson) {
+  return `<details class="supplementary glossary">
+    <summary>Look up key terms</summary>
+    <dl class="definitions">${lesson.definitions.map(({term, definition}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)}</dd></div>`).join('')}</dl>
+  </details>`;
 }
 const readingLinks = reading => reading.map(item => `<li><a href="${externalURL(item.url)}">${esc(item.label)}</a> <span class="small">(external)</span></li>`).join('');
 function evidenceCards(lesson) {
   return lesson.evidence.map((id, index) => {
     const entry = evidenceById.get(id);
     if (!entry) throw new Error('Unknown evidence ID ' + id);
-    return `<article class="evidence-card" id="evidence-${esc(id)}">
-      <h3>Evidence ${index + 1} · ${esc(entry.category)}</h3>
-      <p>${esc(entry.claim)}</p>
-      <p><a href="${externalURL(entry.source.url)}">${esc(entry.source.title)}</a> · ${esc(entry.source.authors)} · ${esc(entry.source.year)}</p>
-      <dl><div><dt>Design / source type</dt><dd>${esc(entry.design)}</dd></div>
-      <div><dt>Population / scope</dt><dd>${esc(entry.population)}</dd></div>
-      <div><dt>Outcome type</dt><dd>${esc(entry.outcomeType)}</dd></div>
-      <div><dt>Limits</dt><dd>${esc(entry.limitations)}</dd></div>
-      <div><dt>Date checked / review status</dt><dd>${esc(entry.dateChecked)} · ${esc(entry.reviewStatus)}</dd></div></dl>
-      </article>`;
+    return `<details class="evidence-card" id="evidence-${esc(id)}">
+      <summary>Evidence ${index + 1} · ${esc(entry.source.title)} <span class="evidence-category">${esc(entry.category)}</span></summary>
+      <div class="evidence-detail">
+        <p><strong>Claim:</strong> ${esc(entry.claim)}</p>
+        <p><a href="${externalURL(entry.source.url)}">${esc(entry.source.title)}</a> · ${esc(entry.source.authors)} · ${esc(entry.source.year)}</p>
+        <dl><div><dt>Design / source type</dt><dd>${esc(entry.design)}</dd></div>
+        <div><dt>Population / scope</dt><dd>${esc(entry.population)}</dd></div>
+        <div><dt>Outcome type</dt><dd>${esc(entry.outcomeType)}</dd></div>
+        <div><dt>Limits</dt><dd>${esc(entry.limitations)}</dd></div>
+        <div><dt>Date checked / review status</dt><dd>${esc(entry.dateChecked)} · ${esc(entry.reviewStatus)}</dd></div></dl>
+      </div></details>`;
   }).join('\n');
 }
 function independentCheck(lesson) {
@@ -267,28 +240,33 @@ function lessonMain(lesson, index) {
     <p class="eyebrow">Lesson ${esc(lesson.number)} · Educational draft</p>
     <h1>${esc(lesson.title)}</h1>
     <p class="lesson-question">${esc(lesson.question)}</p>
-    <div class="outcome"><strong>Learning outcome</strong><p>${esc(lesson.outcome)}</p></div>
+    <p class="outcome"><strong>Learning outcome:</strong> ${esc(lesson.outcome)}</p>
     <nav class="jump-nav" aria-label="On this page"><a href="#prediction">Predict</a><a href="#investigation">Explore</a><a href="#interpretation">Interpret</a><a href="#check">Check</a><a href="#evidence">Evidence</a></nav>
     <div class="intro"><p>${esc(lesson.intro)}</p></div>
-    <section class="definition-block" aria-labelledby="definition-title"><h2 id="definition-title">Terms to know</h2><dl class="definitions">${lesson.definitions.map(({term, definition}) => `<div><dt>${esc(term)}</dt><dd>${esc(definition)}</dd></div>`).join('')}</dl></section>
-    ${prediction(lesson)}${lab(lesson)}
-    <section id="interpretation" class="lesson-section"><p class="eyebrow">03 · Interpret</p><h2>What do the results mean?</h2>${paragraphs(lesson.interpretation)}</section>
-    ${lesson.sections.map(section => `<section class="lesson-section"><h2>${esc(section.heading)}</h2>${paragraphs(section.paragraphs)}${section.evidenceIds.length ? '<p class="citations">' + section.evidenceIds.map(id => sourceLink(id, lesson)).join(' ') + '</p>' : ''}</section>`).join('\n')}
+    ${conceptSections(lesson)}
+    ${renderConceptIntro(lesson, base) || ''}
+    ${prediction(lesson)}${workedComparison(lesson, base)}
+    <section id="interpretation" class="lesson-section interpretation"><p class="eyebrow">03 · Interpret</p><h2>What do the results mean?</h2>${paragraphs(lesson.interpretation)}</section>
     ${independentCheck(lesson)}
     <section class="takeaway"><h2>Key takeaway</h2><p>${esc(lesson.takeaway)}</p></section>
-    <section id="evidence" class="lesson-section"><h2>Evidence and limitations</h2><p class="small">These sources support bounded claims, not personal predictions. Evidence categories are editorial descriptions, not clinical grades. AI-assisted scientific editorial review completed on ${esc(reviews.get(lesson.chapter.id).reviewedAt)} by an independent Codex agent. This is not qualified human scientific or medical approval. <a href="https://github.com/snowch/human-biochemistry-lab/blob/main/content/reviews/${esc(lesson.chapter.id)}.json">View the chapter review record</a> (external). External sources need internet access.</p>${evidenceCards(lesson)}</section>
-    <section class="lesson-section"><h2>Further reading</h2><ul>${readingLinks(lesson.reading)}</ul></section>
-    ${draftNote}
-    <section class="notes" data-js-only hidden>
-      <h2>Private notes (optional)</h2><label for="lesson-notes">What would you look for to test this idea?</label>
-      <textarea id="lesson-notes" autocomplete="off" rows="4" aria-describedby="note-help"></textarea>
-      <p id="note-help" class="small">Notes remain on this page in your current session. Leaving or reloading the page may clear them. Do not enter health results or identifying information. Notes are not exported or transmitted.</p>
-    </section>
-    <div class="read-mark" data-js-only hidden><label><input type="checkbox" id="mark-read"> Mark this lesson as read</label><span class="small">Reading completion, not assessment or mastery.</span><button id="export-progress" type="button">Export reading progress</button><p class="small" data-progress-storage role="status"></p></div>
+    <div class="read-mark" data-js-only hidden><label><input type="checkbox" id="mark-read"> Mark this lesson as read</label><span class="small">Reading completion, not assessment or mastery.</span><p class="small" data-progress-storage role="status"></p></div>
     <nav class="pagination" aria-label="Lesson navigation">
       <a href="${prev ? href(base, prev) : base + '#course'}" rel="prev"><span>← Previous</span>${prev ? esc(prev.title) : 'Course contents'}</a>
-      <a href="${next ? href(base, next) : base + '#course'}" rel="next"><span>Next →</span>${next ? esc(next.title) : 'Back to course contents'}</a>
+      <a href="${next ? href(base, next) : base + '#course'}" class="button primary" rel="next"><span>Next →</span>${next ? esc(next.title) : 'Back to course contents'}</a>
     </nav>
+    <div class="supplementary-area">
+      ${readingTools()}
+      ${optionalExploration(lesson)}
+      <section id="evidence" class="lesson-section"><h2>Evidence and limitations</h2><p class="small">These sources support bounded claims, not personal predictions. Evidence categories are editorial descriptions, not clinical grades. AI-assisted scientific editorial review completed on ${esc(reviews.get(lesson.chapter.id).reviewedAt)} by an independent Codex agent. This is not qualified human scientific or medical approval. <a href="https://github.com/snowch/human-biochemistry-lab/blob/main/content/reviews/${esc(lesson.chapter.id)}.json">View the chapter review record</a> (external). External sources need internet access.</p>${evidenceCards(lesson)}</section>
+      ${glossary(lesson)}
+      <details class="supplementary"><summary>Further reading</summary><ul>${readingLinks(lesson.reading)}</ul></details>
+      <details class="supplementary notes" data-js-only hidden>
+        <summary>Reflect in a private note (optional)</summary><label for="lesson-notes">What would you look for to test this idea?</label>
+        <textarea id="lesson-notes" autocomplete="off" rows="4" aria-describedby="note-help"></textarea>
+        <p id="note-help" class="small">Notes remain on this page in your current session. Leaving or reloading the page may clear them. Do not enter health results or identifying information. Notes are not exported or transmitted.</p>
+      </details>
+      ${draftNote}
+    </div>
   </main></div>`;
 }
 function chapterMain(chapter) {
@@ -329,7 +307,7 @@ async function writePage(path, html) {
 // dist is generated from the current canonical content and assets.
 await rm(dist, { recursive: true, force: true });
 await mkdir(resolve(dist, 'assets'), { recursive: true });
-for (const filename of ['site.css','site.js','icon.svg','communication-diagram.svg','offline.js','receptor-lab.js','receptor-lab.css','receptor-model.mjs','feedback-lab.js','feedback-lab.css','feedback-model.mjs']) {
+for (const filename of ['site.css','worked-cases.css','site.js','icon.svg','communication-diagram.svg','offline.js','receptor-lab.js','receptor-lab.css','receptor-model.mjs','feedback-lab.js','feedback-lab.css','feedback-model.mjs']) {
   await copyFile(resolve(root, 'src', filename), resolve(dist, 'assets', filename));
 }
 await writePage('index.html', layout({ base: './', title: 'Course overview',

@@ -1,0 +1,1666 @@
+[
+  {
+    "id": "how-a-signal-reaches-a-cell",
+    "width": 320,
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 7873,
+      "height": 7691
+    },
+    "prediction": {
+      "top": 2926,
+      "bottom": 3626,
+      "height": 700
+    },
+    "investigation": {
+      "top": 3658,
+      "bottom": 4573,
+      "height": 915
+    },
+    "worked": {
+      "top": 3916,
+      "bottom": 4573,
+      "height": 657
+    },
+    "interpretation": {
+      "top": 4595,
+      "bottom": 5079,
+      "height": 484
+    },
+    "check": {
+      "top": 5111,
+      "bottom": 5792,
+      "height": 681
+    },
+    "completion": {
+      "top": 6092,
+      "bottom": 6208,
+      "height": 116
+    },
+    "evidence": {
+      "top": 6440,
+      "bottom": 7057,
+      "height": 617
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "hormones-versus-neurotransmitters",
+    "width": 320,
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 7194,
+      "height": 7012
+    },
+    "prediction": {
+      "top": 2183,
+      "bottom": 2854,
+      "height": 672
+    },
+    "investigation": {
+      "top": 2886,
+      "bottom": 3745,
+      "height": 859
+    },
+    "worked": {
+      "top": 3087,
+      "bottom": 3745,
+      "height": 658
+    },
+    "interpretation": {
+      "top": 3767,
+      "bottom": 4251,
+      "height": 484
+    },
+    "check": {
+      "top": 4283,
+      "bottom": 5050,
+      "height": 767
+    },
+    "completion": {
+      "top": 5321,
+      "bottom": 5438,
+      "height": 116
+    },
+    "evidence": {
+      "top": 5669,
+      "bottom": 6378,
+      "height": 709
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "receptors-and-target-cells",
+    "width": 320,
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 8150,
+      "height": 7969
+    },
+    "prediction": {
+      "top": 2553,
+      "bottom": 3139,
+      "height": 586
+    },
+    "investigation": {
+      "top": 3171,
+      "bottom": 4470,
+      "height": 1299
+    },
+    "worked": {
+      "top": 3372,
+      "bottom": 4470,
+      "height": 1098
+    },
+    "interpretation": {
+      "top": 4492,
+      "bottom": 5090,
+      "height": 598
+    },
+    "check": {
+      "top": 5122,
+      "bottom": 6003,
+      "height": 881
+    },
+    "completion": {
+      "top": 6303,
+      "bottom": 6419,
+      "height": 116
+    },
+    "evidence": {
+      "top": 6762,
+      "bottom": 7335,
+      "height": 572
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 1,
+    "exploration": {
+      "inputTop": 36.40625,
+      "chartBottom": 500.5,
+      "summaryBottom": 254.203125,
+      "viewport": 600,
+      "hostBorder": "1px",
+      "horizontalOverflow": 0
+    }
+  },
+  {
+    "id": "why-one-signal-has-many-effects",
+    "width": 320,
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 7483,
+      "height": 7301
+    },
+    "prediction": {
+      "top": 2177,
+      "bottom": 2877,
+      "height": 700
+    },
+    "investigation": {
+      "top": 2909,
+      "bottom": 4014,
+      "height": 1104
+    },
+    "worked": {
+      "top": 3110,
+      "bottom": 4014,
+      "height": 903
+    },
+    "interpretation": {
+      "top": 4035,
+      "bottom": 4634,
+      "height": 598
+    },
+    "check": {
+      "top": 4666,
+      "bottom": 5461,
+      "height": 795
+    },
+    "completion": {
+      "top": 5789,
+      "bottom": 5905,
+      "height": 116
+    },
+    "evidence": {
+      "top": 6118,
+      "bottom": 6667,
+      "height": 549
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "homeostasis",
+    "width": 320,
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 8414,
+      "height": 8232
+    },
+    "prediction": {
+      "top": 2261,
+      "bottom": 3132,
+      "height": 871
+    },
+    "investigation": {
+      "top": 3164,
+      "bottom": 5027,
+      "height": 1863
+    },
+    "worked": {
+      "top": 3422,
+      "bottom": 5027,
+      "height": 1605
+    },
+    "interpretation": {
+      "top": 5049,
+      "bottom": 5619,
+      "height": 570
+    },
+    "check": {
+      "top": 5651,
+      "bottom": 6474,
+      "height": 824
+    },
+    "completion": {
+      "top": 6746,
+      "bottom": 6862,
+      "height": 116
+    },
+    "evidence": {
+      "top": 7094,
+      "bottom": 7598,
+      "height": 505
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "negative-feedback",
+    "width": 320,
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 8986,
+      "height": 8805
+    },
+    "prediction": {
+      "top": 2743,
+      "bottom": 3500,
+      "height": 757
+    },
+    "investigation": {
+      "top": 3532,
+      "bottom": 5524,
+      "height": 1992
+    },
+    "worked": {
+      "top": 3790,
+      "bottom": 5524,
+      "height": 1734
+    },
+    "interpretation": {
+      "top": 5546,
+      "bottom": 6116,
+      "height": 570
+    },
+    "check": {
+      "top": 6148,
+      "bottom": 6943,
+      "height": 795
+    },
+    "completion": {
+      "top": 7271,
+      "bottom": 7388,
+      "height": 116
+    },
+    "evidence": {
+      "top": 7643,
+      "bottom": 8171,
+      "height": 528
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "delays-and-changing-baselines",
+    "width": 320,
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 10093,
+      "height": 9911
+    },
+    "prediction": {
+      "top": 2653,
+      "bottom": 3496,
+      "height": 843
+    },
+    "investigation": {
+      "top": 3528,
+      "bottom": 6286,
+      "height": 2759
+    },
+    "worked": {
+      "top": 3786,
+      "bottom": 6286,
+      "height": 2501
+    },
+    "interpretation": {
+      "top": 6308,
+      "bottom": 7036,
+      "height": 728
+    },
+    "check": {
+      "top": 7068,
+      "bottom": 7920,
+      "height": 852
+    },
+    "completion": {
+      "top": 8220,
+      "bottom": 8336,
+      "height": 116
+    },
+    "evidence": {
+      "top": 8568,
+      "bottom": 9277,
+      "height": 709
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "adaptation-and-recovery",
+    "width": 320,
+    "viewport": {
+      "width": 320,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 9482,
+      "height": 9300
+    },
+    "prediction": {
+      "top": 2352,
+      "bottom": 3109,
+      "height": 757
+    },
+    "investigation": {
+      "top": 3141,
+      "bottom": 5821,
+      "height": 2680
+    },
+    "worked": {
+      "top": 3399,
+      "bottom": 5821,
+      "height": 2422
+    },
+    "interpretation": {
+      "top": 5843,
+      "bottom": 6469,
+      "height": 627
+    },
+    "check": {
+      "top": 6501,
+      "bottom": 7468,
+      "height": 966
+    },
+    "completion": {
+      "top": 7796,
+      "bottom": 7912,
+      "height": 116
+    },
+    "evidence": {
+      "top": 8231,
+      "bottom": 8666,
+      "height": 436
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 1,
+    "exploration": {
+      "inputTop": 36.15625,
+      "chartBottom": 481.859375,
+      "summaryBottom": 249.4375,
+      "viewport": 600,
+      "hostBorder": "1px",
+      "horizontalOverflow": 0
+    }
+  },
+  {
+    "id": "how-a-signal-reaches-a-cell",
+    "width": 390,
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 6749,
+      "height": 6567
+    },
+    "prediction": {
+      "top": 2467,
+      "bottom": 3087,
+      "height": 621
+    },
+    "investigation": {
+      "top": 3119,
+      "bottom": 3875,
+      "height": 756
+    },
+    "worked": {
+      "top": 3320,
+      "bottom": 3875,
+      "height": 555
+    },
+    "interpretation": {
+      "top": 3897,
+      "bottom": 4297,
+      "height": 401
+    },
+    "check": {
+      "top": 4329,
+      "bottom": 4954,
+      "height": 624
+    },
+    "completion": {
+      "top": 5225,
+      "bottom": 5320,
+      "height": 95
+    },
+    "evidence": {
+      "top": 5551,
+      "bottom": 6100,
+      "height": 549
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "hormones-versus-neurotransmitters",
+    "width": 390,
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 6254,
+      "height": 6072
+    },
+    "prediction": {
+      "top": 1796,
+      "bottom": 2388,
+      "height": 592
+    },
+    "investigation": {
+      "top": 2420,
+      "bottom": 3283,
+      "height": 863
+    },
+    "worked": {
+      "top": 2593,
+      "bottom": 3283,
+      "height": 690
+    },
+    "interpretation": {
+      "top": 3304,
+      "bottom": 3705,
+      "height": 401
+    },
+    "check": {
+      "top": 3737,
+      "bottom": 4418,
+      "height": 681
+    },
+    "completion": {
+      "top": 4661,
+      "bottom": 4756,
+      "height": 95
+    },
+    "evidence": {
+      "top": 4987,
+      "bottom": 5605,
+      "height": 618
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "receptors-and-target-cells",
+    "width": 390,
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 6989,
+      "height": 6808
+    },
+    "prediction": {
+      "top": 2123,
+      "bottom": 2630,
+      "height": 507
+    },
+    "investigation": {
+      "top": 2662,
+      "bottom": 3909,
+      "height": 1247
+    },
+    "worked": {
+      "top": 2863,
+      "bottom": 3909,
+      "height": 1046
+    },
+    "interpretation": {
+      "top": 3930,
+      "bottom": 4416,
+      "height": 486
+    },
+    "check": {
+      "top": 4448,
+      "bottom": 5158,
+      "height": 710
+    },
+    "completion": {
+      "top": 5429,
+      "bottom": 5524,
+      "height": 95
+    },
+    "evidence": {
+      "top": 5837,
+      "bottom": 6341,
+      "height": 505
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 1
+  },
+  {
+    "id": "why-one-signal-has-many-effects",
+    "width": 390,
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 6312,
+      "height": 6130
+    },
+    "prediction": {
+      "top": 1819,
+      "bottom": 2411,
+      "height": 592
+    },
+    "investigation": {
+      "top": 2443,
+      "bottom": 3410,
+      "height": 967
+    },
+    "worked": {
+      "top": 2616,
+      "bottom": 3410,
+      "height": 795
+    },
+    "interpretation": {
+      "top": 3432,
+      "bottom": 3918,
+      "height": 486
+    },
+    "check": {
+      "top": 3950,
+      "bottom": 4603,
+      "height": 653
+    },
+    "completion": {
+      "top": 4874,
+      "bottom": 4969,
+      "height": 95
+    },
+    "evidence": {
+      "top": 5182,
+      "bottom": 5663,
+      "height": 482
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "homeostasis",
+    "width": 390,
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 7234,
+      "height": 7053
+    },
+    "prediction": {
+      "top": 1843,
+      "bottom": 2520,
+      "height": 678
+    },
+    "investigation": {
+      "top": 2552,
+      "bottom": 4378,
+      "height": 1826
+    },
+    "worked": {
+      "top": 2782,
+      "bottom": 4378,
+      "height": 1596
+    },
+    "interpretation": {
+      "top": 4400,
+      "bottom": 4886,
+      "height": 486
+    },
+    "check": {
+      "top": 4918,
+      "bottom": 5599,
+      "height": 681
+    },
+    "completion": {
+      "top": 5842,
+      "bottom": 5936,
+      "height": 95
+    },
+    "evidence": {
+      "top": 6149,
+      "bottom": 6586,
+      "height": 437
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "negative-feedback",
+    "width": 390,
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 7888,
+      "height": 7706
+    },
+    "prediction": {
+      "top": 2368,
+      "bottom": 3046,
+      "height": 678
+    },
+    "investigation": {
+      "top": 3078,
+      "bottom": 5018,
+      "height": 1940
+    },
+    "worked": {
+      "top": 3279,
+      "bottom": 5018,
+      "height": 1739
+    },
+    "interpretation": {
+      "top": 5040,
+      "bottom": 5469,
+      "height": 429
+    },
+    "check": {
+      "top": 5501,
+      "bottom": 6182,
+      "height": 681
+    },
+    "completion": {
+      "top": 6454,
+      "bottom": 6548,
+      "height": 95
+    },
+    "evidence": {
+      "top": 6780,
+      "bottom": 7240,
+      "height": 460
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "delays-and-changing-baselines",
+    "width": 390,
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 9008,
+      "height": 8827
+    },
+    "prediction": {
+      "top": 2176,
+      "bottom": 2911,
+      "height": 735
+    },
+    "investigation": {
+      "top": 2943,
+      "bottom": 5770,
+      "height": 2828
+    },
+    "worked": {
+      "top": 3172,
+      "bottom": 5770,
+      "height": 2598
+    },
+    "interpretation": {
+      "top": 5792,
+      "bottom": 6379,
+      "height": 588
+    },
+    "check": {
+      "top": 6411,
+      "bottom": 7121,
+      "height": 710
+    },
+    "completion": {
+      "top": 7392,
+      "bottom": 7487,
+      "height": 95
+    },
+    "evidence": {
+      "top": 7719,
+      "bottom": 8360,
+      "height": 641
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "adaptation-and-recovery",
+    "width": 390,
+    "viewport": {
+      "width": 390,
+      "height": 600
+    },
+    "overflow": 0,
+    "main": {
+      "top": 182,
+      "bottom": 8292,
+      "height": 8111
+    },
+    "prediction": {
+      "top": 1949,
+      "bottom": 2569,
+      "height": 621
+    },
+    "investigation": {
+      "top": 2601,
+      "bottom": 5265,
+      "height": 2663
+    },
+    "worked": {
+      "top": 2831,
+      "bottom": 5265,
+      "height": 2434
+    },
+    "interpretation": {
+      "top": 5286,
+      "bottom": 5772,
+      "height": 486
+    },
+    "check": {
+      "top": 5804,
+      "bottom": 6599,
+      "height": 795
+    },
+    "completion": {
+      "top": 6871,
+      "bottom": 6966,
+      "height": 95
+    },
+    "evidence": {
+      "top": 7253,
+      "bottom": 7644,
+      "height": 391
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 1
+  },
+  {
+    "id": "how-a-signal-reaches-a-cell",
+    "width": 820,
+    "viewport": {
+      "width": 820,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 133,
+      "bottom": 4677,
+      "height": 4544
+    },
+    "prediction": {
+      "top": 1665,
+      "bottom": 2072,
+      "height": 407
+    },
+    "investigation": {
+      "top": 2104,
+      "bottom": 2621,
+      "height": 518
+    },
+    "worked": {
+      "top": 2248,
+      "bottom": 2621,
+      "height": 373
+    },
+    "interpretation": {
+      "top": 2643,
+      "bottom": 2873,
+      "height": 230
+    },
+    "check": {
+      "top": 2905,
+      "bottom": 3338,
+      "height": 433
+    },
+    "completion": {
+      "top": 3523,
+      "bottom": 3589,
+      "height": 65
+    },
+    "evidence": {
+      "top": 3814,
+      "bottom": 4228,
+      "height": 414
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "hormones-versus-neurotransmitters",
+    "width": 820,
+    "viewport": {
+      "width": 820,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 133,
+      "bottom": 4212,
+      "height": 4079
+    },
+    "prediction": {
+      "top": 1137,
+      "bottom": 1572,
+      "height": 435
+    },
+    "investigation": {
+      "top": 1604,
+      "bottom": 2099,
+      "height": 495
+    },
+    "worked": {
+      "top": 1749,
+      "bottom": 2099,
+      "height": 351
+    },
+    "interpretation": {
+      "top": 2121,
+      "bottom": 2380,
+      "height": 259
+    },
+    "check": {
+      "top": 2412,
+      "bottom": 2873,
+      "height": 461
+    },
+    "completion": {
+      "top": 3059,
+      "bottom": 3124,
+      "height": 65
+    },
+    "evidence": {
+      "top": 3349,
+      "bottom": 3763,
+      "height": 414
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "receptors-and-target-cells",
+    "width": 820,
+    "viewport": {
+      "width": 820,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 133,
+      "bottom": 4987,
+      "height": 4853
+    },
+    "prediction": {
+      "top": 1276,
+      "bottom": 1683,
+      "height": 407
+    },
+    "investigation": {
+      "top": 1715,
+      "bottom": 2885,
+      "height": 1170
+    },
+    "worked": {
+      "top": 1859,
+      "bottom": 2885,
+      "height": 1026
+    },
+    "interpretation": {
+      "top": 2907,
+      "bottom": 3165,
+      "height": 259
+    },
+    "check": {
+      "top": 3197,
+      "bottom": 3659,
+      "height": 461
+    },
+    "completion": {
+      "top": 3844,
+      "bottom": 3910,
+      "height": 65
+    },
+    "evidence": {
+      "top": 4191,
+      "bottom": 4537,
+      "height": 346
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 1,
+    "exploration": {
+      "inputTop": 35.703125,
+      "chartBottom": 339.734375,
+      "summaryBottom": 58.015625,
+      "viewport": 900,
+      "hostBorder": "1px",
+      "horizontalOverflow": 0
+    }
+  },
+  {
+    "id": "why-one-signal-has-many-effects",
+    "width": 820,
+    "viewport": {
+      "width": 820,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 133,
+      "bottom": 4455,
+      "height": 4322
+    },
+    "prediction": {
+      "top": 1163,
+      "bottom": 1570,
+      "height": 407
+    },
+    "investigation": {
+      "top": 1602,
+      "bottom": 2410,
+      "height": 808
+    },
+    "worked": {
+      "top": 1747,
+      "bottom": 2410,
+      "height": 663
+    },
+    "interpretation": {
+      "top": 2432,
+      "bottom": 2690,
+      "height": 259
+    },
+    "check": {
+      "top": 2722,
+      "bottom": 3183,
+      "height": 461
+    },
+    "completion": {
+      "top": 3369,
+      "bottom": 3434,
+      "height": 65
+    },
+    "evidence": {
+      "top": 3660,
+      "bottom": 4006,
+      "height": 346
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "homeostasis",
+    "width": 820,
+    "viewport": {
+      "width": 820,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 133,
+      "bottom": 4703,
+      "height": 4569
+    },
+    "prediction": {
+      "top": 1194,
+      "bottom": 1629,
+      "height": 435
+    },
+    "investigation": {
+      "top": 1661,
+      "bottom": 2674,
+      "height": 1013
+    },
+    "worked": {
+      "top": 1834,
+      "bottom": 2674,
+      "height": 840
+    },
+    "interpretation": {
+      "top": 2695,
+      "bottom": 2954,
+      "height": 259
+    },
+    "check": {
+      "top": 2986,
+      "bottom": 3475,
+      "height": 490
+    },
+    "completion": {
+      "top": 3661,
+      "bottom": 3726,
+      "height": 65
+    },
+    "evidence": {
+      "top": 3952,
+      "bottom": 4253,
+      "height": 302
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "negative-feedback",
+    "width": 820,
+    "viewport": {
+      "width": 820,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 133,
+      "bottom": 5558,
+      "height": 5425
+    },
+    "prediction": {
+      "top": 1678,
+      "bottom": 2085,
+      "height": 407
+    },
+    "investigation": {
+      "top": 2117,
+      "bottom": 3558,
+      "height": 1440
+    },
+    "worked": {
+      "top": 2262,
+      "bottom": 3558,
+      "height": 1296
+    },
+    "interpretation": {
+      "top": 3579,
+      "bottom": 3838,
+      "height": 259
+    },
+    "check": {
+      "top": 3870,
+      "bottom": 4331,
+      "height": 461
+    },
+    "completion": {
+      "top": 4517,
+      "bottom": 4582,
+      "height": 65
+    },
+    "evidence": {
+      "top": 4807,
+      "bottom": 5109,
+      "height": 302
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "delays-and-changing-baselines",
+    "width": 820,
+    "viewport": {
+      "width": 820,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 133,
+      "bottom": 5889,
+      "height": 5756
+    },
+    "prediction": {
+      "top": 1295,
+      "bottom": 1759,
+      "height": 464
+    },
+    "investigation": {
+      "top": 1791,
+      "bottom": 3680,
+      "height": 1889
+    },
+    "worked": {
+      "top": 1964,
+      "bottom": 3680,
+      "height": 1716
+    },
+    "interpretation": {
+      "top": 3702,
+      "bottom": 4033,
+      "height": 332
+    },
+    "check": {
+      "top": 4065,
+      "bottom": 4526,
+      "height": 461
+    },
+    "completion": {
+      "top": 4712,
+      "bottom": 4777,
+      "height": 65
+    },
+    "evidence": {
+      "top": 5002,
+      "bottom": 5439,
+      "height": 437
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "adaptation-and-recovery",
+    "width": 820,
+    "viewport": {
+      "width": 820,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 133,
+      "bottom": 5558,
+      "height": 5424
+    },
+    "prediction": {
+      "top": 1189,
+      "bottom": 1624,
+      "height": 435
+    },
+    "investigation": {
+      "top": 1656,
+      "bottom": 3467,
+      "height": 1811
+    },
+    "worked": {
+      "top": 1801,
+      "bottom": 3467,
+      "height": 1666
+    },
+    "interpretation": {
+      "top": 3489,
+      "bottom": 3776,
+      "height": 287
+    },
+    "check": {
+      "top": 3808,
+      "bottom": 4297,
+      "height": 490
+    },
+    "completion": {
+      "top": 4483,
+      "bottom": 4548,
+      "height": 65
+    },
+    "evidence": {
+      "top": 4830,
+      "bottom": 5108,
+      "height": 279
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 1,
+    "exploration": {
+      "inputTop": 36.359375,
+      "chartBottom": 267.796875,
+      "summaryBottom": -0.265625,
+      "viewport": 900,
+      "hostBorder": "1px",
+      "horizontalOverflow": 0
+    }
+  },
+  {
+    "id": "how-a-signal-reaches-a-cell",
+    "width": 1440,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 74,
+      "bottom": 4691,
+      "height": 4618
+    },
+    "prediction": {
+      "top": 1617,
+      "bottom": 2042,
+      "height": 425
+    },
+    "investigation": {
+      "top": 2074,
+      "bottom": 2602,
+      "height": 527
+    },
+    "worked": {
+      "top": 2229,
+      "bottom": 2602,
+      "height": 373
+    },
+    "interpretation": {
+      "top": 2624,
+      "bottom": 2863,
+      "height": 240
+    },
+    "check": {
+      "top": 2895,
+      "bottom": 3346,
+      "height": 451
+    },
+    "completion": {
+      "top": 3541,
+      "bottom": 3607,
+      "height": 65
+    },
+    "evidence": {
+      "top": 3832,
+      "bottom": 4224,
+      "height": 392
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "hormones-versus-neurotransmitters",
+    "width": 1440,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 74,
+      "bottom": 4116,
+      "height": 4042
+    },
+    "prediction": {
+      "top": 1095,
+      "bottom": 1520,
+      "height": 425
+    },
+    "investigation": {
+      "top": 1552,
+      "bottom": 2055,
+      "height": 503
+    },
+    "worked": {
+      "top": 1677,
+      "bottom": 2055,
+      "height": 377
+    },
+    "interpretation": {
+      "top": 2076,
+      "bottom": 2287,
+      "height": 211
+    },
+    "check": {
+      "top": 2319,
+      "bottom": 2770,
+      "height": 451
+    },
+    "completion": {
+      "top": 2966,
+      "bottom": 3031,
+      "height": 65
+    },
+    "evidence": {
+      "top": 3256,
+      "bottom": 3648,
+      "height": 392
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "receptors-and-target-cells",
+    "width": 1440,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 74,
+      "bottom": 4971,
+      "height": 4897
+    },
+    "prediction": {
+      "top": 1227,
+      "bottom": 1652,
+      "height": 425
+    },
+    "investigation": {
+      "top": 1684,
+      "bottom": 2836,
+      "height": 1152
+    },
+    "worked": {
+      "top": 1838,
+      "bottom": 2836,
+      "height": 997
+    },
+    "interpretation": {
+      "top": 2857,
+      "bottom": 3125,
+      "height": 268
+    },
+    "check": {
+      "top": 3157,
+      "bottom": 3637,
+      "height": 479
+    },
+    "completion": {
+      "top": 3832,
+      "bottom": 3897,
+      "height": 65
+    },
+    "evidence": {
+      "top": 4179,
+      "bottom": 4503,
+      "height": 324
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 1
+  },
+  {
+    "id": "why-one-signal-has-many-effects",
+    "width": 1440,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 74,
+      "bottom": 4482,
+      "height": 4408
+    },
+    "prediction": {
+      "top": 1121,
+      "bottom": 1546,
+      "height": 425
+    },
+    "investigation": {
+      "top": 1578,
+      "bottom": 2403,
+      "height": 825
+    },
+    "worked": {
+      "top": 1733,
+      "bottom": 2403,
+      "height": 671
+    },
+    "interpretation": {
+      "top": 2425,
+      "bottom": 2693,
+      "height": 268
+    },
+    "check": {
+      "top": 2725,
+      "bottom": 3204,
+      "height": 479
+    },
+    "completion": {
+      "top": 3400,
+      "bottom": 3465,
+      "height": 65
+    },
+    "evidence": {
+      "top": 3690,
+      "bottom": 4014,
+      "height": 324
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "homeostasis",
+    "width": 1440,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 74,
+      "bottom": 4672,
+      "height": 4599
+    },
+    "prediction": {
+      "top": 1152,
+      "bottom": 1605,
+      "height": 454
+    },
+    "investigation": {
+      "top": 1637,
+      "bottom": 2610,
+      "height": 972
+    },
+    "worked": {
+      "top": 1791,
+      "bottom": 2610,
+      "height": 818
+    },
+    "interpretation": {
+      "top": 2631,
+      "bottom": 2899,
+      "height": 268
+    },
+    "check": {
+      "top": 2931,
+      "bottom": 3439,
+      "height": 508
+    },
+    "completion": {
+      "top": 3635,
+      "bottom": 3700,
+      "height": 65
+    },
+    "evidence": {
+      "top": 3925,
+      "bottom": 4204,
+      "height": 279
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "negative-feedback",
+    "width": 1440,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 74,
+      "bottom": 5621,
+      "height": 5547
+    },
+    "prediction": {
+      "top": 1693,
+      "bottom": 2118,
+      "height": 425
+    },
+    "investigation": {
+      "top": 2150,
+      "bottom": 3615,
+      "height": 1465
+    },
+    "worked": {
+      "top": 2305,
+      "bottom": 3615,
+      "height": 1311
+    },
+    "interpretation": {
+      "top": 3637,
+      "bottom": 3905,
+      "height": 268
+    },
+    "check": {
+      "top": 3937,
+      "bottom": 4388,
+      "height": 451
+    },
+    "completion": {
+      "top": 4583,
+      "bottom": 4648,
+      "height": 65
+    },
+    "evidence": {
+      "top": 4874,
+      "bottom": 5153,
+      "height": 279
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "delays-and-changing-baselines",
+    "width": 1440,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 74,
+      "bottom": 5865,
+      "height": 5792
+    },
+    "prediction": {
+      "top": 1280,
+      "bottom": 1733,
+      "height": 454
+    },
+    "investigation": {
+      "top": 1765,
+      "bottom": 3651,
+      "height": 1886
+    },
+    "worked": {
+      "top": 1920,
+      "bottom": 3651,
+      "height": 1732
+    },
+    "interpretation": {
+      "top": 3673,
+      "bottom": 3986,
+      "height": 313
+    },
+    "check": {
+      "top": 4018,
+      "bottom": 4497,
+      "height": 479
+    },
+    "completion": {
+      "top": 4692,
+      "bottom": 4758,
+      "height": 65
+    },
+    "evidence": {
+      "top": 4983,
+      "bottom": 5397,
+      "height": 415
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 0
+  },
+  {
+    "id": "adaptation-and-recovery",
+    "width": 1440,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "overflow": 0,
+    "main": {
+      "top": 74,
+      "bottom": 5531,
+      "height": 5457
+    },
+    "prediction": {
+      "top": 1150,
+      "bottom": 1575,
+      "height": 425
+    },
+    "investigation": {
+      "top": 1607,
+      "bottom": 3464,
+      "height": 1857
+    },
+    "worked": {
+      "top": 1761,
+      "bottom": 3464,
+      "height": 1703
+    },
+    "interpretation": {
+      "top": 3486,
+      "bottom": 3754,
+      "height": 268
+    },
+    "check": {
+      "top": 3786,
+      "bottom": 4265,
+      "height": 479
+    },
+    "completion": {
+      "top": 4461,
+      "bottom": 4526,
+      "height": 65
+    },
+    "evidence": {
+      "top": 4807,
+      "bottom": 5063,
+      "height": 256
+    },
+    "requiredControls": 0,
+    "optionalExplorers": 1
+  }
+]

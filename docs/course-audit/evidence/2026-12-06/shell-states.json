@@ -1,0 +1,44 @@
+{
+  "wrong": "Not quite. Finding X in a sample establishes its presence there, not whether individual cells recognise or respond to it.",
+  "changedChoice": {
+    "selected": "1",
+    "feedback": "Not quite. Finding X in a sample establishes its presence there, not whether individual cells recognise or respond to it.",
+    "status": "incorrect"
+  },
+  "correct": "Correct. Exactly. The signal and the effect are separate quantities, and each needs its own evidence.",
+  "first": {
+    "prediction": "1",
+    "signal": "20",
+    "note": "Fictional note: check target recognition.",
+    "mark": true
+  },
+  "export": {
+    "schema": "human-biochemistry-lab:reading:v1",
+    "read": [
+      "how-a-signal-reaches-a-cell"
+    ],
+    "lastVisited": "how-a-signal-reaches-a-cell"
+  },
+  "returned": {
+    "prediction": 0,
+    "signal": "4",
+    "note": "",
+    "mark": true
+  },
+  "resume": "./lessons/hormones-versus-neurotransmitters/",
+  "progress": "1 of 8 marked as read",
+  "unsaved": "Course not saved for offline use. Up to date with the online release.",
+  "failed": "Course not saved for offline use. Up to date with the online release. Failed to fetch. Retry using the offline controls when connected.",
+  "ready": "Downloaded and ready to use offline (release 87d709d7). Up to date with the online release. Offline download verified. You can disconnect now.",
+  "cold": 1,
+  "checkFail": "Downloaded and ready to use offline (release 87d709d7). Could not check the online release. Your saved copy is not changed.",
+  "removed": "Course not saved for offline use. Could not check the online release. Your saved copy is not changed. Offline course files removed. Reading progress was not changed.",
+  "denied": "Browser storage is not available. Reading progress can be kept only on this page until you reload or leave. Export it before leaving if needed.",
+  "deniedExport": {
+    "schema": "human-biochemistry-lab:reading:v1",
+    "read": [
+      "homeostasis"
+    ],
+    "lastVisited": "homeostasis"
+  }
+}

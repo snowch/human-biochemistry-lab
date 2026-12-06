@@ -6,7 +6,7 @@ import { validateReports } from './editorial-gate.mjs';
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isSlug = v => typeof v === 'string' && slug.test(v);
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
-const labKinds = new Set(['receptor', 'feedback']);
+const labKinds = new Set(['receptor', 'feedback', 'concept']);
 const isText = v => typeof v === 'string' && v.trim().length > 0;
 const isList = (v, predicate) => Array.isArray(v) && v.length > 0 && v.every(predicate);
 const isUrl = v => {

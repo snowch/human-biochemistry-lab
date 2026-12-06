@@ -51,11 +51,11 @@ test('full curriculum has exactly 15 consecutive chapters, each with four lesson
   assert.deepEqual(validateContent(chapters,evidence),[]);
 });
 
-test('published lessons accept the receptor and feedback typed labs only with a nonempty prompt', async () => {
+test('published lessons accept receptor, concept and feedback typed worked comparisons only with a nonempty prompt', async () => {
   const {chapters,evidence}=await readContent();
   const receptor=chapters.find(chapter=>chapter.number===1).lessons;
   const feedback=chapters.find(chapter=>chapter.number===2).lessons;
-  assert(receptor.every(lesson=>lesson.lab.kind==='receptor'));
+  assert.deepEqual(receptor.map(lesson=>lesson.lab.kind),['receptor','concept','receptor','receptor']);
   assert(feedback.every(lesson=>lesson.lab.kind==='feedback'));
   assert.deepEqual(validateContent(chapters,evidence),[]);
   const lesson=feedback[0];

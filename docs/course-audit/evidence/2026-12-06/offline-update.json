@@ -1,0 +1,10 @@
+{
+  "old": "87d709d7d75e727dbff228b6c5e5dff733d7dafcac972a89e45e1af981d8d9af",
+  "available": "Downloaded and ready to use offline (release 87d709d7). An updated course release is available. Download it explicitly to replace the offline copy.",
+  "failed": "Downloaded and ready to use offline (release 87d709d7). An updated course release is available. Download it explicitly to replace the offline copy. Could not verify course file: assets/site.css. Retry using the offline controls when connected.",
+  "ready": "Downloaded and ready to use offline (release 986e3abc). Select Reload saved course to load the verified saved release. Up to date with the online release. Offline download verified. You can disconnect now.",
+  "loadedBefore": "87d709d7d75e727dbff228b6c5e5dff733d7dafcac972a89e45e1af981d8d9af",
+  "loadedAfter": "986e3abc92e83585159e515d47f11dddbe106829ee2aa8e42edd021a7a257dd6",
+  "new": "986e3abc92e83585159e515d47f11dddbe106829ee2aa8e42edd021a7a257dd6",
+  "resolved": "Downloaded and ready to use offline (release 986e3abc). Up to date with the online release."
+}
