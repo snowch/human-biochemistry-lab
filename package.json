@@ -1,0 +1,22 @@
+{
+  "name": "human-biochemistry-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Original browser-based educational human physiology course",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate-content.mjs",
+    "build": "npm run validate && node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:e2e": "playwright test",
+    "preview": "node scripts/serve.mjs",
+    "check": "npm run build && npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.2"
+  }
+}

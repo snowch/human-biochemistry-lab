@@ -1,0 +1,17 @@
+# Design, source and asset attribution
+
+This is an original course. The owner-provided design references were inspected in their deployed forms and, where available, their source repositories:
+
+- Scientific Method Lab: reading-first course shell, search, prediction, experiment, interpretation, independent check, progress and deliberate offline saving.
+- Digital Design: progressive exploration with visual models.
+- Wellbeing Lab: voluntary participation and personal-observation privacy.
+- Common Ground Biological Psychology and Neuroscience: approachable explanations and contextual examples.
+- Labs catalogue: course discoverability and consistent links (authoritative source: `snowch/snowch.github.io`, `labs.md`).
+
+No reference-site code, prose or artwork is reproduced. UI styling uses local system fonts, original vector diagrams and reusable CSS variables; there are no third-party runtime assets. Scientific references are individually documented in the evidence registry. The abstract model has calculated illustrative values, not redistributed data or claims about human concentrations.
+
+See `src/site.css` for design tokens, colour themes, spacing and layout. Keep controls operable by keyboard, provide exact tables for plotted results and test at narrow and wide viewport widths.
+
+## Deliberate offline access
+
+A service worker manages only this course's base path. The build fingerprints all core files and emits a SHA-256 integrity manifest. Registration does not download lessons; the learner must select **Save offline copy**. A saved release is served from its verified cache until explicitly updated or removed. **Check for updates** retrieves the current manifest without replacing the saved release. Updates stage a complete new release, verify each file against the manifest, and switch the active release only after success. Reload the course to use the new release. Failure preserves the previous release; removal clears only this course's caches, not progress or other courses. Browser storage can be evicted, so recheck readiness before going offline.
