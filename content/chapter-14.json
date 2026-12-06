@@ -1,0 +1,24 @@
+{
+  "id": "individual-differences",
+  "number": 14,
+  "title": "Individual differences",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "age-and-life-stages",
+      "title": "Age and life stages"
+    },
+    {
+      "id": "biological-variation",
+      "title": "Biological variation"
+    },
+    {
+      "id": "expectations-and-context",
+      "title": "Expectations and context"
+    },
+    {
+      "id": "medication-and-measurement-limitations",
+      "title": "Medication and measurement limitations"
+    }
+  ]
+}

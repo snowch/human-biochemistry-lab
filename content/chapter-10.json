@@ -1,0 +1,24 @@
+{
+  "id": "movement-and-wellbeing",
+  "number": 10,
+  "title": "Movement and wellbeing",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "acute-responses-to-movement",
+      "title": "Acute responses to movement"
+    },
+    {
+      "id": "endorphins-and-endocannabinoids",
+      "title": "Endorphins and endocannabinoids"
+    },
+    {
+      "id": "mood-effort-and-recovery",
+      "title": "Mood, effort and recovery"
+    },
+    {
+      "id": "evidence-and-individual-variation",
+      "title": "Evidence and individual variation"
+    }
+  ]
+}

@@ -1,6 +1,11 @@
 # Content and evidence
 
-The build uses JSON content, semantic HTML and small browser modules. `content/chapter-1.json` is the first vertical slice. A chapter has a stable slug `id`, positive `number`, `title`, `description`, and exactly four `lessons`. Lesson fields:
+The build uses JSON content, semantic HTML and small browser modules. `content/chapter-1.json` is the first vertical slice. All 15 chapters are separate `content/chapter-N.json` records with stable slug `id`, consecutive `number`, `title`, explicit `status`, and exactly four `lessons` with globally unique IDs.
+
+- A `planned` chapter is strictly an outline: `id`, `number`, `title`, `status:"planned"`, and four lesson objects containing **only** `id` and `title`. No lesson prose, descriptions, evidence, models, or assessments may be present. Chapter and lesson URLs render honest planned shells; planned pages do not count toward progress, resume, or review approval.
+- A `published` chapter has `status:"published"`, a chapter `description`, and complete lesson records. To publish an outline, keep its IDs and titles stable, add all required material and evidence, set the status to published, and obtain an independent approved review before merge. Empty or partial lessons cannot be promoted.
+
+Published lesson fields:
 
 - stable slug `id`, `title`, opening `question`, `outcome`, `intro`;
 - `definitions`: term/definition pairs;
@@ -16,6 +21,6 @@ Run `npm run validate` to detect incomplete records, mismatched claim links, orp
 
 ## Scientific editorial gate
 
-Each chapter must have an approved, current report in `content/reviews/<chapter-id>.json` with `chapterId`, `reviewer` (the independent Codex scientific editorial agent), ISO `reviewedAt`, `decision`, `claims` (each ID, assessment, sourceLocation, notes), `lessonFindings` (lessonId and notes), `modelNotes`, `findings`, `limitations`, and `contentDigest`. See the [editorial protocol](editorial.md). Approval is not a clinical evidence rating or a qualified human review.
+Each published chapter must have an approved, current report in `content/reviews/<chapter-id>.json` with `chapterId`, `reviewer` (the independent Codex scientific editorial agent), ISO `reviewedAt`, `decision`, `claims` (each ID, assessment, sourceLocation, notes), `lessonFindings` (lessonId and notes), `modelNotes`, `findings`, `limitations`, and `contentDigest`. See the [editorial protocol](editorial.md). Approval is not a clinical evidence rating or a qualified human review.
 
-Run `node scripts/editorial-gate.mjs digest <chapter-id>` to compute the current fingerprint for the independent reviewer. This read-only command does not approve anything. `npm run validate` requires that the review report match the content, evidence and reviewed scientific source assets; `npm run build` and CI run this gate. Non-informational findings require explicit resolutions. When adding a scientifically meaningful component or illustration, extend the reviewed source list in `scripts/editorial-gate.mjs`.
+Run `node scripts/editorial-gate.mjs digest <chapter-id>` to compute the current fingerprint for the independent reviewer. This read-only command does not approve anything. `npm run validate` requires that the review report match the content, evidence and reviewed scientific source assets; it rejects malformed planned outlines and evidence linked to planned lessons. Planned chapters are not editorially approved; they are eligible only after completing the full published schema. `npm run build` and CI run this gate. Non-informational findings require explicit resolutions. When adding a scientifically meaningful component or illustration, extend the reviewed source list in `scripts/editorial-gate.mjs`.

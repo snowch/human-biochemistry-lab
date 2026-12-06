@@ -1,0 +1,24 @@
+{
+  "id": "measuring-our-chemistry",
+  "number": 3,
+  "title": "Measuring our chemistry",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "what-a-biomarker-measures",
+      "title": "What a biomarker measures"
+    },
+    {
+      "id": "timing-and-variability",
+      "title": "Timing and variability"
+    },
+    {
+      "id": "correlation-versus-causation",
+      "title": "Correlation versus causation"
+    },
+    {
+      "id": "what-replication-adds",
+      "title": "What replication adds"
+    }
+  ]
+}

@@ -6,7 +6,7 @@ An original, free browser course on chemical signalling, behaviour and evidence-
 
 ## Current coverage
 
-Foundation preview: Chapter 1, **Chemical communication**, four lessons. The wider 15-chapter curriculum is tracked in [issue #1](https://github.com/snowch/human-biochemistry-lab/issues/1). This is an educational draft, not medical advice. An independent Codex agent performs AI-assisted scientific editorial review; the course has not received qualified human scientific or medical approval.
+The entire 15-chapter, 60-lesson curriculum from [issue #1](https://github.com/snowch/human-biochemistry-lab/issues/1) is scaffolded. Chapter 1, **Chemical communication**, has four available lessons; the other 14 chapters and 56 lesson routes are clearly labelled planned and contain no lesson material. Only available lessons count toward reading progress. This is an educational draft, not medical advice. An independent Codex agent performs AI-assisted scientific editorial review; the course has not received qualified human scientific or medical approval.
 
 ## Development
 

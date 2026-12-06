@@ -1,0 +1,24 @@
+{
+  "id": "influencing-everyday-states",
+  "number": 13,
+  "title": "Influencing everyday states",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "attention-and-cognitive-reframing",
+      "title": "Attention and cognitive reframing"
+    },
+    {
+      "id": "self-talk-and-preparation",
+      "title": "Self-talk and preparation"
+    },
+    {
+      "id": "relaxation-and-breathing-awareness",
+      "title": "Relaxation and breathing awareness"
+    },
+    {
+      "id": "changing-cues-and-routines",
+      "title": "Changing cues and routines"
+    }
+  ]
+}

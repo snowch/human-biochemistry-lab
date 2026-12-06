@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import {
@@ -11,6 +12,7 @@ import {
 // written to content/reviews in the repository. They test only structural gates.
 const chapter = {
   id: 'fixture',
+  status: 'published',
   title: 'Test chapter',
   lessons: [
     { id: 'l1', title: 'Test lesson 1', sections: [{ paragraphs: ['Test text'] }] },
@@ -57,7 +59,7 @@ test('complete report for the exact reviewed inputs passes structural checks', (
 
 test('digest is deterministic for JSON key order and evidence registry order; unrelated chapter source records do not invalidate', () => {
   const expected = computeReviewDigest(chapter, evidence, sources);
-  const reorderedChapter = { lessons: chapter.lessons.map(l => Object.fromEntries(Object.entries(l).reverse())), title: chapter.title, id: chapter.id };
+  const reorderedChapter = { lessons: chapter.lessons.map(l => Object.fromEntries(Object.entries(l).reverse())), title: chapter.title, id: chapter.id, status: chapter.status };
   const reorderedEvidence = [...evidence].reverse().map(entry => Object.fromEntries(Object.entries(entry).reverse()));
   assert.equal(computeReviewDigest(reorderedChapter, reorderedEvidence, sources), expected);
   const changedOther = evidence.map(entry => entry.id === 'other' ? { ...entry, claim: 'Other chapter revised' } : entry);
@@ -157,11 +159,85 @@ test('disk gate requires a real file for each chapter and rejects unreadable, st
 
   await writeFile(path, JSON.stringify(createReport()));
   assert.deepEqual(await check(), []);
-  const otherChapter = { id: 'other-chapter', lessons: [{ id: 'different-chapter' }] };
+  const otherChapter = { id: 'other-chapter', status: 'published', lessons: [{ id: 'different-chapter' }] };
   const both = await validateReports([chapter, otherChapter], evidence, { rootDir: dir });
   assertFails(both, /other-chapter: missing independent report/);
   await writeFile(join(dir, 'src/communication-diagram.svg'), 'changed fixture diagram');
   assertFails(await check(), /stale/);
   await rm(join(dir, 'src/communication-diagram.svg'));
   assertFails(await check(), /failed to load reviewed source files/);
+});
+
+const plannedChapter = {
+  id: 'planned-fixture', number: 2, title: 'Planned test chapter', status: 'planned',
+  lessons: Array.from({length: 4}, (_, index) => ({
+    id: 'planned-lesson-' + (index + 1), title: 'Planned test lesson ' + (index + 1),
+  })),
+};
+
+test('planned chapters are never approved or digestible and unknown status is rejected', async () => {
+  assert.throws(() => computeReviewDigest(plannedChapter, evidence, sources), /Only published chapters/);
+  assertFails(validateReport(plannedChapter, evidence, sources, createReport()), /only published chapters/);
+  assert.deepEqual(await validateReports([plannedChapter], evidence, { rootDir: '/no-such-fixture-directory' }), []);
+  for (const status of [undefined, '', 'draft', 'PUBLISHED']) {
+    const unknown = {...plannedChapter, status};
+    assert.throws(() => computeReviewDigest(unknown, evidence, sources), /Only published chapters/);
+    assertFails(await validateReports([unknown], evidence), /invalid chapter status/);
+  }
+});
+
+test('a newly published chapter requires its own fresh editorial approval', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'hbl-promotion-test-'));
+  t.after(() => rm(dir, {recursive: true, force: true}));
+  for (const path of reviewSourcePaths) {
+    await mkdir(dirname(join(dir, path)), {recursive: true});
+    await writeFile(join(dir, path), sources[path]);
+  }
+  const oldPath = join(dir, 'content/reviews/fixture.json');
+  await mkdir(dirname(oldPath), {recursive: true});
+  await writeFile(oldPath, JSON.stringify(createReport()));
+
+  // Planned metadata does not need a report even alongside published content.
+  const gate = chapters => validateReports(chapters, evidence, {rootDir: dir});
+  assert.deepEqual(await gate([chapter, plannedChapter]), []);
+  const reportPath = join(dir, 'content/reviews/planned-fixture.json');
+  // Even malformed or empty files must fail, not imply reviewed planned content.
+  await writeFile(reportPath, '{malformed');
+  assertFails(await gate([chapter, plannedChapter]), /planned-fixture: planned chapters must not have a review report/);
+  await writeFile(reportPath, JSON.stringify(createReport()));
+  assertFails(await gate([chapter, plannedChapter]), /planned-fixture: planned chapters must not have a review report/);
+  await rm(reportPath);
+
+  // Synthetic gate-only records simulate a promotion; actual page publication
+  // separately requires every field of the full lesson schema.
+  const promoted = {...plannedChapter, status: 'published', description: 'Fixture draft',
+    lessons: plannedChapter.lessons.map(lesson => ({...lesson, intro: 'Fixture draft content'}))};
+  assertFails(await gate([chapter, promoted]), /planned-fixture: missing independent report/);
+
+  const approval = {
+    ...createReport(), chapterId: promoted.id,
+    contentDigest: computeReviewDigest(promoted, evidence, sources),
+    claims: [],
+    lessonFindings: promoted.lessons.map(lesson => ({lessonId: lesson.id, notes: 'Fixture check'})),
+  };
+  await writeFile(reportPath, JSON.stringify(approval));
+  assert.deepEqual(await gate([chapter, promoted]), []);
+
+  const revisedPromotion = {...promoted, description: 'Revised fixture draft'};
+  assertFails(await gate([chapter, revisedPromotion]), /planned-fixture: contentDigest is missing or stale/);
+});
+
+test('digest CLI refuses planned chapters before reading scientific review sources', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'hbl-planned-cli-test-'));
+  t.after(() => rm(dir, {recursive:true,force:true}));
+  const script = join(dir, 'scripts/editorial-gate.mjs');
+  await mkdir(dirname(script), {recursive:true});
+  await mkdir(join(dir, 'content'));
+  await writeFile(script, await readFile(new URL('../scripts/editorial-gate.mjs', import.meta.url)));
+  await writeFile(join(dir, 'content/chapter-2.json'), JSON.stringify(plannedChapter));
+  await writeFile(join(dir, 'content/evidence.json'), JSON.stringify([]));
+  const result = spawnSync(process.execPath, [script, 'digest', plannedChapter.id], {encoding:'utf8'});
+  assert.equal(result.status, 1);
+  assert.equal(result.stdout, '');
+  assert.match(result.stderr, /Cannot generate a scientific editorial review digest for non-published chapter/);
 });

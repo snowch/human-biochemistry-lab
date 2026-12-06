@@ -1,0 +1,24 @@
+{
+  "id": "biological-regulation",
+  "number": 2,
+  "title": "Biological regulation",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "homeostasis",
+      "title": "Homeostasis"
+    },
+    {
+      "id": "negative-feedback",
+      "title": "Negative feedback"
+    },
+    {
+      "id": "delays-and-changing-baselines",
+      "title": "Delays and changing baselines"
+    },
+    {
+      "id": "adaptation-and-recovery",
+      "title": "Adaptation and recovery"
+    }
+  ]
+}

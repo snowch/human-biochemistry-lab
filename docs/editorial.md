@@ -6,6 +6,8 @@ Human Biochemistry Lab is an educational draft, not a diagnostic or treatment re
 
 Chapter 1 teaches general human chemical communication using an abstract receptor model, not clinical interpretation, treatment or ways to manipulate physiology. Review records for published chapters are in [content/reviews](../content/reviews/).
 
+Planned chapters contain titles and stable IDs only. They do not have review reports, and the learner-facing pages explicitly say that content is not yet available and make no review-approval claim. Scientific editorial approval is required to promote each planned chapter to published, not to display its empty outline.
+
 ## Mandatory review before merge
 
 1. The implementer maps material scientific claims to bounded evidence records and supplies original, accessible explanations, investigations, assumptions, feedback and limitations.

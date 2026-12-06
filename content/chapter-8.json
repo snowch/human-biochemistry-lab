@@ -1,0 +1,24 @@
+{
+  "id": "sleep-and-wakefulness",
+  "number": 8,
+  "title": "Sleep and wakefulness",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "circadian-rhythms-and-melatonin",
+      "title": "Circadian rhythms and melatonin"
+    },
+    {
+      "id": "sleep-pressure-and-adenosine",
+      "title": "Sleep pressure and adenosine"
+    },
+    {
+      "id": "light-timing-and-daily-routines",
+      "title": "Light, timing and daily routines"
+    },
+    {
+      "id": "interpreting-sleep-observations",
+      "title": "Interpreting sleep observations"
+    }
+  ]
+}

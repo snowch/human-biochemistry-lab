@@ -1,0 +1,24 @@
+{
+  "id": "personal-investigations",
+  "number": 15,
+  "title": "Personal investigations",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "choosing-an-answerable-question",
+      "title": "Choosing an answerable question"
+    },
+    {
+      "id": "designing-a-fair-comparison",
+      "title": "Designing a fair comparison"
+    },
+    {
+      "id": "reading-noisy-observations",
+      "title": "Reading noisy observations"
+    },
+    {
+      "id": "reporting-a-cautious-conclusion",
+      "title": "Reporting a cautious conclusion"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "motivation-and-reward",
+  "number": 4,
+  "title": "Motivation and reward",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "dopamine-as-a-signalling-system",
+      "title": "Dopamine as a signalling system"
+    },
+    {
+      "id": "reward-prediction-and-learning",
+      "title": "Reward prediction and learning"
+    },
+    {
+      "id": "cues-anticipation-and-habits",
+      "title": "Cues, anticipation and habits"
+    },
+    {
+      "id": "making-task-initiation-easier",
+      "title": "Making task initiation easier"
+    }
+  ]
+}

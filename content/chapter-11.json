@@ -1,0 +1,24 @@
+{
+  "id": "social-connection",
+  "number": 11,
+  "title": "Social connection",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "oxytocin-and-social-context",
+      "title": "Oxytocin and social context"
+    },
+    {
+      "id": "social-safety-and-stress",
+      "title": "Social safety and stress"
+    },
+    {
+      "id": "bonding-without-chemical-determinism",
+      "title": "Bonding without chemical determinism"
+    },
+    {
+      "id": "trust-and-cooperation-evidence",
+      "title": "Trust and cooperation evidence"
+    }
+  ]
+}

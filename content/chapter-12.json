@@ -1,0 +1,24 @@
+{
+  "id": "energy-and-metabolism",
+  "number": 12,
+  "title": "Energy and metabolism",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "how-energy-regulation-works",
+      "title": "How energy regulation works"
+    },
+    {
+      "id": "thyroid-signalling",
+      "title": "Thyroid signalling"
+    },
+    {
+      "id": "interaction-with-sleep-and-activity",
+      "title": "Interaction with sleep and activity"
+    },
+    {
+      "id": "recognising-limits-of-self-observation",
+      "title": "Recognising limits of self-observation"
+    }
+  ]
+}

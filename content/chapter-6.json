@@ -1,0 +1,24 @@
+{
+  "id": "confidence-and-competition",
+  "number": 6,
+  "title": "Confidence and competition",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "testosterone-and-context",
+      "title": "Testosterone and context"
+    },
+    {
+      "id": "posture-and-the-power-pose-debate",
+      "title": "Posture and the power-pose debate"
+    },
+    {
+      "id": "self-talk-and-mental-rehearsal",
+      "title": "Self-talk and mental rehearsal"
+    },
+    {
+      "id": "confidence-versus-performance",
+      "title": "Confidence versus performance"
+    }
+  ]
+}

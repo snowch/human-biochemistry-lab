@@ -8,7 +8,7 @@ test('explicit offline save, cold lesson load, failed retry, and scoped removal'
   const lessonPath = await page.evaluate(async () => {
     const response = await fetch('offline-manifest.json');
     const manifest = await response.json();
-    const lesson = manifest.files.find(file => /^lessons\/[^/]+\/index\.html$/.test(file.path));
+    const lesson = manifest.files.find(file => file.path === 'lessons/how-a-signal-reaches-a-cell/index.html');
     // An unrelated same-origin cache must survive any course cleanup.
     await caches.open('another-course-fixture');
     return lesson.path.replace(/index\.html$/, '');
@@ -22,6 +22,12 @@ test('explicit offline save, cold lesson load, failed retry, and scoped removal'
   await cold.goto(lessonPath.slice(0, -1));
   expect(cold.url()).toMatch(new RegExp(lessonPath + '$'));
   await expect(cold.locator('main')).toBeVisible();
+  await expect(cold.locator('[data-receptor-lab]')).toBeVisible();
+  await cold.goto('chapters/biological-regulation/');
+  await expect(cold.locator('main')).toContainText(/planned/i);
+  await cold.goto('lessons/homeostasis/');
+  await expect(cold.locator('main')).toContainText(/planned/i);
+  await expect(cold.locator('#mark-read')).toHaveCount(0);
   await cold.locator('#offline > summary').click();
   await expect(cold.locator('#offline-status')).toContainText('Downloaded and ready to use offline');
   await expect(cold.locator('#offline-check')).toBeEnabled();

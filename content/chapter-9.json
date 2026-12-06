@@ -1,0 +1,24 @@
+{
+  "id": "hunger-and-cravings",
+  "number": 9,
+  "title": "Hunger and cravings",
+  "status": "planned",
+  "lessons": [
+    {
+      "id": "hunger-and-satiety-signals",
+      "title": "Hunger and satiety signals"
+    },
+    {
+      "id": "glp-1-ghrelin-leptin-and-insulin",
+      "title": "GLP-1, ghrelin, leptin and insulin"
+    },
+    {
+      "id": "food-cues-and-context",
+      "title": "Food cues and context"
+    },
+    {
+      "id": "hunger-habit-and-interpretation",
+      "title": "Hunger, habit and interpretation"
+    }
+  ]
+}
