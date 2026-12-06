@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createOfflineManifest } from './offline-manifest.mjs';
 import { validateReports } from './editorial-gate.mjs';
 import { validateContent } from './validate-content.mjs';
+import { compareFeedback, resetFeedback, formatIndex } from '../src/feedback-model.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = resolve(root, 'dist');
@@ -89,12 +90,13 @@ const footer = (base, reviewed) => `<footer class="site-footer">
 
 function layout({ base, title, description, main, lesson, reviewed = false }) {
   const published = lesson?.chapter.status === 'published';
+  const labKind = published ? lesson.lab.kind : null;
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="${esc(description)}"><meta name="course-version" content="{{OFFLINE_VERSION}}">
 <title>${esc(title)} · Human Biochemistry Lab</title>
-<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}assets/site.css">${published ? `<link rel="stylesheet" href="${base}assets/receptor-lab.css">` : ''}
-<script type="module" src="${base}assets/site.js"></script><script type="module" src="${base}assets/offline.js"></script>${published && lesson.lab.kind === 'receptor' ? `<script type="module" src="${base}assets/receptor-lab.js"></script>` : ''}
+<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="${base}assets/site.css">${labKind ? `<link rel="stylesheet" href="${base}assets/${labKind}-lab.css">` : ''}
+<script type="module" src="${base}assets/site.js"></script><script type="module" src="${base}assets/offline.js"></script>${labKind ? `<script type="module" src="${base}assets/${labKind}-lab.js"></script>` : ''}
 </head>
 <body data-base="${base}" data-lesson-ids="${esc(publishedLessons.map(l => l.id).join(' '))}"${published ? ` data-current-lesson="${esc(lesson.id)}"` : ''}>
 ${header(base)}
@@ -169,7 +171,58 @@ function fallbackLab() {
     <p>Both targets experience the same signal and have the same occupied fraction; the model response is larger in A because more receptors are available. These are mathematical indices, not biological predictions. JavaScript enables adjustable controls.</p>
   </div>`;
 }
+// Each paper path reproduces the comparisons asked for by its lesson, using
+// the same calculation and rounding as the interactive lab.
+const feedbackCases = {
+  'homeostasis': [
+    ['upward-off', 'Upward disturbance, no feedback in B', { strength: 'off', delay: 0 }],
+    ['downward-off', 'Downward disturbance, no feedback in B', { disturbance: -4, strength: 'off', delay: 0 }],
+  ],
+  'negative-feedback': [
+    ['upward-strong', 'Upward disturbance, strong feedback in B', { strength: 'strong', delay: 0 }],
+    ['upward-weak', 'Upward disturbance, weak feedback in B', { strength: 'weak', delay: 0 }],
+    ['downward-weak', 'Downward disturbance, weak feedback in B', { disturbance: -4, strength: 'weak', delay: 0 }],
+  ],
+  'delays-and-changing-baselines': [
+    ['strong-no-delay', 'Strong feedback in B, no delay', { strength: 'strong', delay: 0 }],
+    ['strong-delayed', 'Strong feedback in B, delay of two steps', { strength: 'strong', delay: 2 }],
+    ['strong-upward-reference', 'Strong feedback in B, no delay, upward reference change', { strength: 'strong', delay: 0, referenceChange: 2 }],
+  ],
+  'adaptation-and-recovery': [
+    ['unchanged-reference', 'Weak feedback in B, unchanged reference', { strength: 'weak', delay: 0 }],
+    ['downward-reference', 'Weak feedback in B, downward reference change', { strength: 'weak', delay: 0, referenceChange: -2 }],
+    ['downward-reference-off', 'No feedback in B, downward reference change', { strength: 'off', delay: 0, referenceChange: -2 }],
+  ],
+};
+function fallbackFeedbackLab(lesson) {
+  const cases = feedbackCases[lesson.id] ?? [['default', 'Default comparison', {}]];
+  const selectedSteps = new Set([0, 3, 4, 6, 7, 8, 9, 12, 13, 24]);
+  const numericCell = value => `<td>${esc(formatIndex(value))}</td>`;
+  return `<div class="model-fallback" data-feedback-fallback>
+    <p>Worked comparisons • conceptual, dimensionless feedback model</p>
+    <p>If the interactive controls are unavailable, use these computed tables in their place. A always uses weak feedback with no delay. Both scenarios share the disturbance at step 3 and the reference, initially 0. All levels, disturbances and reference values are arbitrary model indices; steps are not real time.</p>
+    ${cases.map(([id, title, override], index) => {
+      const { settings, rows } = compareFeedback({ ...resetFeedback(), ...override });
+      const selected = rows.filter(row => selectedSteps.has(row.step));
+      const signed = value => value > 0 ? '+' + value : String(value);
+      return `<details data-feedback-fallback-case="${esc(id)}" data-feedback-settings="${esc(JSON.stringify(settings))}"${index === 0 ? ' open' : ''}>
+        <summary>Case ${index + 1}: ${esc(title)}</summary>
+        <p class="small">B feedback: ${esc(settings.strength)} · B delay: ${settings.delay} steps · Shared disturbance: ${signed(settings.disturbance)} · ${settings.referenceChange === 0 ? 'Reference unchanged' : 'Reference changes to ' + signed(settings.referenceChange) + ' at step 12'}.</p>
+        <table><caption>Selected computed steps (rounded to two decimal places)</caption><thead><tr><th scope="col">Step</th><th scope="col">Reference</th><th scope="col">Disturbance</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody>
+        ${selected.map(row => `<tr data-feedback-fallback-step="${row.step}"><th scope="row">${row.step}</th>${numericCell(row.reference)}${numericCell(row.disturbance)}${numericCell(row.A)}${numericCell(row.B)}</tr>`).join('')}
+        </tbody></table>
+      </details>`;
+    }).join('')}
+    <p>Compare the cases using the lesson's prompt. These values are calculated from an illustrative feedback rule, not actual hormone levels, a person's response or a clinical prediction. JavaScript enables changing the settings and seeing every step.</p>
+  </div>`;
+}
 function lab(lesson) {
+  if (lesson.lab.kind === 'feedback') {
+    return `<section id="investigation" class="lesson-section">
+      <p class="eyebrow">02 · Explore</p><h2>Feedback loop explorer</h2><p>${esc(lesson.lab.prompt)}</p>
+      <div data-feedback-lab data-lesson-id="${esc(lesson.id)}">${fallbackFeedbackLab(lesson)}</div>
+    </section>`;
+  }
   if (lesson.lab.kind !== 'receptor') throw new Error('Unknown lab: ' + lesson.lab.kind);
   return `<section id="investigation" class="lesson-section">
     <p class="eyebrow">02 · Explore</p><h2>Receptor explorer</h2><p>${esc(lesson.lab.prompt)}</p>
@@ -276,7 +329,7 @@ async function writePage(path, html) {
 // dist is generated from the current canonical content and assets.
 await rm(dist, { recursive: true, force: true });
 await mkdir(resolve(dist, 'assets'), { recursive: true });
-for (const filename of ['site.css','site.js','icon.svg','communication-diagram.svg','offline.js','receptor-lab.js','receptor-lab.css','receptor-model.mjs']) {
+for (const filename of ['site.css','site.js','icon.svg','communication-diagram.svg','offline.js','receptor-lab.js','receptor-lab.css','receptor-model.mjs','feedback-lab.js','feedback-lab.css','feedback-model.mjs']) {
   await copyFile(resolve(root, 'src', filename), resolve(dist, 'assets', filename));
 }
 await writePage('index.html', layout({ base: './', title: 'Course overview',

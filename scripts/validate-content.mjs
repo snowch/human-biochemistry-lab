@@ -6,6 +6,7 @@ import { validateReports } from './editorial-gate.mjs';
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isSlug = v => typeof v === 'string' && slug.test(v);
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const labKinds = new Set(['receptor', 'feedback']);
 const isText = v => typeof v === 'string' && v.trim().length > 0;
 const isList = (v, predicate) => Array.isArray(v) && v.length > 0 && v.every(predicate);
 const isUrl = v => {
@@ -68,7 +69,9 @@ export function validateContent(chapters, evidence, { expectedChapterCount = 15 
       require(isList(lesson.definitions, d => isText(d?.term) && isText(d?.definition)),label + ': missing definitions');
       require(isList(lesson.sections, s => isText(s?.heading) && isList(s?.paragraphs,isText) && Array.isArray(s?.evidenceIds) && s.evidenceIds.every(isText)),label + ': invalid sections');
       require(isText(lesson.prediction?.prompt) && isList(lesson.prediction?.options,isText) && lesson.prediction.options.length >= 2,label + ': invalid prediction');
-      require(lesson.lab?.kind === 'receptor' && isText(lesson.lab?.prompt),label + ': invalid lab');
+      require(isObject(lesson.lab) && labKinds.has(lesson.lab.kind) && isText(lesson.lab.prompt) &&
+        Object.keys(lesson.lab).length === 2 && Object.hasOwn(lesson.lab, 'kind') && Object.hasOwn(lesson.lab, 'prompt'),
+        label + ': invalid lab (known kind and nonempty prompt required)');
       require(isList(lesson.interpretation,isText),label + ': missing interpretation');
       require(isList(lesson.evidence,isText),label + ': missing evidence links');
       require(isText(lesson.check?.prompt) && isList(lesson.check?.options,o => isText(o?.text) && isText(o?.feedback)) && lesson.check.options.length >= 2,label + ': invalid check');

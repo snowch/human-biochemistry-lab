@@ -77,7 +77,7 @@ test('start, navigate, mark progress, search, resume and export', async ({page})
   await page.getByRole('navigation',{name:'Lesson navigation'}).getByRole('link',{name:new RegExp(lessons[1].title,'i')}).click();
   await expect(page).toHaveURL(new RegExp(lessons[1].id));
   await page.goto('./');
-  await expect(page.locator('#progress-label')).toContainText('1 of 4');
+  await expect(page.locator('#progress-label')).toContainText('1 of 8');
   await page.getByLabel('Search lessons').fill(lessons[3].title);
   await expect(page.locator('[data-search-item]').filter({hasText:lessons[3].title})).toBeVisible();
   await expect(page.locator('[data-search-item]').filter({hasText:lessons[0].title})).toBeHidden();

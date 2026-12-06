@@ -10,7 +10,7 @@ Published lesson fields:
 - stable slug `id`, `title`, opening `question`, `outcome`, `intro`;
 - `definitions`: term/definition pairs;
 - `sections`: heading, paragraph array and evidence ID array;
-- `prediction`: prompt and choice array; `lab`: kind and prompt;
+- `prediction`: prompt and choice array; `lab`: kind (`receptor` or `feedback`) and prompt;
 - `interpretation`: paragraphs; `evidence`: complete list of supporting claim IDs;
 - `check`: prompt, text/feedback options and a zero-based correctIndex;
 - `takeaway`, `reading`: label and HTTPS link pairs.

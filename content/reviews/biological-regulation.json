@@ -1,0 +1,105 @@
+{
+  "chapterId": "biological-regulation",
+  "reviewer": "Independent Codex scientific editorial agent",
+  "reviewedAt": "2026-12-06",
+  "decision": "approve",
+  "claims": [
+    {
+      "id": "cc5-dynamic-stability",
+      "assessment": "supported",
+      "sourceLocation": "George E. Billman (10 March 2020), Frontiers in Physiology, 11:200, Homeostasis: a Definition and Feedback Regulation: the Process That Underlies Homeostasis.",
+      "notes": "Read the original full review text. It characterises homeostasis as coordinated, dynamic self-regulation within variable operating ranges and explicitly describes interacting regulatory mechanisms. The lesson appropriately avoids treating a stable observation as proof of feedback or defining a numerical range for the learner."
+    },
+    {
+      "id": "cc5-temperature",
+      "assessment": "supported",
+      "sourceLocation": "OpenStax Anatomy and Physiology 2e (20 April 2022), 1.5 Homeostasis, Negative Feedback, temperature regulation paragraphs around Figure 1.10b.",
+      "notes": "Read original textbook text; it describes brain-mediated heat-loss responses including skin blood flow and sweat evaporation. The authors, date and section match the registry. The lesson's qualitative statement stays within this specific mechanism and does not reproduce the textbook's adjacent numerical set-point or glucose example, or give activity or heating advice."
+    },
+    {
+      "id": "cc6-negative-loop",
+      "assessment": "supported",
+      "sourceLocation": "Billman (2020), Feedback Regulation: the Process That Underlies Homeostasis, closed-loop description and Figure 5 explanatory text.",
+      "notes": "Read original review. It describes feedback as a loop where effects of earlier actions inform later action; sensing, comparison and effector response counteract deviations. The lesson properly frames this as a useful simplified description, not proof that every physiological process is a fixed-reference comparator, or that stronger negative feedback always produces better outcomes."
+    },
+    {
+      "id": "cc6-thyroid-feedback",
+      "assessment": "supported",
+      "sourceLocation": "Stefano Mariotti and Paolo Beck-Peccoz, Physiology of the Hypothalamic-Pituitary-Thyroid Axis, Endotext, last updated 20 April 2021, Abstract, Figure 10 explanatory paragraph and Summary of the Main Steps Involved in the Hypothalamic-Pituitary-Thyroid (HPT) Axis.",
+      "notes": "Read original reference text. Hypothalamic signals stimulate pituitary TSH, which regulates thyroid hormone production/release; thyroid hormones exert inhibitory feedback at hypothalamic and pituitary levels. More complex regulators and differing experimental systems are acknowledged in the source and lesson. No hormone concentrations, disease-state interpretation or hormone manipulation instruction is presented."
+    },
+    {
+      "id": "cc7-signal-timing",
+      "assessment": "supported",
+      "sourceLocation": "Stephen Nussey and Saffron Whitehead, Endocrinology: An Integrated Approach, chapter 1 (2001), Transport of hormones in the circulation and their half-lives.",
+      "notes": "Read original reference; describes circulating hormone binding, metabolism and variable persistence times. The inference that an observed concentration can retain information from earlier events follows from differing removal and production over time, but the lesson does not infer a secretion rate or associate the model delay with a real hormone half-life."
+    },
+    {
+      "id": "cc7-circadian",
+      "assessment": "supported",
+      "sourceLocation": "National Institute of General Medical Sciences, Circadian Rhythms, What Are Circadian Rhythms? and What Scientists Know About How Circadian Rhythms Are Controlled; content reviewed September 2023, page updated 20 May 2025.",
+      "notes": "Read original educational source, including the approximately daily cycle, internally organised clocks, light/dark and other environmental or behavioural influences, hormone release and temperature. Registry year is explicitly the content-review date. The lesson does not present a timing regimen or infer an individual's clock or hormone measurements from time alone."
+    },
+    {
+      "id": "cc7-tsh-rhythm",
+      "assessment": "supported",
+      "sourceLocation": "Mariotti and Beck-Peccoz (2021), Physiological Regulation of TSH Secretion in Humans, paragraphs documenting pulsatile secretion and circadian change (cited references 288–293).",
+      "notes": "Read original section, which directly describes pulsatile TSH secretion and daily variation in humans. The learner text reports the qualitative pattern, not the specific reference concentrations/timing, clinical interpretation, sleep changes or extrapolation from animal experiments. Variation does not by itself establish changing biological reference levels."
+    },
+    {
+      "id": "cc7-regulatory-range",
+      "assessment": "supported",
+      "sourceLocation": "Billman (2020), Feedback Regulation: the Process That Underlies Homeostasis, paragraphs on higher control levels, adjustment of operating ranges and interaction among regulatory mechanisms.",
+      "notes": "Read original review. Higher control processes can modify the conditions around which some variables are regulated. The claim is appropriately bounded to some systems; externally imposed model reference shifts do not calculate a physiological reference change or adaptation mechanism."
+    },
+    {
+      "id": "cc8-pulse-recovery",
+      "assessment": "supported",
+      "sourceLocation": "American Heart Association, All About Heart Rate, Heart rate, blood pressure and exercise; last reviewed 13 May 2024.",
+      "notes": "Read original page with activity-dependent increases and noninstantaneous return toward resting values after activity. The lesson uses an ordinary-walk fictional example, no thresholds, exercise goal or personal measurement required. A heart-rate time course measures only heart rate, not unmeasured hormones or complete recovery."
+    },
+    {
+      "id": "cc8-clock-adjustment",
+      "assessment": "supported",
+      "sourceLocation": "Céline Vetter, Circadian disruption: What do we actually mean?, European Journal of Neuroscience, DOI 10.1111/ejn.14255, published online 7 November 2018; CDC Stacks record and linked full author manuscript PDF, abstract and terminology discussion.",
+      "notes": "Read original CDC record and linked author manuscript. The abstract contrasts re-alignment to local environmental time cues after crossing time zones with chronic repeated disruption in which adaptation may not be achieved. The source's focus and scope match the registry. The lesson avoids guaranteeing complete adjustment, quantifying timing, inducing disruption, or inferring internal clock phase or hormones from subjective sleepiness."
+    }
+  ],
+  "lessonFindings": [
+    {
+      "lessonId": "homeostasis",
+      "notes": "The lesson correctly distinguishes dynamic maintenance of relative stability from fixed values or the mere absence of change; temperature heat-loss mechanisms and the thermostat analogy are appropriately scoped. Off-versus-weak model comparison in both directions correctly shows correction at the next model update following a single disturbance; both traces initially depart, then A approaches the reference while B remains displaced. The model is explicitly not a human temperature or healthy-range calculator."
+    },
+    {
+      "lessonId": "negative-feedback",
+      "notes": "The lesson explains feedback as an outcome acting back on an earlier process, with hormone-loop direction and thyroid example scientifically supported. Strong/no-delay B is closer to the unchanged reference than weak/no-delay A at the chosen steps; weak/no-delay A and B coincide, including the downward-disturbance comparison. Transfer question distinguishes negative feedback from a value judgement or perfectly flat concentrations. The lab does not model individual thyroid hormones or interventions."
+    },
+    {
+      "lessonId": "delays-and-changing-baselines",
+      "notes": "The lesson distinguishes hormone persistence and observation timing from the abstract model delay. The daily TSH and clock examples are supported. Strong/no-delay feedback approaches the unchanged reference without crossing on the finite display; two additional steps of delay can overshoot. The optional imposed reference shift changes later correction without another disturbance. The revised prediction specifies two additional steps earlier than the most recent available observation, matching the discrete update convention."
+    },
+    {
+      "lessonId": "adaptation-and-recovery",
+      "notes": "Recovery of an observed property is distinguished from adaptation to ongoing circumstances, without conflating physiological adjustment with inherited evolution. The clock and pulse examples, and the subjective-sleepiness check, clearly distinguish observations from evidence of biochemical mechanism or complete adaptation. The fictional controller's shift is externally specified; it illustrates different reference trajectories and does not calculate adaptation. Weak/no-delay A and B approach the shifted reference while an off B remains unchanged after the disturbance."
+    }
+  ],
+  "modelNotes": "Reviewed the discrete two-scenario model, feedback interface, plot, rounded table and learner interpretation. Both start at zero; a single shared signed disturbance occurs at step 3; the optional shared reference moves at step 12. A is fixed weak/no-delay; B has off, weak, or strong simulated fractional correction and zero, one or two additional observation steps of delay. The next value uses the previous level minus gain times stored prior level-reference difference plus any one-time disturbance. Checked all 54 parameter combinations for finite values and plot-range adequacy; maximum absolute level is below 8. Checked every lesson prompt's case against the actual calculated trajectories. No-delay examples approach the reference; delayed strong feedback can cross the initial reference and does not necessarily settle within 24 model steps. The chart and table use the same calculated rows and explicitly label interpolation, rounding and signed nonphysical values. All settings are invented dimensionless indices, not measured concentrations, temperatures, clinical targets, interventions, or real durations. Rechecked revised static fallback: 11 read-only model-computed comparison cases across the four lessons exactly match each requested sequence of settings; tables include the specified time points and additional informative steps, use the same solver and rounding as the interactive table, and retain explicit nonclinical labels.",
+  "findings": [
+    {
+      "severity": "low",
+      "location": "content/chapter-2.json; delays-and-changing-baselines prediction",
+      "detail": "The prediction phrase 'from two steps earlier' can be read as step n−2, but a two-step delay in the discrete model uses step n−3 (two additional steps older than the previous available observation).",
+      "recommendation": "Clarify 'two additional steps earlier than the most recent available observation', matching UI and model update convention.",
+      "resolution": "Verified that the lesson now specifies two additional steps earlier than the most recent available observation, matching the stored-error formula and UI assumption."
+    },
+    {
+      "severity": "low",
+      "location": "scripts/build.mjs; Chapter 2 feedback lab fallback",
+      "detail": "Original read-only worked example used default settings rather than the specific comparisons or steps requested in each lesson, reducing accessibility to the actual lesson task without JavaScript.",
+      "recommendation": "Provide model-computed per-lesson tables covering the required comparison cases and time points, with explicit arbitrary-model and nonclinical labels.",
+      "resolution": "Independently checked the revised generator: the two or three case tables per lesson (11 total) reproduce the requested comparison settings using the same calculation and rounding, and include steps 0, 3, 4, 6, 7, 8, 9, 12, 13 and 24 for all relevant comparisons. Instructions identify the read-only path and retain the fictional model limitations."
+    }
+  ],
+  "limitations": "Independent AI-assisted educational scientific editorial review, not qualified human scientific or clinical review, diagnosis, endorsement or medical advice. All seven distinct cited source URLs returned readable original full-page text with HTTP 200; the Vetter record's linked full author manuscript PDF was additionally read. Source authors, publication or update dates, source type, scope and precise passages were checked. This is not an exhaustive literature review or primary experimental replication. Approval applies only to the four published lessons and their linked claims and illustrative control model; not individual physiological response, clinical thresholds, causal intervention outcomes, other planned chapters, or unrelated claims from external sources.",
+  "contentDigest": "2492734cf1b7a5a1801cfe815f6c6f347c49842199769a47c9209a2dd9ffeec8"
+}

@@ -79,10 +79,12 @@ test('stale report cannot approve changed lesson content, claim or scientific im
     const changedSources = { ...sources, [path]: sources[path] + ' edited' };
     assertFails(validateReport(chapter, evidence, changedSources, report), /stale/);
   }
-  assert.ok(reviewSourcePaths.includes('src/communication-diagram.svg'));
-  const missingDiagram = { ...sources };
-  delete missingDiagram['src/communication-diagram.svg'];
-  assert.throws(() => computeReviewDigest(chapter, evidence, missingDiagram), /Missing scientific review source/);
+  for (const path of ['src/communication-diagram.svg', 'src/feedback-model.mjs', 'src/feedback-lab.js']) {
+    assert.ok(reviewSourcePaths.includes(path));
+    const missing = { ...sources };
+    delete missing[path];
+    assert.throws(() => computeReviewDigest(chapter, evidence, missing), /Missing scientific review source/);
+  }
 });
 
 test('reject missing, malformed, pending and rejected reports', () => {
@@ -225,6 +227,17 @@ test('a newly published chapter requires its own fresh editorial approval', asyn
 
   const revisedPromotion = {...promoted, description: 'Revised fixture draft'};
   assertFails(await gate([chapter, revisedPromotion]), /planned-fixture: contentDigest is missing or stale/);
+
+  // Shared scientifically meaningful feedback source changes deliberately
+  // invalidate the approvals of both published chapters, not just the new one.
+  for (const feedbackPath of ['src/feedback-model.mjs', 'src/feedback-lab.js']) {
+    await writeFile(join(dir, feedbackPath), 'changed fixture feedback source');
+    const stale = await gate([chapter, promoted]);
+    assertFails(stale, /for fixture: contentDigest is missing or stale/);
+    assertFails(stale, /for planned-fixture: contentDigest is missing or stale/);
+    await writeFile(join(dir, feedbackPath), sources[feedbackPath]);
+  }
+  assert.deepEqual(await gate([chapter, promoted]), []);
 });
 
 test('digest CLI refuses planned chapters before reading scientific review sources', async t => {
