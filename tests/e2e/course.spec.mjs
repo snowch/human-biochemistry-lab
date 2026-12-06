@@ -110,3 +110,29 @@ test('receptor lab responds to keyboard controls and reset', async ({page}) => {
   await expect(root.locator('[data-current=A-response]')).toHaveText('5.33');
   await expect(root.locator('[data-current=B-response]')).toHaveText('2.00');
 });
+
+test('redrawn chemical communication illustration is visible, loaded and responsive', async ({page}) => {
+  for (const width of [360, 800, 1440]) {
+    await page.setViewportSize({width,height:900});
+    await page.goto('./');
+    const diagram = page.getByRole('img',{name:/A sending cell releases identical chemical signals/i});
+    await expect(diagram).toBeVisible();
+    await expect.poll(()=>diagram.evaluate(img=>img.complete && img.naturalWidth>0)).toBe(true);
+    const box = await diagram.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x+box.width).toBeLessThanOrEqual(width+1);
+    expect(box.width / box.height).toBeCloseTo(360/260,1);
+    await expect(page.locator('.hero-diagram figcaption')).toContainText('not to scale');
+  }
+});
+
+test('editorial approval is disclosed as AI-assisted and linked to its review record', async ({page}) => {
+  await page.goto('./');
+  await expect(page.locator('footer')).toContainText('AI-assisted scientific editorial review');
+  await expect(page.locator('footer')).toContainText('No qualified human scientific or medical approval');
+  await page.goto(route(lessons[0]));
+  const evidence = page.locator('#evidence');
+  await expect(evidence).toContainText('AI-assisted scientific editorial review completed on');
+  await expect(evidence).toContainText('not qualified human scientific or medical approval');
+  await expect(evidence.getByRole('link',{name:'View the chapter review record'})).toHaveAttribute('href',/content\/reviews\/chemical-communication\.json$/);
+});

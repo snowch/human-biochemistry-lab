@@ -74,7 +74,7 @@ function mount(host, sequence) {
     <div class="receptor-assumptions">
       <h3>What this model assumes</h3>
       <ul>
-        <li>Both fictional tissues see the same signal. Receptors in both have the same fixed binding behaviour. At signal index ${HALF_SATURATION}, half of available receptors are occupied.</li>
+        <li>Both fictional tissues see the same signal. Receptors in both have the same fixed binding behaviour. At signal index ${HALF_SATURATION}, half of the available receptors are occupied if any receptors are available. With none, the occupied fraction is not applicable.</li>
         <li>Occupied fraction = signal level ÷ (signal level + ${HALF_SATURATION}). Response index = receptor availability × occupied fraction.</li>
         <li>Real cells may have different receptors, downstream pathways, changing receptor availability or responses not proportional to occupancy. This model leaves those out; it does not predict any real tissue, measurement, effect or clinical outcome.</li>
       </ul>

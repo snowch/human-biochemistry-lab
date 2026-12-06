@@ -115,7 +115,7 @@ small, .small { font-size: .9rem; color: var(--muted); line-height: 1.55; }
 .primary:hover, button.primary:not(:disabled):hover { color: #fff; background: var(--accent-button-hover); border-color: var(--accent-button-hover); text-decoration: none; }
 .secondary { color: var(--accent); background: var(--surface); border-color: var(--line); }
 .hero-diagram { margin: 0; padding: 1.35rem; background: #173b37; color: #e7f9f1; border-radius: 1.1rem; border: 1px solid #315a50; box-shadow: var(--shadow); }
-.hero-diagram svg { display: block; width: 100%; }
+.hero-diagram img { display: block; width: 100%; height: auto; margin: .2rem auto .85rem; }
 .diagram-label { color: #a6d8c8; font-weight: 650; letter-spacing: .065em; font-size: .8rem; text-transform: uppercase; margin-bottom: 1rem; }
 .hero-diagram figcaption { color: #e0eee7; border-top: 1px solid #467168; padding-top: .9rem; font-size: .9rem; line-height: 1.5; }
 .method-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 2rem; padding-block: 1.1rem; border-block: 1px solid var(--line); }
@@ -226,7 +226,7 @@ thead { background: var(--surface-soft); }
 @media(max-width: 850px) {
   .header-inner { gap: .65rem; flex-wrap: wrap; }
   .hero { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero-diagram { max-width: 520px; }
+  .hero-diagram { width: 100%; max-width: 640px; justify-self: center; }
   .lesson-layout { display: block; }
   .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); background: var(--surface); padding: .45rem clamp(1.15rem, 3vw, 3rem); }
   .sidebar nav { padding-block: .6rem 1rem; }

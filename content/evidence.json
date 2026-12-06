@@ -15,7 +15,7 @@
     "outcomeType": "Cellular signalling mechanism",
     "limitations": "Introduction and cellular-level sections describe the mechanism qualitatively; no estimate of a person's physiological or behavioural response.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc1-insulin",
@@ -23,17 +23,17 @@
     "claim": "Absorbed glucose stimulates pancreatic insulin release; insulin supports glucose uptake by skeletal muscle and glucose storage as glycogen in the liver.",
     "category": "established mechanism",
     "source": {
-      "title": "Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas",
-      "authors": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix",
-      "year": 2022,
-      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"
+      "title": "Biochemistry, Insulin Metabolic Effects (StatPearls)",
+      "authors": "Emilio Merheb, Nader Rahimi",
+      "year": 2026,
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK525983/"
     },
-    "design": "Introductory human physiology textbook",
+    "design": "Medical reference overview",
     "population": "General human physiology; no single study sample",
     "outcomeType": "Endocrine mechanism",
-    "limitations": "Insulin section; does not model a person's post-meal response, and not all uptake of glucose depends on insulin.",
+    "limitations": "Introduction, Cellular Level and Function sections; does not predict a person's post-meal response, and not all glucose uptake depends on insulin.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc1-clearance",
@@ -51,7 +51,7 @@
     "outcomeType": "Endocrine mechanism",
     "limitations": "Regulation of Hormone Secretion section; the balance is qualitative here, not a pharmacokinetic prediction.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc1-measurement",
@@ -69,7 +69,7 @@
     "outcomeType": "Direct biochemical measurement",
     "limitations": "Describes measured quantities without establishing tissue-level activation. Educational reference, not a recommendation to obtain or interpret tests.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc2-routes",
@@ -85,9 +85,9 @@
     "design": "Introductory human physiology textbook",
     "population": "General human physiology; no single study sample",
     "outcomeType": "Neural and endocrine mechanisms",
-    "limitations": "Neural and Endocrine Signaling section. Broad timing tendencies only; individual signals and target responses vary.",
+    "limitations": "Neural and Endocrine Signaling section. The timing table oversimplifies neural effects; longer-lasting neural effects are supported separately by cc2-modulation. Individual signals and target responses vary.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc2-synapse",
@@ -105,7 +105,7 @@
     "outcomeType": "Synaptic transmission mechanism",
     "limitations": "Synapses and Neurotransmitter Systems sections; not all neuron-to-neuron transmission uses chemical synapses.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc2-modulation",
@@ -123,7 +123,7 @@
     "outcomeType": "Neural cell and circuit mechanisms",
     "limitations": "Abstract and discussion of neuronal and synaptic properties; includes non-human preparations. Does not identify a universal human behavioural response.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc2-shared-molecule",
@@ -141,7 +141,7 @@
     "outcomeType": "Neural and endocrine signalling mechanism",
     "limitations": "Chemical classification and neuroendocrine interaction sections. The same molecule's presence in distinct compartments does not establish exchange or equal concentrations.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc3-receptor-types",
@@ -159,7 +159,7 @@
     "outcomeType": "Receptor and target-cell mechanism",
     "limitations": "Intracellular and Cell-Surface Receptors sections. Receptor families differ and many pathways overlap; no model of a specific individual's activity.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc3-binding",
@@ -177,7 +177,7 @@
     "outcomeType": "Binding and cellular response mechanism",
     "limitations": "Hormone Receptor Regulation section. The lab is an independent toy model with invented indices; it assumes proportionality between occupied sites and response, unlike many actual cells.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc3-receptor-regulation",
@@ -195,7 +195,7 @@
     "outcomeType": "Receptor regulation mechanism",
     "limitations": "Factors Affecting Target Cell Response section. These adjustments differ by cell and receptor; the conceptual lab does not model their dynamics or causes.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc4-adrenaline",
@@ -213,7 +213,7 @@
     "outcomeType": "Receptor-subtype and tissue response mechanism",
     "limitations": "Mechanism section. These particular effects do not establish an overall response magnitude, a unique cause of a change in heart rate, or an intervention effect.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc4-many-processes",
@@ -231,7 +231,7 @@
     "outcomeType": "Hormonal regulation mechanism",
     "limitations": "Functions of hormones and their regulation section; broad coordination principle, not a quantitative model.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   },
   {
     "id": "cc4-nervous-control",
@@ -249,6 +249,6 @@
     "outcomeType": "Associated physiological indicator",
     "limitations": "How other factors affect heart rate section. Heart rate alone cannot identify a specific hormonal change. No heart-rate thresholds, medication advice or personal interpretation supplied.",
     "dateChecked": "2026-12-06",
-    "reviewStatus": "Source checked; independent scientific editorial review pending"
+    "reviewStatus": "Source checked; see independent AI-assisted scientific editorial review record (not qualified human review)"
   }
 ]

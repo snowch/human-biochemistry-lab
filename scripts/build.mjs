@@ -6,6 +6,7 @@ import { readFile, writeFile, mkdir, rm, copyFile, readdir } from 'node:fs/promi
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createOfflineManifest } from './offline-manifest.mjs';
+import { validateReports } from './editorial-gate.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = resolve(root, 'dist');
@@ -15,6 +16,9 @@ const chapterFiles = (await readdir(resolve(root, 'content')))
 const chapters = (await Promise.all(chapterFiles.map(name => readJSON('content/' + name))))
   .sort((a, b) => a.number - b.number);
 const entries = await readJSON('content/evidence.json');
+const editorialErrors = await validateReports(chapters, entries, { rootDir: root });
+if (editorialErrors.length) throw new Error(editorialErrors.join('\n'));
+const reviews = new Map(await Promise.all(chapters.map(async chapter => [chapter.id, await readJSON('content/reviews/' + chapter.id + '.json')])));
 const evidenceById = new Map(entries.map(entry => [entry.id, entry]));
 const lessons = chapters.flatMap(chapter => chapter.lessons.map((lesson, index) => ({
   ...lesson,
@@ -71,7 +75,7 @@ const header = base => `<a class="skip" href="#main">Skip to content</a>
 const footer = base => `<footer class="site-footer">
   <div>${offline}</div>
   <div class="foot-links"><a href="${base}">Course home</a> <a href="https://github.com/snowch/human-biochemistry-lab">Source on GitHub</a> <a href="https://snowch.github.io/labs/">Discover other labs</a></div>
-  <p>Educational draft · No independent scientific or medical editorial approval yet.</p>
+  <p>Educational draft · AI-assisted scientific editorial review · No qualified human scientific or medical approval.</p>
 </footer>`;
 
 function layout({ base, title, description, main, lesson }) {
@@ -90,22 +94,11 @@ ${footer(base)}
 }
 
 const search = id => `<div class="search" data-js-only hidden><label for="${id}">Search lessons</label><input id="${id}" data-search type="search" placeholder="e.g. receptors"><p class="small search-count" data-search-count role="status"></p></div>`;
-const draftNote = `<aside class="notice"><strong>Educational preview</strong><p>For general learning, not diagnosis, treatment or advice about changing medication, supplements or hormone levels. Investigations here are fictional, mathematical models—not your own chemical measurements. For health concerns, seek qualified clinical advice. Content is awaiting independent scientific/medical editorial review.</p></aside>`;
+const draftNote = `<aside class="notice"><strong>Educational preview</strong><p>For general learning, not diagnosis, treatment or advice about changing medication, supplements or hormone levels. Investigations here are fictional, mathematical models—not your own chemical measurements. For health concerns, seek qualified clinical advice. Scientific editorial review is performed by an independent Codex agent. AI-assisted review is not qualified human scientific or medical approval.</p></aside>`;
 const heroDiagram = `<figure class="hero-diagram">
   <div class="diagram-label">01 / Chemical communication</div>
-  <svg viewBox="0 0 360 216" role="img" aria-labelledby="diagram-title diagram-desc">
-    <title id="diagram-title">A conceptual signal and two target cells</title>
-    <desc id="diagram-desc">A chemical signal travels from a sending cell to target cells. One target cell has a matching receptor and can respond; the other lacks a matching receptor. Shapes are symbols, not scale drawings.</desc>
-    <rect x="13" y="74" width="90" height="70" rx="34" fill="#204b48" stroke="#7dcfbd" stroke-width="2"/>
-    <rect x="258" y="20" width="88" height="70" rx="34" fill="#204b48" stroke="#7dcfbd" stroke-width="2"/>
-    <rect x="258" y="128" width="88" height="70" rx="34" fill="#204b48" stroke="#7dcfbd" stroke-width="2"/>
-    <path d="M112 109h44m28-11 55-39m-55 61 55 40" stroke="#9abeb7" stroke-width="2" stroke-dasharray="4 6" fill="none"/>
-    <circle cx="172" cy="109" r="11" fill="#f3c977"/><circle cx="228" cy="63" r="8" fill="#f3c977"/><circle cx="228" cy="155" r="8" fill="#f3c977"/>
-    <path d="M264 39h-15v9a10 10 0 0 1 0 20v9h15" stroke="#7dcfbd" stroke-width="3" fill="none"/>
-    <path d="M265 142h-16v20l16 15" stroke="#7dcfbd" stroke-width="3" fill="none"/>
-    <g fill="#f5fffc" text-anchor="middle" font-size="11" font-family="system-ui,sans-serif"><text x="58" y="106">Sending</text><text x="58" y="120">cell</text><text x="172" y="88">Signal</text><text x="303" y="52">Target A</text><text x="303" y="67">Can respond</text><text x="303" y="160">Target B</text><text x="303" y="175">No match</text></g>
-  </svg>
-  <figcaption>Symbolic diagram: a signal alone doesn't determine the response. The target cell matters.</figcaption>
+  <img src="./assets/communication-diagram.svg" width="360" height="260" alt="A sending cell releases identical chemical signals towards two target cells. The signal fits the matching receptor on target A, which can respond. It does not fit the illustrated receptor on target B, so there is no direct response through that receptor.">
+  <figcaption>Conceptual illustration, not to scale. The same signal can be recognised by one target and not another; the target's receptors and response machinery matter.</figcaption>
 </figure>`;
 
 const homeMain = `<main id="main" tabindex="-1">
@@ -130,7 +123,7 @@ const homeMain = `<main id="main" tabindex="-1">
     <div class="chapter-grid">${chapters.map(chapter => `<article class="chapter-card" data-search-group><div class="chapter-heading"><span class="eyebrow">Chapter ${chapter.number} · ${chapter.lessons.length} lessons</span><h3>${esc(chapter.title)}</h3><p>${esc(chapter.description)}</p></div><ol class="lesson-list">${lessonRows('./', chapter)}</ol></article>`).join('\n')}</div></div>
   </section>
   <section id="method" class="wrap section notes-grid">
-    <article><h2>How to read the evidence</h2><p>Each lesson distinguishes established mechanisms, supported findings, mixed or limited evidence, and hypotheses or illustrations. These are editorial descriptions, not clinical GRADE ratings. Claim-linked research notes identify what a source supports and what it cannot establish.</p><p>A mathematical model helps you explore an idea. It is not a measurement of your body or a forecast of your own response. An increase in a reported feeling does not by itself show a change in a particular chemical.</p></article>
+    <article><h2>How to read the evidence</h2><p>Each lesson distinguishes established mechanisms, supported findings, mixed or limited evidence, and hypotheses or illustrations. These are editorial descriptions, not clinical GRADE ratings. Claim-linked research notes identify what a source supports and what it cannot establish. Each published chapter has an independent AI-assisted scientific editorial review. <a href="https://github.com/snowch/human-biochemistry-lab/blob/main/docs/editorial.md">Read the review protocol</a> (external).</p><p>A mathematical model helps you explore an idea. It is not a measurement of your body or a forecast of your own response. An increase in a reported feeling does not by itself show a change in a particular chemical.</p></article>
     <article><h2>Your learning stays yours</h2><p>There is no account, analytics or server-side storage of observations. The course may store reading progress locally; use the export or clear controls above. Optional lesson notes remain on the current page only and are not included in reading progress exports.</p><p>Local browser storage is not encrypted by this course. If you use a shared browser, others with that profile may see your reading progress.</p></article>
     ${draftNote}
   </section>
@@ -220,7 +213,7 @@ function lessonMain(lesson, index) {
     ${lesson.sections.map(section => `<section class="lesson-section"><h2>${esc(section.heading)}</h2>${paragraphs(section.paragraphs)}${section.evidenceIds.length ? '<p class="citations">' + section.evidenceIds.map(id => sourceLink(id, lesson)).join(' ') + '</p>' : ''}</section>`).join('\n')}
     ${independentCheck(lesson)}
     <section class="takeaway"><h2>Key takeaway</h2><p>${esc(lesson.takeaway)}</p></section>
-    <section id="evidence" class="lesson-section"><h2>Evidence and limitations</h2><p class="small">These sources support bounded claims, not personal predictions. Evidence categories are editorial descriptions, not clinical grades. Scientific/medical editorial review is outstanding. External sources need internet access.</p>${evidenceCards(lesson)}</section>
+    <section id="evidence" class="lesson-section"><h2>Evidence and limitations</h2><p class="small">These sources support bounded claims, not personal predictions. Evidence categories are editorial descriptions, not clinical grades. AI-assisted scientific editorial review completed on ${esc(reviews.get(lesson.chapter.id).reviewedAt)} by an independent Codex agent. This is not qualified human scientific or medical approval. <a href="https://github.com/snowch/human-biochemistry-lab/blob/main/content/reviews/${esc(lesson.chapter.id)}.json">View the chapter review record</a> (external). External sources need internet access.</p>${evidenceCards(lesson)}</section>
     <section class="lesson-section"><h2>Further reading</h2><ul>${readingLinks(lesson.reading)}</ul></section>
     ${draftNote}
     <section class="notes" data-js-only hidden>
@@ -244,7 +237,7 @@ async function writePage(path, html) {
 // dist is generated from the current canonical content and assets.
 await rm(dist, { recursive: true, force: true });
 await mkdir(resolve(dist, 'assets'), { recursive: true });
-for (const filename of ['site.css','site.js','icon.svg','offline.js','receptor-lab.js','receptor-lab.css','receptor-model.mjs']) {
+for (const filename of ['site.css','site.js','icon.svg','communication-diagram.svg','offline.js','receptor-lab.js','receptor-lab.css','receptor-model.mjs']) {
   await copyFile(resolve(root, 'src', filename), resolve(dist, 'assets', filename));
 }
 await writePage('index.html', layout({ base: './', title: 'Course overview',
