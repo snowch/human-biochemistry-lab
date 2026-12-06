@@ -1,0 +1,428 @@
+{
+  "id": "chemical-communication",
+  "number": 1,
+  "title": "Chemical communication",
+  "description": "Follow a chemical message from its source to its target, and discover why a body's response is not simply a reading of its chemical concentration.",
+  "lessons": [
+    {
+      "id": "how-a-signal-reaches-a-cell",
+      "title": "How a signal reaches a cell",
+      "question": "How can one part of your body know what another part needs?",
+      "outcome": "Trace a chemical signal through release, transport, recognition and response, distinguishing the signal from the effect.",
+      "intro": "After an ordinary meal, your organs coordinate the movement and use of nutrients. Your pancreas, a gland near the stomach, cannot talk to each individual liver or muscle cell. It can, however, release a chemical message. What must happen between sending that message and a cell changing what it does?",
+      "definitions": [
+        {
+          "term": "Chemical signal",
+          "definition": "A molecule that carries information from one cell to another by interacting with the receiving cell."
+        },
+        {
+          "term": "Secretion",
+          "definition": "Release of a substance from a cell."
+        },
+        {
+          "term": "Concentration",
+          "definition": "The amount of a substance in a specified volume, such as a volume of blood."
+        },
+        {
+          "term": "Receptor",
+          "definition": "A protein that recognises a chemical signal and can trigger a change in the receiving cell."
+        },
+        {
+          "term": "Target cell",
+          "definition": "A cell that can respond to a particular signal because it has the relevant receptors and response machinery."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "The journey of a message",
+          "paragraphs": [
+            "Think of four steps: a sending cell releases a molecule; the molecule travels to a receiving cell; it attaches to a suitable receptor; a response follows inside the receiving cell. A message delivered through blood can reach many places, but arrival alone is not the same as recognition.",
+            "Some messages reach adjacent cells rather than travelling around the body. Other signals return to the very cell that released them. The distance travelled depends on the kind of communication involved."
+          ],
+          "evidenceIds": [
+            "cc1-signal-journey"
+          ]
+        },
+        {
+          "heading": "A real example: insulin",
+          "paragraphs": [
+            "As glucose from a meal enters the circulation, a rise in blood glucose helps stimulate insulin release from cells in the pancreas. Insulin is a hormone (a chemical messenger transported by the blood). It helps several tissues handle glucose, including by supporting its entry into muscle cells and its storage in the liver.",
+            "Notice that glucose and insulin are different substances. The first is a nutrient that can be used for energy; the second carries a regulatory message. Knowing one concentration does not directly tell you the other. The response is yet another thing to observe.",
+            "Signals do not keep accumulating indefinitely. They can be removed from circulation or broken down. The amount present at a particular time depends on both what has been released and what has been cleared."
+          ],
+          "evidenceIds": [
+            "cc1-insulin",
+            "cc1-clearance",
+            "cc1-measurement"
+          ]
+        }
+      ],
+      "prediction": {
+        "prompt": "If a message reaches two cells but only one has a receptor for it, will both cells respond directly to it?",
+        "options": [
+          "Yes, because both receive the message",
+          "No, only the cell with the matching receptor can respond directly",
+          "No, because chemical messages need a nerve to reach each cell"
+        ]
+      },
+      "lab": {
+        "kind": "receptor",
+        "prompt": "The lab prepares two fictional targets and a shared signal automatically. Reset it, then keep receptor availability fixed while you move the signal level from zero to a moderate level. Read the simulated responses for targets A and B in the plot or exact-value table. Now set B's receptor availability to zero but keep the same signal. What is still reaching B, and what changes in B's response?"
+      },
+      "interpretation": [
+        "At zero signal, both simulated responses are zero. Increasing the signal allows a response where matching receptors are available. If B has no relevant receptors, the model gives B a response of zero even though it receives the same signal as A.",
+        "The numbers are fictional model indices, not chemical concentrations or observations from a person. The lab illustrates recognition and response, not the transport time, release or clearance of real insulin.",
+        "An insulin concentration could be estimated in a suitable clinical or research sample. A glucose measurement, by contrast, would measure glucose. Neither reading alone establishes the activity of receptors throughout the body."
+      ],
+      "evidence": [
+        "cc1-signal-journey",
+        "cc1-insulin",
+        "cc1-clearance",
+        "cc1-measurement"
+      ],
+      "check": {
+        "prompt": "A fictional lab report says a sample contains molecule X. It gives no information about receptors or cell activity. What has the report established?",
+        "options": [
+          {
+            "text": "Every cell in the body responded to X.",
+            "feedback": "Finding X in a sample establishes its presence there, not whether individual cells recognise or respond to it."
+          },
+          {
+            "text": "Molecule X was detected in that sample; target-cell responses are still unknown.",
+            "feedback": "Exactly. The signal and the effect are separate quantities, and each needs its own evidence."
+          },
+          {
+            "text": "The rate of secretion of X must have increased.",
+            "feedback": "Detection does not establish a change from earlier values, let alone how quickly X was released or removed."
+          }
+        ],
+        "correctIndex": 1
+      },
+      "takeaway": "A chemical message must reach and be recognised by a target before it can change that target's activity. Measuring the message is not measuring the response.",
+      "reading": [
+        {
+          "label": "An overview of endocrine and neural communication (OpenStax)",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system"
+        },
+        {
+          "label": "Insulin and glucagon (OpenStax)",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"
+        }
+      ]
+    },
+    {
+      "id": "hormones-versus-neurotransmitters",
+      "title": "Hormones versus neurotransmitters",
+      "question": "Why can a nerve signal move a finger while a hormone reaches organs across your body?",
+      "outcome": "Distinguish endocrine, synaptic and neuromodulatory communication by the route and role of the message rather than simply by the molecule's name.",
+      "intro": "Imagine gently pressing a key. A message travelling along a nerve helps your finger move. Later, after a meal, a hormone carries information to distant tissues. Both kinds of communication use chemical signals, but their routes need not be the same.",
+      "definitions": [
+        {
+          "term": "Neuron",
+          "definition": "A nerve cell that can transmit information using electrical and chemical changes."
+        },
+        {
+          "term": "Synapse",
+          "definition": "A junction at which a neuron communicates with another cell. At a chemical synapse, a message crosses a tiny gap."
+        },
+        {
+          "term": "Neurotransmitter",
+          "definition": "A substance released by a neuron to communicate with another cell."
+        },
+        {
+          "term": "Endocrine signalling",
+          "definition": "Communication in which cells release hormones that travel through the circulation to affect other cells."
+        },
+        {
+          "term": "Neuromodulator",
+          "definition": "A chemical signal that changes how a neuron or a group of neurons responds or communicates."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Two routes, not two separate worlds",
+          "paragraphs": [
+            "At a chemical synapse, an electrical event in the sending neuron leads to neurotransmitter release. The message crosses the gap and meets receptors on another cell. In a nerve-to-muscle junction, the transmitter acetylcholine helps trigger the muscle's own electrical response.",
+            "An endocrine cell, in contrast, releases a hormone into circulation, which may carry it to distant targets. Synaptic communication is often very fast, while many endocrine actions develop more slowly. Neither rule is absolute: some hormones have rapid effects, and some neural signals have longer-lasting effects."
+          ],
+          "evidenceIds": [
+            "cc2-routes",
+            "cc2-synapse"
+          ]
+        },
+        {
+          "heading": "What is the message doing?",
+          "paragraphs": [
+            "Some signals influence the behaviour of an entire neural circuit by altering how nerve cells react to other input. We call this neuromodulation. This describes the role of a signal, not an exclusive category of molecules.",
+            "Consider norepinephrine (also called noradrenaline). A neuron may release it near another cell as a neurotransmitter. Cells of the adrenal gland can also release it into blood as a hormone. The same molecule has different communication roles.",
+            "The distinction matters for evidence. A blood concentration describes the measured sample. It is not automatically a measure of what was released at a particular brain synapse or what a neural circuit did in response."
+          ],
+          "evidenceIds": [
+            "cc2-modulation",
+            "cc2-shared-molecule"
+          ]
+        }
+      ],
+      "prediction": {
+        "prompt": "Can the same chemical messenger be a neurotransmitter in one context and a hormone in another?",
+        "options": [
+          "Yes, its release route and role can differ",
+          "No, each molecule has just one communication route",
+          "Only if the chemical turns into a completely different molecule"
+        ]
+      },
+      "lab": {
+        "kind": "receptor",
+        "prompt": "Return to the fictional model. Set receptor availability for A and B to the same nonzero value. Compare their responses as you change the shared signal level, then set B to a different receptor availability and repeat. Imagine that the signal reached both tissues through the bloodstream; does access to the same message guarantee an equal response? Finally, imagine a local synapse supplies just one target. Ask which parts of that story this shared-signal model cannot represent."
+      },
+      "interpretation": [
+        "With equal receptor availability, the model predicts equal responses to a shared signal. With unequal availability, it predicts unequal responses. Both results follow from the specified assumptions about reception, regardless of how the signal arrived.",
+        "The model contains no synaptic gaps, circulation routes, neurons, elapsed time or different receptor types. The comparison is about reception, not a simulation or measurement of hormone or neurotransmitter transport.",
+        "The route of release and the target being observed matter when interpreting measurements. Even if a signal is measurable in blood, the concentration at a nerve junction is a separate quantity."
+      ],
+      "evidence": [
+        "cc2-routes",
+        "cc2-synapse",
+        "cc2-modulation",
+        "cc2-shared-molecule"
+      ],
+      "check": {
+        "prompt": "A molecule is released from a neuron, crosses a tiny synaptic gap and affects a nearby cell. The same molecule is also known to circulate in blood. How should you describe this particular release?",
+        "options": [
+          {
+            "text": "It is endocrine signalling because the molecule can occur in blood.",
+            "feedback": "Here the observed route is local transmission from a neuron. Other roles of the molecule elsewhere do not determine this event's classification."
+          },
+          {
+            "text": "It cannot be chemical communication because nerves use electricity.",
+            "feedback": "Nerves frequently use electrical signals within cells and chemical signals between cells."
+          },
+          {
+            "text": "It is neurotransmission at a chemical synapse.",
+            "feedback": "Correct. The actual release site, path and target identify this kind of communication."
+          }
+        ],
+        "correctIndex": 2
+      },
+      "takeaway": "Classify chemical communication using the release route, location and role. The molecule's name alone tells you too little.",
+      "reading": [
+        {
+          "label": "Communication between neurons (OpenStax)",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+        },
+        {
+          "label": "Neuromodulation of neurons and synapses (Nadim and Bucher, review)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24907657/"
+        }
+      ]
+    },
+    {
+      "id": "receptors-and-target-cells",
+      "title": "Receptors and target cells",
+      "question": "If a signal level doubles, does a cell's response always double too?",
+      "outcome": "Explain how receptor availability and finite binding capacity can make the relationship between a signal and a response nonlinear.",
+      "intro": "Picture a concert venue with a finite number of seats. When most seats are empty, admitting another group of people makes a big difference to how full the room is. When almost every seat is taken, the same arrival makes a much smaller difference. Could a similar idea help us understand a cell receiving a chemical message?",
+      "definitions": [
+        {
+          "term": "Binding",
+          "definition": "An interaction in which molecules attach to one another, often temporarily."
+        },
+        {
+          "term": "Receptor occupancy",
+          "definition": "The proportion of available receptors that have a signal molecule bound to them at a particular time."
+        },
+        {
+          "term": "Affinity",
+          "definition": "How readily a molecule binds to a receptor, under specified conditions."
+        },
+        {
+          "term": "Saturation",
+          "definition": "An approach to a limit as available binding sites become occupied or a response nears its maximum."
+        },
+        {
+          "term": "Downstream response",
+          "definition": "A change occurring after recognition of a signal, mediated by processes inside the target cell."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Recognition starts a response",
+          "paragraphs": [
+            "A receptor does not simply store a message. Binding can change its activity and initiate further changes inside the cell. Some receptors sit in the cell's outer membrane; others are inside the cell. For example, insulin's receptor is on the surface, while cortisol often acts through receptors inside cells.",
+            "Depending on the receptor and the target, instructions can alter the activity of proteins already present or change how much of a particular protein the cell makes."
+          ],
+          "evidenceIds": [
+            "cc3-receptor-types"
+          ]
+        },
+        {
+          "heading": "A finite number of places to bind",
+          "paragraphs": [
+            "Both the available receptors and the signal affect how many receptors are occupied. If receptors are mostly occupied, additional binding becomes progressively limited. This does not imply every cell response is proportional to occupancy: the cell may amplify the message, have a maximum response before all receptors are occupied, or respond with a delay.",
+            "Cells can also change the number or responsiveness of their receptors over time. We cannot interpret an apparently larger or smaller response as a measured change in chemical concentration unless we have additional evidence."
+          ],
+          "evidenceIds": [
+            "cc3-binding",
+            "cc3-receptor-regulation"
+          ]
+        }
+      ],
+      "prediction": {
+        "prompt": "If a target already has most of its receptors occupied, will another equal increase in model signal usually produce a larger or smaller increase in occupancy than it did at low signal?",
+        "options": [
+          "A smaller increase",
+          "A larger increase",
+          "Exactly the same increase"
+        ]
+      },
+      "lab": {
+        "kind": "receptor",
+        "prompt": "Reset the lab. Set both targets to the same nonzero receptor availability. Compare the change in simulated response from signal level 0 to 4 with the change from 16 to 20. These are equal steps of four model units. Use the table or plot to find the two response differences. Keep the signal level at 20 and reduce A's receptor availability; inspect the change in A's response without changing the signal."
+      },
+      "interpretation": [
+        "The model predicts diminishing increases as the signal index grows. An equal step from 16 to 20 produces a smaller increase in simulated response than a step from 0 to 4 at the same receptor availability.",
+        "At a fixed signal level, changing receptor availability changes the simulated response. In this simple model, response is availability multiplied by the fraction occupied. That is a teaching assumption, not a general equation for human physiology.",
+        "Real occupancy and downstream responses can have different limits. These arbitrary units are not hormone amounts, receptor counts in a person or a basis for choosing a dose."
+      ],
+      "evidence": [
+        "cc3-receptor-types",
+        "cc3-binding",
+        "cc3-receptor-regulation"
+      ],
+      "check": {
+        "prompt": "In another fictional model, increasing the shared signal from 10 to 12 produces almost no extra response while a lower-range increase does. What does that observation justify?",
+        "options": [
+          {
+            "text": "The receptor must have stopped recognising the message completely.",
+            "feedback": "The observed small additional response does not mean recognition has ended."
+          },
+          {
+            "text": "The model can be approaching saturation; equal signal changes need not produce equal response changes.",
+            "feedback": "Correct. The response is not necessarily linear, although other mechanisms could produce similar patterns in real systems."
+          },
+          {
+            "text": "A person's feelings would also become saturated at signal level 12.",
+            "feedback": "These model levels have no physical units or mapping to a person, and feelings are not represented by the model."
+          }
+        ],
+        "correctIndex": 1
+      },
+      "takeaway": "A real cell can recognise a signal through receptors yet change its activity in a nonlinear way. Binding, response and chemical concentration are distinct.",
+      "reading": [
+        {
+          "label": "Cellular receptors (Khalil, Miller and Lappin, StatPearls)",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK554403/"
+        },
+        {
+          "label": "Hormone receptor regulation and binding (Nussey and Whitehead, chapter 1)",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK20/?report=reader"
+        }
+      ]
+    },
+    {
+      "id": "why-one-signal-has-many-effects",
+      "title": "Why one signal has many effects",
+      "question": "How can the same chemical message affect your heartbeat and your airways differently?",
+      "outcome": "Explain why the same circulating signal can produce different effects in different tissues and why a feeling cannot identify one particular chemical.",
+      "intro": "Imagine waiting for your name to be called before giving a presentation. You notice that your heart is beating faster. A friend says this means your adrenaline has risen. That is one possible explanation, but which part of the story has actually been observed?",
+      "definitions": [
+        {
+          "term": "Tissue",
+          "definition": "A group of cells organised to carry out related functions."
+        },
+        {
+          "term": "Receptor subtype",
+          "definition": "A particular form within a receptor family; different forms can respond to the same chemical signal in different ways."
+        },
+        {
+          "term": "Signalling pathway",
+          "definition": "A sequence of changes inside a cell linking recognition of a chemical message to an effect."
+        },
+        {
+          "term": "Inference",
+          "definition": "A conclusion drawn from observations and assumptions rather than observed directly."
+        },
+        {
+          "term": "Physiological indicator",
+          "definition": "An observable property of the body, such as heart rate. It may relate to several underlying processes."
+        }
+      ],
+      "sections": [
+        {
+          "heading": "Different receptors, different tissues",
+          "paragraphs": [
+            "Adrenaline (epinephrine) is a chemical message that can be carried in blood. It can act through different forms of adrenergic receptors, named for their sensitivity to adrenaline and noradrenaline.",
+            "In heart tissue, stimulation of a receptor subtype called beta-1 can support a faster heartbeat. In the muscle surrounding airways, stimulation of beta-2 receptors can cause the airways to widen. Receptor subtype and the receiving tissue's machinery matter. These examples describe particular physiological mechanisms, not a prediction of how someone's body will respond in a given situation."
+          ],
+          "evidenceIds": [
+            "cc4-adrenaline"
+          ]
+        },
+        {
+          "heading": "One message, many processes; one effect, many messages",
+          "paragraphs": [
+            "Several hormonal messages, including insulin and glucagon, contribute to regulation of the same property, blood glucose. Meanwhile a single message such as adrenaline participates in more than one physiological process.",
+            "This is why a one-chemical, one-feeling story is misleading. A faster heartbeat and a report of feeling nervous are meaningful observations, but neither is a direct measurement of adrenaline. Other forms of nervous and endocrine activity may contribute, and the person's report tells us about their experience rather than the identity of its biochemical mechanism.",
+            "When evaluating a claim, keep three statements separate: what the observer measured, what mechanism could explain it, and what evidence actually tested that mechanism."
+          ],
+          "evidenceIds": [
+            "cc4-many-processes",
+            "cc4-adrenaline",
+            "cc4-nervous-control"
+          ]
+        }
+      ],
+      "prediction": {
+        "prompt": "Two fictional tissues receive the same signal. One produces a larger response. Does this prove that more signal reached that tissue?",
+        "options": [
+          "Yes, it must have received more signal",
+          "No, different properties of the targets could explain the different responses",
+          "Yes, because all tissues respond identically to a given signal"
+        ]
+      },
+      "lab": {
+        "kind": "receptor",
+        "prompt": "Reset the model and keep the signal level at 4. Give A more available receptors than B and compare both exact responses. Reverse the comparison by giving B more receptors than A, still at signal level 4. Then make the receptor availability equal. Which observation has changed each time, and which model input has not changed?"
+      },
+      "interpretation": [
+        "A single shared model signal leads to different response values when receptor availability differs. Reversing the relative availability reverses the relative responses. Making availability equal matches the responses again.",
+        "The lab illustrates only one source of tissue differences. Real tissues can also have different receptor subtypes and pathways, and even produce different kinds of effects. Target A and target B are not models of actual heart or airway cells.",
+        "If you observe only a larger response in a real person, you cannot tell from that observation alone whether signal exposure, receptors, pathways or other contributing processes changed. A reported change in confidence, calmness or arousal is not a hormone measurement."
+      ],
+      "evidence": [
+        "cc4-adrenaline",
+        "cc4-many-processes",
+        "cc4-nervous-control"
+      ],
+      "check": {
+        "prompt": "A fictional participant reports greater confidence after preparing for a meeting. No chemical was measured. Which conclusion is warranted?",
+        "options": [
+          {
+            "text": "Preparation increased testosterone.",
+            "feedback": "Testosterone was not measured, and the observed confidence does not identify a chemical cause."
+          },
+          {
+            "text": "Confidence necessarily indicates higher adrenaline.",
+            "feedback": "A subjective report cannot identify a particular circulating chemical level."
+          },
+          {
+            "text": "The participant reported feeling more confident; the biochemical mechanism and causal effect of preparation remain uncertain.",
+            "feedback": "Exactly. The reported outcome is worth describing on its own. A mechanism claim and causal claim require further evidence."
+          }
+        ],
+        "correctIndex": 2
+      },
+      "takeaway": "The same circulating signal can produce different effects depending on the target. Do not reverse that reasoning to infer one chemical from a feeling or an isolated observation.",
+      "reading": [
+        {
+          "label": "Catecholamine physiology (Khalil, Rosani and Warrington, StatPearls)",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK507716/?report=reader"
+        },
+        {
+          "label": "Principles of endocrine regulation (Nussey and Whitehead)",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK20/?report=reader"
+        }
+      ]
+    }
+  ]
+}

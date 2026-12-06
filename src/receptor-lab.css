@@ -1,0 +1,119 @@
+.receptor-explorer {
+  color: var(--text, #202a35);
+  --receptor-solid: #126b7d;
+  --receptor-dashed: #af5130;
+}
+:root[data-theme="dark"] .receptor-explorer,
+[data-theme="dark"] .receptor-explorer {
+  --receptor-solid: #80d8e9;
+  --receptor-dashed: #ffb68f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .receptor-explorer {
+    --receptor-solid: #80d8e9;
+    --receptor-dashed: #ffb68f;
+  }
+}
+.receptor-badge {
+  display: inline-block;
+  color: var(--ink, #173343);
+  background: var(--accent-soft, #d7f0f2);
+  padding: .35em .7em;
+  border-radius: 1em;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.receptor-controls {
+  border: 1px solid var(--line, #b8c5cd);
+  border-radius: var(--radius, .7rem);
+  padding: 1rem;
+  margin: 1rem 0;
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+}
+.receptor-controls legend { font-weight: 700; padding: 0 .3rem; }
+.receptor-control label {
+  display: flex;
+  gap: .8rem;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 650;
+}
+.receptor-control label span {
+  font-variant-numeric: tabular-nums;
+  min-width: 2ch;
+  text-align: right;
+  font-weight: 750;
+  color: var(--ink, #173343);
+}
+.receptor-explorer input[type="range"] {
+  display: block;
+  min-height: 44px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent, #126b7d);
+  cursor: pointer;
+}
+.receptor-range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted, #485763);
+  font-size: .82em;
+  font-variant-numeric: tabular-nums;
+}
+.receptor-control small { color: var(--muted, #485763); }
+.receptor-controls button { justify-self: start; min-height: 44px; }
+.receptor-status {
+  background: var(--accent-soft, #d7f0f2);
+  border-left: 3px solid var(--accent, #126b7d);
+  padding: .75rem 1rem;
+  border-radius: .25rem;
+  color: var(--ink, #173343);
+}
+.receptor-table-wrap { max-width: 100%; overflow: auto; }
+.receptor-table-wrap table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; font-size: .9em; }
+.receptor-table-wrap th, .receptor-table-wrap td { padding: .55em .45em; border-bottom: 1px solid var(--line, #b8c5cd); }
+.receptor-table-wrap th { font-weight: 650; }
+.receptor-table-wrap caption { text-align: left; padding: 0 0 .6em; color: var(--muted, #485763); }
+.receptor-selected-row { font-weight: 700; background: var(--surface-soft, #eef2f4); }
+.receptor-figure { margin: 1.5rem 0; }
+.receptor-figure figcaption { margin-bottom: 1rem; }
+.receptor-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; font-size: .85em; margin: .5rem 0; }
+.receptor-legend > span { display: flex; align-items: center; gap: .4rem; }
+.receptor-legend-a, .receptor-legend-b { width: 1.5rem; height: 0; display: inline-block; }
+.receptor-legend-a { border-top: 3px solid var(--receptor-solid); }
+.receptor-legend-b { border-top: 3px dashed var(--receptor-dashed); }
+.receptor-plot {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: auto;
+  overflow: visible;
+  background: var(--surface, #fff);
+  border: 1px solid var(--line, #b8c5cd);
+  border-radius: .5rem;
+  box-sizing: border-box;
+}
+.receptor-plot text { fill: var(--text, #202a35); font-size: 13px; }
+.receptor-gridline { stroke: var(--line, #b8c5cd); stroke-width: .7px; }
+.receptor-axis { stroke: var(--text, #202a35); stroke-width: 1px; }
+.receptor-selected-line { stroke: var(--muted, #485763); stroke-width: 1.2px; stroke-dasharray: 2 3; }
+.receptor-curve-a, .receptor-curve-b { stroke-width: 2.8px; stroke-linejoin: round; stroke-linecap: round; }
+.receptor-curve-a { stroke: var(--receptor-solid); }
+.receptor-curve-b { stroke: var(--receptor-dashed); stroke-dasharray: 7 4; }
+.receptor-marker-a { fill: var(--surface, #fff); stroke: var(--receptor-solid); stroke-width: 2.3px; }
+.receptor-marker-b { fill: none; stroke: var(--receptor-dashed); stroke-width: 2.3px; }
+.receptor-plot-note { color: var(--muted, #485763); font-size: .9em; }
+.receptor-figure summary { cursor: pointer; font-weight: 650; padding: .6em 0; }
+.receptor-assumptions { border-top: 1px solid var(--line, #b8c5cd); padding-top: .5rem; }
+.receptor-assumptions li + li { margin-top: .4em; }
+.receptor-explorer :focus-visible { outline: 2px solid var(--accent, #126b7d); outline-offset: 3px; }
+@media (forced-colors: active) {
+  .receptor-curve-a, .receptor-curve-b, .receptor-marker-a, .receptor-marker-b { stroke: currentColor; }
+  .receptor-marker-a { fill: Canvas; }
+  .receptor-gridline, .receptor-axis, .receptor-selected-line { stroke: currentColor; }
+  .receptor-plot text { fill: currentColor; }
+}

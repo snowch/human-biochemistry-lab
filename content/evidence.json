@@ -1,0 +1,254 @@
+[
+  {
+    "id": "cc1-signal-journey",
+    "lessonId": "how-a-signal-reaches-a-cell",
+    "claim": "Secreted chemical signals can act on nearby cells, their source cell, or distant targets via the circulation; direct responses require recognition by suitable receptors.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Physiology, Cellular Receptors",
+      "authors": "Bassem Khalil, Eric J. Miller, Sarah L. Lappin",
+      "year": 2024,
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK554403/"
+    },
+    "design": "Medical reference overview",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Cellular signalling mechanism",
+    "limitations": "Introduction and cellular-level sections describe the mechanism qualitatively; no estimate of a person's physiological or behavioural response.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc1-insulin",
+    "lessonId": "how-a-signal-reaches-a-cell",
+    "claim": "Absorbed glucose stimulates pancreatic insulin release; insulin supports glucose uptake by skeletal muscle and glucose storage as glycogen in the liver.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Anatomy and Physiology 2e, 17.9 The Endocrine Pancreas",
+      "authors": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix",
+      "year": 2022,
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"
+    },
+    "design": "Introductory human physiology textbook",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Endocrine mechanism",
+    "limitations": "Insulin section; does not model a person's post-meal response, and not all uptake of glucose depends on insulin.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc1-clearance",
+    "lessonId": "how-a-signal-reaches-a-cell",
+    "claim": "Circulating hormone abundance reflects release and degradation or removal; a concentration snapshot is not a direct secretion rate.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Anatomy and Physiology 2e, 17.2 Hormones",
+      "authors": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix",
+      "year": 2022,
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"
+    },
+    "design": "Introductory human physiology textbook",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Endocrine mechanism",
+    "limitations": "Regulation of Hormone Secretion section; the balance is qualitative here, not a pharmacokinetic prediction.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc1-measurement",
+    "lessonId": "how-a-signal-reaches-a-cell",
+    "claim": "A laboratory blood insulin test measures insulin in the sample; a blood glucose test is a distinct measurement of glucose.",
+    "category": "supported finding",
+    "source": {
+      "title": "Insulin in Blood Test",
+      "authors": "MedlinePlus, U.S. National Library of Medicine",
+      "year": 2026,
+      "url": "https://www.medlineplus.gov/lab-tests/insulin-in-blood-test/"
+    },
+    "design": "Public medical-test information; no original experiment",
+    "population": "Clinical blood testing; no single study sample",
+    "outcomeType": "Direct biochemical measurement",
+    "limitations": "Describes measured quantities without establishing tissue-level activation. Educational reference, not a recommendation to obtain or interpret tests.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc2-routes",
+    "lessonId": "hormones-versus-neurotransmitters",
+    "claim": "Neural and endocrine signalling can operate over different distances and times; some endocrine actions are rapid and neural signalling is not exclusively electrical.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Anatomy and Physiology 2e, 17.1 An Overview of the Endocrine System",
+      "authors": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix",
+      "year": 2022,
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system"
+    },
+    "design": "Introductory human physiology textbook",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Neural and endocrine mechanisms",
+    "limitations": "Neural and Endocrine Signaling section. Broad timing tendencies only; individual signals and target responses vary.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc2-synapse",
+    "lessonId": "hormones-versus-neurotransmitters",
+    "claim": "In a chemical synapse a released transmitter crosses the space between the cells to meet receptors; acetylcholine mediates signalling from motor neurons to skeletal muscle.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Anatomy and Physiology 2e, 12.5 Communication Between Neurons",
+      "authors": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix",
+      "year": 2022,
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+    },
+    "design": "Introductory human physiology textbook",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Synaptic transmission mechanism",
+    "limitations": "Synapses and Neurotransmitter Systems sections; not all neuron-to-neuron transmission uses chemical synapses.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc2-modulation",
+    "lessonId": "hormones-versus-neurotransmitters",
+    "claim": "Neuromodulatory signalling can change properties of neurons and synapses over a variety of timescales, altering circuit responses.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Neuromodulation of Neurons and Synapses",
+      "authors": "Farzan Nadim and Dirk Bucher",
+      "year": 2014,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4252488/"
+    },
+    "design": "Peer-reviewed narrative review",
+    "population": "Neuron and circuit studies across species; no single human study sample",
+    "outcomeType": "Neural cell and circuit mechanisms",
+    "limitations": "Abstract and discussion of neuronal and synaptic properties; includes non-human preparations. Does not identify a universal human behavioural response.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc2-shared-molecule",
+    "lessonId": "hormones-versus-neurotransmitters",
+    "claim": "Norepinephrine functions as a neurotransmitter released by neurons and as a circulating hormone released by the adrenal gland.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Endocrinology: An Integrated Approach, chapter 1: Principles of endocrinology",
+      "authors": "Stephen Nussey and Saffron Whitehead",
+      "year": 2001,
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK20/?report=reader"
+    },
+    "design": "Endocrinology textbook",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Neural and endocrine signalling mechanism",
+    "limitations": "Chemical classification and neuroendocrine interaction sections. The same molecule's presence in distinct compartments does not establish exchange or equal concentrations.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc3-receptor-types",
+    "lessonId": "receptors-and-target-cells",
+    "claim": "Cell surface receptors including the insulin receptor can transmit signals into cells; intracellular receptors including glucocorticoid receptors can regulate the expression of genes.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Physiology, Cellular Receptors",
+      "authors": "Bassem Khalil, Eric J. Miller, Sarah L. Lappin",
+      "year": 2024,
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK554403/"
+    },
+    "design": "Medical reference overview",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Receptor and target-cell mechanism",
+    "limitations": "Intracellular and Cell-Surface Receptors sections. Receptor families differ and many pathways overlap; no model of a specific individual's activity.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc3-binding",
+    "lessonId": "receptors-and-target-cells",
+    "claim": "Hormone-receptor interaction depends on receptor number, signal concentration and affinity; maximum responses can occur before every receptor is occupied.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Endocrinology: An Integrated Approach, chapter 1: Principles of endocrinology",
+      "authors": "Stephen Nussey and Saffron Whitehead",
+      "year": 2001,
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK20/?report=reader"
+    },
+    "design": "Endocrinology textbook",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Binding and cellular response mechanism",
+    "limitations": "Hormone Receptor Regulation section. The lab is an independent toy model with invented indices; it assumes proportionality between occupied sites and response, unlike many actual cells.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc3-receptor-regulation",
+    "lessonId": "receptors-and-target-cells",
+    "claim": "Target cells can change their responsiveness by altering their receptor number or sensitivity.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Anatomy and Physiology 2e, 17.2 Hormones",
+      "authors": "J. Gordon Betts, Kelly A. Young, James A. Wise, Eddie Johnson, Brandon Poe, Dean H. Kruse, Oksana Korol, Jody E. Johnson, Mark Womble, Peter DeSaix",
+      "year": 2022,
+      "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-2-hormones"
+    },
+    "design": "Introductory human physiology textbook",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Receptor regulation mechanism",
+    "limitations": "Factors Affecting Target Cell Response section. These adjustments differ by cell and receptor; the conceptual lab does not model their dynamics or causes.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc4-adrenaline",
+    "lessonId": "why-one-signal-has-many-effects",
+    "claim": "Epinephrine can act through different adrenergic receptor subtypes; activation of beta-1 receptors in heart tissue can increase heart rate, while beta-2 activation can widen airways.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Physiology, Catecholamines",
+      "authors": "Bassem Khalil, Alan Rosani, Steven J. Warrington",
+      "year": 2024,
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK507716/?report=reader"
+    },
+    "design": "Medical reference overview",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Receptor-subtype and tissue response mechanism",
+    "limitations": "Mechanism section. These particular effects do not establish an overall response magnitude, a unique cause of a change in heart rate, or an intervention effect.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc4-many-processes",
+    "lessonId": "why-one-signal-has-many-effects",
+    "claim": "Multiple hormones including insulin and glucagon regulate circulating glucose, and single hormones have several functions.",
+    "category": "established mechanism",
+    "source": {
+      "title": "Endocrinology: An Integrated Approach, chapter 1: Principles of endocrinology",
+      "authors": "Stephen Nussey and Saffron Whitehead",
+      "year": 2001,
+      "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK20/?report=reader"
+    },
+    "design": "Endocrinology textbook",
+    "population": "General human physiology; no single study sample",
+    "outcomeType": "Hormonal regulation mechanism",
+    "limitations": "Functions of hormones and their regulation section; broad coordination principle, not a quantitative model.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  },
+  {
+    "id": "cc4-nervous-control",
+    "lessonId": "why-one-signal-has-many-effects",
+    "claim": "Heart rate is influenced by many factors, including emotional state, activity, posture, temperature and medication use.",
+    "category": "supported finding",
+    "source": {
+      "title": "All About Heart Rate",
+      "authors": "American Heart Association",
+      "year": 2024,
+      "url": "https://www.heart.org/en/health-topics/high-blood-pressure/the-facts-about-high-blood-pressure/all-about-heart-rate-pulse"
+    },
+    "design": "Public educational summary",
+    "population": "General adult health; no single study sample",
+    "outcomeType": "Associated physiological indicator",
+    "limitations": "How other factors affect heart rate section. Heart rate alone cannot identify a specific hormonal change. No heart-rate thresholds, medication advice or personal interpretation supplied.",
+    "dateChecked": "2026-12-06",
+    "reviewStatus": "Source checked; independent scientific editorial review pending"
+  }
+]
