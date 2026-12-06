@@ -1,0 +1,143 @@
+{
+  "chapterId": "chemical-communication",
+  "reviewer": "Independent Codex scientific editorial agent",
+  "reviewedAt": "2026-12-06",
+  "decision": "approve",
+  "claims": [
+    {
+      "id": "cc1-signal-journey",
+      "assessment": "supported",
+      "sourceLocation": "StatPearls, Physiology, Cellular Receptors (Khalil, Miller, Lappin; updated 19 September 2024), Introduction: secreted messenger types and receptor recognition.",
+      "notes": "Read original reference. Supports autocrine, paracrine and circulating endocrine signalling, and receptor-mediated cellular responses. Revised lesson definition now includes the cell that released the signal, and the four-step journey specifies secreted receptor-mediated communication and conditional response."
+    },
+    {
+      "id": "cc1-insulin",
+      "assessment": "supported",
+      "sourceLocation": "StatPearls, Biochemistry, Insulin Metabolic Effects (Merheb and Rahimi; updated 13 May 2026), Introduction, Cellular Level, Function: glucose and glycogen metabolism.",
+      "notes": "Fetched replacement source directly and checked author/date metadata and exact text. It supports glucose-stimulated pancreatic release, muscle uptake, and hepatic glycogen storage as tissue-specific effects. The revised evidence and further reading match the source and explicitly note that not all glucose uptake requires insulin."
+    },
+    {
+      "id": "cc1-clearance",
+      "assessment": "supported",
+      "sourceLocation": "OpenStax Anatomy and Physiology 2e, 17.2, chemical hormone types and Regulation of Hormone Secretion: degradation and hormone production balance.",
+      "notes": "Read original section and citation information. A concentration snapshot depends on production and removal, so it cannot independently establish secretion rate; this is an appropriate inference, not a clinical or kinetic prediction. The publication year is 2022, as stated in the section citation metadata."
+    },
+    {
+      "id": "cc1-measurement",
+      "assessment": "supported",
+      "sourceLocation": "MedlinePlus, Insulin in Blood Test, introduction and discussion of blood glucose tests; last updated 30 September 2026.",
+      "notes": "Read original page. The insulin assay and glucose tests explicitly measure different analytes in the sample. Course does not recommend testing or interpret clinical results."
+    },
+    {
+      "id": "cc2-routes",
+      "assessment": "supported",
+      "sourceLocation": "OpenStax Anatomy and Physiology 2e, 17.1, Neural and Endocrine Signaling; cross-reference Nadim and Bucher 2014, abstract and introduction.",
+      "notes": "OpenStax supports chemical/electrical signalling, endocrine circulation and broad timing tendencies including rapid endocrine effects. Its timing table oversimplifies neural signalling; the revised lesson separately links cc2-modulation for persistent neural effects and states the limitation. Neither speed rule is presented as absolute."
+    },
+    {
+      "id": "cc2-synapse",
+      "assessment": "supported",
+      "sourceLocation": "OpenStax Anatomy and Physiology 2e, 12.5, Synapses and Neurotransmitter Systems.",
+      "notes": "Read original section, including explicit motor neuron, skeletal muscle, acetylcholine and synaptic cleft example. Course does not conflate all neuronal communication with chemical synapses."
+    },
+    {
+      "id": "cc2-modulation",
+      "assessment": "supported",
+      "sourceLocation": "Nadim and Bucher, Neuromodulation of Neurons and Synapses (Current Opinion in Neurobiology, December 2014), abstract and introduction.",
+      "notes": "Read original full text. Supports modulation of neuronal and synaptic function at several timescales, and warns against mapping neuromodulator presence directly to behaviour. The research includes non-human preparations; the course avoids generalising to a universal human behaviour."
+    },
+    {
+      "id": "cc2-shared-molecule",
+      "assessment": "supported",
+      "sourceLocation": "Nussey and Whitehead, Endocrinology: An Integrated Approach, chapter 1 (2001), Chemical classification of hormones and their synthesis and Neuroendocrine interactions.",
+      "notes": "Read original chapter. Explicitly identifies norepinephrine's distinct neurotransmitter and endocrine roles, including adrenal release into circulation. Does not establish equivalence of circulating and local neural concentrations."
+    },
+    {
+      "id": "cc3-receptor-types",
+      "assessment": "supported",
+      "sourceLocation": "StatPearls, Physiology, Cellular Receptors (updated 19 September 2024), Intracellular Receptors, Cell-Surface Receptors, and Enzyme-linked receptors.",
+      "notes": "Read original reference. Supports insulin receptors at the cell membrane and intracellular glucocorticoid receptors regulating gene expression. The lesson appropriately says cortisol often acts intracellularly, allowing other actions."
+    },
+    {
+      "id": "cc3-binding",
+      "assessment": "supported",
+      "sourceLocation": "Nussey and Whitehead 2001, Hormone receptor regulation.",
+      "notes": "Read original section. Supports receptor number, concentration and affinity as determinants, and the possibility of maximal downstream response at less than full occupancy. Course does not extrapolate the textbook's broad numeric occupancy generalisation or claim proportional real-cell response."
+    },
+    {
+      "id": "cc3-receptor-regulation",
+      "assessment": "supported",
+      "sourceLocation": "OpenStax Anatomy and Physiology 2e, 17.2, Factors Affecting Target Cell Response.",
+      "notes": "Read original section. Supports changes in number and sensitivity of receptors; course correctly leaves the dynamics and causes out of its simplified model."
+    },
+    {
+      "id": "cc4-adrenaline",
+      "assessment": "supported",
+      "sourceLocation": "StatPearls, Physiology, Catecholamines (Khalil, Rosani, Warrington; updated 11 December 2024), Mechanism, β-adrenergic receptors.",
+      "notes": "Read original reference. Supports epinephrine acting on differing β-receptor subtypes, cardiac rate effects and airway widening. The lesson uses bounded mechanism-specific examples, not predictions, dose advice or medical interventions."
+    },
+    {
+      "id": "cc4-many-processes",
+      "assessment": "supported",
+      "sourceLocation": "Nussey and Whitehead 2001, Functions of hormones and their regulation.",
+      "notes": "Read original chapter. Explicitly discusses multiple roles per hormone and coordinated control of blood glucose by insulin, glucagon and other hormones. Course keeps the claim qualitative."
+    },
+    {
+      "id": "cc4-nervous-control",
+      "assessment": "supported",
+      "sourceLocation": "American Heart Association, All About Heart Rate, How other factors affect heart rate; last reviewed 13 May 2024.",
+      "notes": "Read original page (HTTP 200). Temperature, posture, exercise, emotions and medicines are all listed as factors. The lesson appropriately infers that heart rate alone does not isolate adrenaline and does not provide thresholds or clinical recommendations."
+    }
+  ],
+  "lessonFindings": [
+    {
+      "lessonId": "how-a-signal-reaches-a-cell",
+      "notes": "Concrete post-meal example and check effectively separate chemical presence, release, recognition and downstream responses. Revised chemical-signal definition, four-step explanation, prediction and takeaway align with autocrine signalling and conditional response. The insulin reference is now more precise; lab prompts distinguish rounded model outputs."
+    },
+    {
+      "lessonId": "hormones-versus-neurotransmitters",
+      "notes": "Distinction by route and role rather than molecule identity is accurate. The exercise properly excludes circulation and neural time dynamics from the abstract shared-signal model. The additional neuromodulation citation and source limitation support the qualified timescale explanation."
+    },
+    {
+      "lessonId": "receptors-and-target-cells",
+      "notes": "Saturation, occupancy and downstream response are differentiated. Equal signal steps illustrate a teaching model, not a real dose response. Definitions and feedback reasonably communicate nonlinear responses, amplification and varying receptor properties."
+    },
+    {
+      "lessonId": "why-one-signal-has-many-effects",
+      "notes": "Adrenaline tissue-specific example is bounded and correct; assessment separates self-reported confidence from unmeasured hormone levels and causal inference. Revised prompt describes displayed response values, not exact measurements."
+    }
+  ],
+  "modelNotes": "Read model implementation, plotted series, table, live result explanations and static fallback. The common fictional signal and fixed binding behaviour, with response index proportional to occupied available-receptor index, are clear teaching assumptions. Selected values and sampled curve derive consistently from one dimensionless function, and fallback numbers agree after rounding. For zero availability, occupancy is not applicable; the revised half-occupancy assumption now explicitly reflects this. There is no prediction of real tissues, drug-dose input or measurement of an individual. Reviewed the revised conceptual communication diagram, SVG descriptions, page alternative text, caption and rendered illustration. Identical signal symbols lead to matching versus nonmatching illustrated surface receptors; target A can respond, whereas target B cannot respond through the illustrated receptor. The caption and description identify the picture as conceptual, not anatomical or a transport model.",
+  "findings": [
+    {
+      "severity": "medium",
+      "location": "content/chapter-1.json, lesson 1",
+      "detail": "Chemical-signal definition excludes autocrine signalling and the abstract four-step journey implies that recognition always initiates a response, unlike the target-cell definition.",
+      "recommendation": "Define chemical signal as information conveyed through interaction with a cell (possibly its cell of origin), apply four steps to secreted signals, and make downstream response conditional.",
+      "resolution": "Verified the revised definition includes the releasing cell and the revised explanation, prediction and takeaway explicitly scope recognition to secreted receptor-mediated signalling and make downstream response conditional."
+    },
+    {
+      "severity": "medium",
+      "location": "content/evidence.json cc1-insulin and chapter 1 further reading",
+      "detail": "The cited OpenStax insulin subsection contains a misleading statement conflating insulin-independent glucose transport with a lack of insulin receptors in several tissues, including liver, although the exact lesson claim is supported.",
+      "recommendation": "Use authoritatively sourced, directly verified StatPearls Biochemistry, Insulin Metabolic Effects (Merheb and Rahimi, 2026), https://www.ncbi.nlm.nih.gov/sites/books/NBK525983/ and update further reading and limitations.",
+      "resolution": "Verified that the evidence record and further reading both use Merheb and Rahimi (2026); fetched the replacement original page (HTTP 200) and read the relevant original sections. Claim and limitations remain appropriately bounded."
+    },
+    {
+      "severity": "low",
+      "location": "content/chapter-1.json lesson 2 first section; cc2-routes",
+      "detail": "OpenStax supports broad timing tendencies but oversimplifies neural signals as always fast; longer neural influences are supported by cc2-modulation.",
+      "recommendation": "Link cc2-modulation to the first section and note the supporting review in the timing claim caveat.",
+      "resolution": "Verified the additional cc2-modulation citation in the first section and the updated cc2-routes limitation; the original review text supports persistent neural effects."
+    },
+    {
+      "severity": "low",
+      "location": "src/receptor-lab.js, model assumptions; content/chapter-1.json lessons 1 and 4",
+      "detail": "Half-occupancy assumption needs a qualifier when receptor availability is zero, and lesson prompts call rounded numerical results exact.",
+      "recommendation": "Clarify half occupancy when receptors are present, use displayed/rounded values in the prompts.",
+      "resolution": "Verified revised model assumptions explicitly say occupancy is not applicable at zero available receptors; lessons 1 and 4 now describe rounded or displayed numerical values."
+    }
+  ],
+  "limitations": "This is an independent AI-assisted educational scientific editorial check, not qualified-human scientific or clinical review, diagnosis, endorsement or medical advice. Original pages for all 10 distinct current evidence URLs were fetched directly with readable HTTP 200 responses; title, author and publication/update year were checked. The superseded OpenStax insulin reference was also inspected. The review covers the four chapter lessons, specific linked claims and illustrative model, not all claims contained in external pages, primary experimental replication, or a systematic literature review. Introductory examples and source-supported mechanisms cannot establish an individual’s biochemical measurements, treatment or causal behavioural effects.",
+  "contentDigest": "16e57f60c5944a352157b436a6bcfefcb2532bcc51e4c9b4dea6e11722e011c3"
+}

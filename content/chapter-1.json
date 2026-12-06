@@ -13,7 +13,7 @@
       "definitions": [
         {
           "term": "Chemical signal",
-          "definition": "A molecule that carries information from one cell to another by interacting with the receiving cell."
+          "definition": "A molecule that carries information to a cell by interacting with it. The receiving cell may be the same one that released the signal."
         },
         {
           "term": "Secretion",
@@ -36,7 +36,7 @@
         {
           "heading": "The journey of a message",
           "paragraphs": [
-            "Think of four steps: a sending cell releases a molecule; the molecule travels to a receiving cell; it attaches to a suitable receptor; a response follows inside the receiving cell. A message delivered through blood can reach many places, but arrival alone is not the same as recognition.",
+            "For a secreted message that acts through a receptor, think of four steps: a sending cell releases a molecule; the molecule travels to a receiving cell (which may be the sending cell itself); it attaches to a suitable receptor; that interaction can lead to a response. A message delivered through blood can reach many places, but arrival alone is not the same as recognition.",
             "Some messages reach adjacent cells rather than travelling around the body. Other signals return to the very cell that released them. The distance travelled depends on the kind of communication involved."
           ],
           "evidenceIds": [
@@ -58,7 +58,7 @@
         }
       ],
       "prediction": {
-        "prompt": "If a message reaches two cells but only one has a receptor for it, will both cells respond directly to it?",
+        "prompt": "If a secreted message reaches two cells but only one has a receptor for it, can both cells respond directly through that receptor?",
         "options": [
           "Yes, because both receive the message",
           "No, only the cell with the matching receptor can respond directly",
@@ -67,7 +67,7 @@
       },
       "lab": {
         "kind": "receptor",
-        "prompt": "The lab prepares two fictional targets and a shared signal automatically. Reset it, then keep receptor availability fixed while you move the signal level from zero to a moderate level. Read the simulated responses for targets A and B in the plot or exact-value table. Now set B's receptor availability to zero but keep the same signal. What is still reaching B, and what changes in B's response?"
+        "prompt": "The lab prepares two fictional targets and a shared signal automatically. Reset it, then keep receptor availability fixed while you move the signal level from zero to a moderate level. Read the simulated responses for targets A and B in the plot or table of rounded values. Now set B's receptor availability to zero but keep the same signal. What is still reaching B, and what changes in B's response?"
       },
       "interpretation": [
         "At zero signal, both simulated responses are zero. Increasing the signal allows a response where matching receptors are available. If B has no relevant receptors, the model gives B a response of zero even though it receives the same signal as A.",
@@ -98,15 +98,15 @@
         ],
         "correctIndex": 1
       },
-      "takeaway": "A chemical message must reach and be recognised by a target before it can change that target's activity. Measuring the message is not measuring the response.",
+      "takeaway": "For secreted receptor-mediated signals, recognition at a target can lead to a change in its activity. Measuring the message is not measuring the response.",
       "reading": [
         {
           "label": "An overview of endocrine and neural communication (OpenStax)",
           "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-1-an-overview-of-the-endocrine-system"
         },
         {
-          "label": "Insulin and glucagon (OpenStax)",
-          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/17-9-the-endocrine-pancreas"
+          "label": "Insulin's metabolic effects (Merheb and Rahimi, StatPearls)",
+          "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK525983/"
         }
       ]
     },
@@ -147,7 +147,8 @@
           ],
           "evidenceIds": [
             "cc2-routes",
-            "cc2-synapse"
+            "cc2-synapse",
+            "cc2-modulation"
           ]
         },
         {
@@ -382,7 +383,7 @@
       },
       "lab": {
         "kind": "receptor",
-        "prompt": "Reset the model and keep the signal level at 4. Give A more available receptors than B and compare both exact responses. Reverse the comparison by giving B more receptors than A, still at signal level 4. Then make the receptor availability equal. Which observation has changed each time, and which model input has not changed?"
+        "prompt": "Reset the model and keep the signal level at 4. Give A more available receptors than B and compare both displayed response values. Reverse the comparison by giving B more receptors than A, still at signal level 4. Then make the receptor availability equal. Which observation has changed each time, and which model input has not changed?"
       },
       "interpretation": [
         "A single shared model signal leads to different response values when receptor availability differs. Reversing the relative availability reverses the relative responses. Making availability equal matches the responses again.",

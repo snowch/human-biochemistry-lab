@@ -6,7 +6,7 @@ An original, free browser course on chemical signalling, behaviour and evidence-
 
 ## Current coverage
 
-Foundation preview: Chapter 1, **Chemical communication**, four lessons. The wider 15-chapter curriculum is tracked in [issue #1](https://github.com/snowch/human-biochemistry-lab/issues/1). This is an educational draft, not medical advice, and has not received qualified scientific/medical editorial approval.
+Foundation preview: Chapter 1, **Chemical communication**, four lessons. The wider 15-chapter curriculum is tracked in [issue #1](https://github.com/snowch/human-biochemistry-lab/issues/1). This is an educational draft, not medical advice. An independent Codex agent performs AI-assisted scientific editorial review; the course has not received qualified human scientific or medical approval.
 
 ## Development
 
@@ -25,7 +25,7 @@ Open http://localhost:3000/human-biochemistry-lab/. For all checks use `npm run 
 
 ## Contributing
 
-See [content and evidence schema](docs/content.md), [design and attribution](docs/design.md), and [editorial review](docs/editorial.md). Prefer a complete, small chapter or component PR. Keep stable IDs, run all checks, review the original sources at claim level, and record outstanding editorial limitations. An independent technical review is required before merge; do not present content as clinically reviewed without a qualified review.
+See [content and evidence schema](docs/content.md), [design and attribution](docs/design.md), and [editorial review](docs/editorial.md). Prefer a complete, small chapter or component PR. Keep stable IDs, run all checks, review the original sources at claim level, and record outstanding editorial limitations. Both independent Codex scientific editorial review and separate technical review are required before merging scientific content. CI validates complete, current editorial records. Do not claim qualified human or clinical approval.
 
 ## Privacy and limitations
 

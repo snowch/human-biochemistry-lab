@@ -1,6 +1,7 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { validateReports } from './editorial-gate.mjs';
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const isText = v => typeof v === 'string' && v.trim().length > 0;
@@ -88,10 +89,11 @@ export async function readContent() {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const {chapters,evidence} = await readContent();
   const errors = validateContent(chapters,evidence);
+  if (!errors.length) errors.push(...await validateReports(chapters,evidence));
   if (errors.length) {
     console.error(errors.join('\n'));
     process.exitCode = 1;
   } else {
-    console.log('Validated ' + chapters.length + ' chapter(s), ' + chapters.reduce((n,c)=>n+c.lessons.length,0) + ' lessons, ' + evidence.length + ' claim-linked evidence records.');
+    console.log('Validated ' + chapters.length + ' chapter(s), ' + chapters.reduce((n,c)=>n+c.lessons.length,0) + ' lessons, ' + evidence.length + ' claim-linked evidence records and current independent scientific editorial reports.');
   }
 }
