@@ -20,7 +20,8 @@ test('all four lessons deep-link at the project subpath and show their active ta
     expect(response.status()).toBe(200);
     await expect(page.getByRole('heading',{name:lesson.title,exact:true,level:1})).toBeVisible();
     await expect(page.getByText(lesson.prediction.prompt,{exact:true}).first()).toBeVisible();
-    await expect(page.locator('[data-receptor-lab]')).toBeVisible();
+    await expect(page.locator('[data-worked-case]')).toBeVisible();
+    await expect(page.locator('#investigation input, #investigation select, #investigation [data-receptor-lab]')).toHaveCount(0);
     await expect(page.getByText(lesson.check.prompt,{exact:true}).first()).toBeVisible();
   }
   expect(errors).toEqual([]);
@@ -60,9 +61,9 @@ test('static reading and lab explanation available without JavaScript', async ({
     await page.goto('http://127.0.0.1:4173/human-biochemistry-lab/'+route(lessons[0]));
     await expect(page.getByRole('heading',{name:lessons[0].title,level:1,exact:true})).toBeVisible();
     await expect(page.getByText(lessons[0].takeaway,{exact:true}).first()).toBeVisible();
-    await expect(page.locator('.model-fallback')).toBeVisible();
-    await expect(page.locator('.model-fallback')).toContainText('arbitrary model units');
-    await expect(page.locator('.model-fallback')).toContainText('5.33');
+    await expect(page.locator('[data-worked-case]')).toBeVisible();
+    await expect(page.locator('[data-worked-case]')).toContainText('arbitrary numbers');
+    await expect(page.locator('[data-worked-case]')).toContainText('5.33');
     await expect(page.getByRole('navigation',{name:'Lesson navigation'}).getByRole('link',{name:new RegExp(lessons[1].title,'i')})).toBeVisible();
   } finally {await context.close();}
 });
@@ -82,6 +83,7 @@ test('start, navigate, mark progress, search, resume and export', async ({page})
   await expect(page.locator('[data-search-item]').filter({hasText:lessons[3].title})).toBeVisible();
   await expect(page.locator('[data-search-item]').filter({hasText:lessons[0].title})).toBeHidden();
   await page.getByLabel('Search lessons').fill('');
+  await page.locator('#reading-tools > summary').click();
   const download = page.waitForEvent('download');
   await page.getByRole('button',{name:'Export reading progress'}).click();
   expect((await download).suggestedFilename()).toMatch(/\.json$/);
@@ -90,7 +92,8 @@ test('start, navigate, mark progress, search, resume and export', async ({page})
 });
 
 test('receptor lab responds to keyboard controls and reset', async ({page}) => {
-  await page.goto(route(lessons[0]));
+  await page.goto(route(lessons[2]));
+  await page.locator('.optional-exploration > summary').click();
   const root = page.locator('[data-receptor-lab]');
   const signal = root.getByRole('slider',{name:/shared signal level/i});
   await expect(signal).toHaveValue('4');

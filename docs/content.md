@@ -10,7 +10,7 @@ Published lesson fields:
 - stable slug `id`, `title`, opening `question`, `outcome`, `intro`;
 - `definitions`: term/definition pairs;
 - `sections`: heading, paragraph array and evidence ID array;
-- `prediction`: prompt and choice array; `lab`: kind (`receptor` or `feedback`) and prompt;
+- `prediction`: prompt and choice array; `lab`: kind (`receptor`, `concept` or `feedback`; all required worked comparisons rendered statically) and prompt;
 - `interpretation`: paragraphs; `evidence`: complete list of supporting claim IDs;
 - `check`: prompt, text/feedback options and a zero-based correctIndex;
 - `takeaway`, `reading`: label and HTTPS link pairs.
@@ -24,3 +24,7 @@ Run `npm run validate` to detect incomplete records, mismatched claim links, orp
 Each published chapter must have an approved, current report in `content/reviews/<chapter-id>.json` with `chapterId`, `reviewer` (the independent Codex scientific editorial agent), ISO `reviewedAt`, `decision`, `claims` (each ID, assessment, sourceLocation, notes), `lessonFindings` (lessonId and notes), `modelNotes`, `findings`, `limitations`, and `contentDigest`. See the [editorial protocol](editorial.md). Approval is not a clinical evidence rating or a qualified human review.
 
 Run `node scripts/editorial-gate.mjs digest <chapter-id>` to compute the current fingerprint for the independent reviewer. This read-only command does not approve anything. `npm run validate` requires that the review report match the content, evidence and reviewed scientific source assets; it rejects malformed planned outlines and evidence linked to planned lessons. Planned chapters are not editorially approved; they are eligible only after completing the full published schema. `npm run build` and CI run this gate. Non-informational findings require explicit resolutions. When adding a scientifically meaningful component or illustration, extend the reviewed source list in `scripts/editorial-gate.mjs`.
+
+## Shared teaching and interaction standard
+
+Review each new or changed lesson against the canonical [shared course and lab quality guide](https://github.com/snowch/course-and-lab-shared/blob/main/docs/course-design-guide.md). Record the course-specific audit and preservation evidence in [course-audit](course-audit/). Present predetermined worked comparisons directly from the canonical model; an optional interactive exploration must have a distinct learning question and local control/evidence boundary. `scripts/worked-cases.mjs` contains the current computed cases and concept diagrams and is bound to the scientific review fingerprint. Preserve stable lesson IDs, claim links, exact values, local-only learning state, and scientific/medical limitations.

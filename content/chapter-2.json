@@ -10,7 +10,7 @@
       "title": "Homeostasis",
       "question": "How can your internal environment remain relatively stable when the world around you changes?",
       "outcome": "Explain homeostasis as ongoing regulation that accommodates variation, not a requirement for every quantity to remain constant.",
-      "intro": "Think of moving between a pleasantly cool room and a comfortably warm one. The surroundings change, but the conditions within your body do not simply become those of the room. How does a living system maintain relative stability without being motionless?",
+      "intro": "Imagine moving between a cool room and a comfortably warm one. The surroundings change, but conditions inside your body do not simply become those of the room. What keeps them relatively stable?",
       "definitions": [
         {
           "term": "Homeostasis",
@@ -35,23 +35,24 @@
       ],
       "sections": [
         {
-          "heading": "Staying similar, not staying identical",
+          "heading": "Temperature: a familiar example",
           "paragraphs": [
-            "Homeostasis is not a perfectly flat line. Internal temperature and some other properties vary, even as regulatory processes work to maintain conditions compatible with the body's activities.",
-            "An unchanging measurement would not, by itself, demonstrate homeostasis. We would also want evidence of regulation: when a disturbance occurs, do the system's responses oppose its effects? What happens when the surroundings change?"
+            "When the body needs to lose heat, nerves and brain regions involved in temperature regulation can help increase blood flow near the skin and promote sweating. As sweat evaporates, it can carry heat away. This is coordinated physiology, not an activity to deliberately produce for this lesson.",
+            "Homeostasis describes the processes that maintain relatively stable internal conditions while circumstances change. Temperature is a regulated variable (a property the body acts to maintain). Sweating and skin blood flow are among the processes that influence it."
           ],
           "evidenceIds": [
+            "cc5-temperature",
             "cc5-dynamic-stability"
           ]
         },
         {
-          "heading": "A familiar regulated variable",
+          "heading": "Stability allows variation",
           "paragraphs": [
-            "Consider body temperature. When a body needs to lose heat, nerves and brain regions involved in temperature regulation can help increase the amount of blood travelling near the skin and promote sweating. Evaporation of sweat can carry heat away. These are coordinated responses, not changes a person needs to deliberately produce for this lesson.",
-            "Temperature is the quantity being regulated in this example. Sweating and skin blood flow are among the processes that influence it. Different quantities play different roles, and observing one of them does not tell us everything about the system."
+            "Homeostasis is not a perfectly flat line. Properties such as internal temperature vary even while regulatory processes maintain workable conditions. An unchanged observation alone does not prove regulation is occurring.",
+            "A disturbance moves a variable away from its previous level. Feedback uses information about what happens to influence what happens next. In the fictional model, the reference is a comparison value, zero, and a model step is one update, not a minute."
           ],
           "evidenceIds": [
-            "cc5-temperature"
+            "cc5-dynamic-stability"
           ]
         }
       ],
@@ -65,12 +66,11 @@
       },
       "lab": {
         "kind": "feedback",
-        "prompt": "Reset the feedback model. Leave the disturbance upward and the reference unchanged, set Scenario B feedback strength to Off and its delay to 0. The lab calculates both time series automatically. On the plot or the table of rounded model values, compare A (weak feedback, no delay) with B (no feedback) at step 3, step 8 and step 24. Now select a downward disturbance instead, keeping the other settings unchanged, and compare the curves again. Which system moves back towards the reference from either side?"
+        "prompt": "In both Upward disturbance and Downward disturbance, compare Correction with No correction at steps 3, 8 and 24. Which approaches the reference? Does it prevent the initial change?"
       },
       "interpretation": [
-        "Both curves move at step 3 because both receive the same disturbance. Scenario A then approaches the reference, while B remains displaced. Feedback in this model corrects a change after it occurs; it does not prevent every change.",
-        "Reversing the disturbance changes the direction of the departure and of A's correction. Relative stability depends here on the simulated correction, not on an absence of disturbance.",
-        "The index, reference and time steps are invented and dimensionless. They are not degrees of temperature, a fixed healthy range, or a measurement of feedback in a human body. This model omits many influences, including anticipatory responses and multiple interacting regulatory processes."
+        "Both systems change at step 3. With correction, the level then approaches the reference from either side; without correction, it remains displaced. Relative stability in this example depends on the response, not on preventing every disturbance.",
+        "The reference, levels and steps are invented: they are neither temperature measurements nor a healthy range for a person. Actual regulation involves multiple interacting processes, including anticipatory responses not represented here."
       ],
       "evidence": [
         "cc5-dynamic-stability",
@@ -111,7 +111,7 @@
       "title": "Negative feedback",
       "question": "How can the consequence of a chemical message influence whether more of that message is released?",
       "outcome": "Identify a feedback loop and explain how negative feedback opposes a deviation, without treating negative as a judgement of health or wellbeing.",
-      "intro": "Suppose an automatic valve is keeping the level of water in a tank relatively steady. When the level falls, the valve allows more water to flow in. As the tank fills, the valve closes again. The tank's changing level influences the action that changes that same level. Many physiological systems also include loops in which the outcome influences an earlier process.",
+      "intro": "A tank's automatic valve allows water in when its level drops and closes as it fills. The changing water level affects the action that changes the level itself.",
       "definitions": [
         {
           "term": "Feedback loop",
@@ -136,10 +136,10 @@
       ],
       "sections": [
         {
-          "heading": "Follow the loop",
+          "heading": "A closed loop",
           "paragraphs": [
-            "One useful way to describe a negative feedback loop is detection of a change, processing that information, an effector's response, and the response's effect on the quantity originally detected. The feedback part is the return of information about the result, not simply a chain that ends with an action.",
-            "The word negative describes the direction of the feedback, not whether it feels good or bad. In a simple counteracting loop, a rise can prompt a response that opposes the rise, and a fall can prompt one that opposes the fall."
+            "A negative feedback loop returns information about an outcome to an earlier process in a direction that tends to oppose the change. A sensor detects information about a property; controlling processes use that information to act through an effector (a component that changes the property). Its effect can then be detected again, closing the loop.",
+            "Negative describes the direction of feedback, not whether it is good or bad. A rise may prompt an action that opposes the rise; a fall may prompt one that opposes the fall."
           ],
           "evidenceIds": [
             "cc6-negative-loop"
@@ -148,8 +148,8 @@
         {
           "heading": "A hormone that feeds information back",
           "paragraphs": [
-            "The thyroid, a gland in the neck, releases thyroid hormones. The hypothalamus, a brain region, and the pituitary, a small gland below it, participate in regulating this release. A message from the hypothalamus helps the pituitary release thyroid-stimulating hormone (TSH). TSH encourages thyroid hormone production and release.",
-            "Thyroid hormones, in turn, can restrain the earlier hormone signals from the hypothalamus and pituitary. Draw that as a return arrow from thyroid hormone to the earlier steps: the outcome influences its own further production. This is a negative feedback relationship. Numerous other influences also act on this system, so the loop is not a complete account of thyroid function."
+            "The thyroid is a gland in the neck. The hypothalamus, a brain region, sends a message that helps the pituitary, a small gland below it, release thyroid-stimulating hormone (TSH). TSH promotes thyroid hormone production and release. Thyroid hormones in turn can restrain the earlier signals from the hypothalamus and pituitary, forming a loop.",
+            "Other influences also act on this system. Our separate fictional feedback calculation uses one simple rule: each correction is a fraction of the previous step's difference from the reference. This fraction is the feedback strength; the worked cases compare weak correction (0.25) and strong correction (0.60), without an additional delay."
           ],
           "evidenceIds": [
             "cc6-thyroid-feedback"
@@ -166,12 +166,11 @@
       },
       "lab": {
         "kind": "feedback",
-        "prompt": "Reset. Keep the disturbance upward and the reference unchanged. Set Scenario B feedback strength to Strong and its delay to 0. Compare A (weak) and B (strong) at step 4 and step 8 using the plot or table; which is closer to the reference? Change only B's strength to Weak. Do the two curves now coincide? Finally change the disturbance direction to downward, with both strengths weak and no delay. Does correction still act towards the reference?"
+        "prompt": "In Weak vs strong (no delay), which level is closer to the reference at steps 4 and 8? Why do Equal weak traces coincide? Which way is the correction in Downward weak?"
       },
       "interpretation": [
-        "Here both scenarios respond to the same departure. With B set to Strong and no delay, its model index moves more quickly towards the reference than A's; with both set to Weak and no delay, the curves coincide.",
-        "For a downward disturbance, the simulated correction is upward instead. Negative feedback describes opposing the departure, not invariably reducing a chemical level.",
-        "The result follows from this model's specific fractional correction rule. Actual physiology uses many signals and may have limited responses and delays; stronger correction is not necessarily better or faster in a real system. The model does not represent thyroid hormones, TSH concentrations, diagnostic values or ways to change them."
+        "Without delay, strong correction brings the positive level closer to the reference than weak correction in this model. Identical weak corrections give identical curves. After a downward disturbance, correction acts upwards instead.",
+        "A stronger correction is not necessarily better or faster in real physiology; limits, delays and other signals matter. The fictional levels and strengths are not thyroid hormone or TSH measurements, diagnostic values or ways to change them."
       ],
       "evidence": [
         "cc6-negative-loop",
@@ -212,7 +211,7 @@
       "title": "Delays and changing baselines",
       "question": "Why might two observations of the same regulated process look different even when neither is a mistake?",
       "outcome": "Explain how delay and naturally changing patterns can affect the interpretation of an observation; distinguish a changing value from proof that its regulation changed.",
-      "intro": "Imagine sending instructions to a friend by delayed messages. By the time your instructions arrive, the situation may have changed. A correction that made sense moments ago may now be too large. Time matters when a signal travels and when an observer looks at its effects.",
+      "intro": "An instruction that was useful a moment ago may be too large by the time it arrives. In a feedback system, the timing of information matters; in biology, the timing of observation also matters.",
       "definitions": [
         {
           "term": "Delay",
@@ -237,21 +236,21 @@
       ],
       "sections": [
         {
-          "heading": "The timing of a response",
+          "heading": "When signals and observations take time",
           "paragraphs": [
-            "The hormone signals described in Chapter 1 do not all remain in the circulation for the same length of time. Removal and breakdown occur over time, and they differ between signals. Consequently, the result measured at a particular moment can reflect events that happened earlier.",
-            "In our fictional feedback loop, a controller can act on an old observation instead of a more recent one. Imagine that the index has already moved back towards the reference but the controller still receives information about a larger earlier departure. Its next correction may carry the index beyond the reference. We will explore that assumption, not try to predict the time course of a real hormone."
+            "Circulating hormones vary in how long they persist before being cleared or broken down. A measured value can therefore reflect earlier events. A delay is an interval between an event and a response, or an observation and its use.",
+            "The fictional model normally corrects using the most recent completed step. With two additional steps of delay, it uses an older stored difference instead. If a level has already moved closer to the reference, correcting from an earlier, larger difference can carry it past the reference. This is called overshoot."
           ],
           "evidenceIds": [
             "cc7-signal-timing"
           ]
         },
         {
-          "heading": "A changing pattern is not necessarily a disturbance",
+          "heading": "Comparing measurements taken at different times",
           "paragraphs": [
-            "Our internal biological clocks help coordinate daily patterns in properties such as hormone release and temperature. Even thyroid-stimulating hormone (TSH), introduced in the previous lesson, normally has a pattern of release that varies through the day and includes pulses.",
-            "Some regulation can operate around changing conditions rather than a single fixed value. However, observing a daily variation by itself does not prove that a particular internal reference changed. A daily pattern can involve biological clocks, behaviour, environmental cues and interacting processes.",
-            "A baseline should therefore describe when and how the comparison was made. The next time you encounter a fictional report with a morning value and an evening value, ask whether the difference could reflect a regular pattern rather than a new cause."
+            "The body's biological clocks help coordinate circadian rhythms, internally generated patterns that repeat approximately every 24 hours and can align with daily environmental cues. Hormone release and temperature can vary across the day. Thyroid-stimulating hormone (TSH), for example, is released in pulses, with a daily pattern.",
+            "A baseline is a description used for comparison, under stated conditions. It need not be a constant number. Some physiological regulation can operate around changing conditions, but daily variation alone does not prove that an internal reference shifted: clocks, behaviour and environmental influences can all contribute.",
+            "The worked model cases separate two ideas: using older information for a correction and changing the reference against which the level is compared."
           ],
           "evidenceIds": [
             "cc7-circadian",
@@ -270,12 +269,12 @@
       },
       "lab": {
         "kind": "feedback",
-        "prompt": "Reset, keep the upward disturbance and unchanged reference, and set B to Strong with delay 0. Look at B's response after step 3 and whether it crosses the reference line. Now change only B's delay to 2 steps. Inspect the new B curve and the signed values in the table. Does it stay on the same side of the reference as the disturbance? Keep B strong but return to delay 0; select an upward reference change at step 12. What happens after the reference line moves, even though no second disturbance was added?"
+        "prompt": "At step 7, compare No delay with Two extra steps: which level has crossed the reference? In Changed reference at step 12, compare steps 12, 13 and 24. What changes before the level follows?"
       },
       "interpretation": [
-        "With strong feedback and no delay, B approaches the unchanged reference from above without crossing it. With delay 2 in this model, B passes below the unchanged reference and overshoots. A remains the weak, no-delay comparison. Negative feedback does not guarantee a smooth path.",
-        "With an upward reference change at step 12, even a system that was approaching its earlier reference begins responding to a new difference. A change can occur without another disturbance being added.",
-        "The abrupt reference step is a fictional input, not a simulation of a biological clock or evidence of a person's set point. The lab's time steps are not hours or minutes, and no particular physiological delay can be inferred from them. Real hormone patterns may vary for several reasons."
+        "Strong correction using recent information approaches the unchanged reference from above. Using information two additional steps older can take the level below it, an overshoot. Negative feedback need not give a smooth return.",
+        "In the separate case, the reference changes at step 12. The level does not jump instantly to the new number; it responds on subsequent updates, without a second disturbance.",
+        "The sudden reference change and the delay are fictional model inputs, not a biological clock, an observed human set point or a measured hormone timescale. Real daily variation can have several causes."
       ],
       "evidence": [
         "cc7-signal-timing",
@@ -318,7 +317,7 @@
       "title": "Adaptation and recovery",
       "question": "Does getting back to a workable state always mean returning to exactly the state you started in?",
       "outcome": "Distinguish response and recovery after a temporary change from adjustment to ongoing conditions, while recognising that an observation alone cannot establish adaptation mechanisms.",
-      "intro": "Imagine two people in fictional stories. One has just finished an ordinary walk; the other has arrived in a place whose local time differs from their usual time zone. The first may notice their pulse settling while they rest. The second may notice that sleepiness occurs at unexpected local times. Both experiences may change over time, but they are not the same kind of adjustment.",
+      "intro": "Imagine two fictional accounts: a person's pulse is settling after a walk, while another person's times of sleepiness are gradually shifting towards local time after travel.",
       "definitions": [
         {
           "term": "Recovery",
@@ -339,21 +338,20 @@
       ],
       "sections": [
         {
-          "heading": "Settling after a temporary change",
+          "heading": "Recovery after a temporary change",
           "paragraphs": [
-            "During ordinary movement, heart rate (the number of heartbeats per minute) can rise. After movement stops, it does not necessarily return to a resting rate immediately. This is an example of a physiological quantity whose time course is affected by a change in activity.",
-            "We can describe recovery of an observed quantity without claiming every other process in the body has recovered at the same time. If a fictional record shows heart rate approaching an earlier reading, it tells us something about heart rate, not the value of an unmeasured hormone or whether the whole person has reached a particular state."
+            "Recovery here means returning towards an earlier or otherwise workable state after a temporary change ends. During ordinary movement, heart rate (heartbeats per minute) can rise; after movement stops, it need not return immediately to its resting rate.",
+            "A time course is the pattern of change over time. A fictional record of pulse approaching its earlier reading describes the time course of one observation; it cannot establish that a particular hormone or every other process has recovered."
           ],
           "evidenceIds": [
             "cc8-pulse-recovery"
           ]
         },
         {
-          "heading": "Adjusting to changed conditions",
+          "heading": "Adjustment when conditions change",
           "paragraphs": [
-            "The body's biological rhythms can become temporarily out of alignment with a new local daily cycle after time-zone travel, and can gradually adjust to local timing. This illustrates adaptation: the appropriate comparison is the new pattern of timing, not necessarily the original clock reading. Some persistent or frequently changing conditions do not lead to complete adjustment.",
-            "Recovery and adaptation can overlap, and the words may be used differently in different scientific contexts. Both invite questions about the time course and what we measured. Neither word establishes that a change is beneficial, that it has completed, or that a particular chemical was responsible.",
-            "The lab lets us contrast a temporary disturbance with a lasting reference change. That is a useful illustration of different paths towards a state; it is not a model of how the body learns, travels, changes its internal clocks or adjusts receptors."
+            "Physiological adaptation here means changes in an individual's processes as conditions change, not inherited evolutionary change. After time-zone travel, biological rhythms can temporarily fall out of alignment with the local daily cycle and then gradually re-synchronise (adjust to local timing). Persistent or frequently changing conditions may prevent complete adjustment.",
+            "Recovery and adaptation can overlap. Neither term alone establishes that a change is beneficial, complete, or caused by a particular chemical. The fictional comparison below contrasts a temporary disturbance with a lasting change in reference."
           ],
           "evidenceIds": [
             "cc8-clock-adjustment"
@@ -370,12 +368,11 @@
       },
       "lab": {
         "kind": "feedback",
-        "prompt": "Reset. Use upward disturbance, B Weak feedback and delay 0; start with no reference change. Inspect the curves near step 24 and their distance from the reference. Then change only the reference change at step 12 to Downward. Inspect the time series before step 12 and after it, particularly at step 24. Compare the direction of the later correction and whether the model approaches the original or the new reference. Finally change B's feedback strength to Off, leaving the new reference in place, and observe whether changing the reference alone moves B's index."
+        "prompt": "At step 24, compare Unchanged reference, Downward reference shift and Shift without B feedback. Which levels approach which reference? Is the reference change alone enough?"
       },
       "interpretation": [
-        "With no reference change, the model's corrections bring the index progressively nearer its starting reference. With the reference shifted downward, the model instead moves towards the new reference; the earlier part of the trajectory is unchanged.",
-        "When feedback for B is Off, the reference change does not move its index. The activated model correction is what links the changing reference and the subsequent level.",
-        "This contrast distinguishes approaching an earlier reference from approaching a changed one within the fictional model. Reference changes are specified externally by the learner; no physiological adaptation is calculated. The shapes and times cannot identify recovery or adaptation in a particular person, and the model does not establish that one trajectory is healthier than another."
+        "With weak correction, the level approaches zero when the reference stays at zero, and approaches the new reference of −2 when it shifts. With B's feedback off, its index stays displaced at +4 despite the reference change.",
+        "Here the reference change is specified by the model, not calculated as a physiological adaptation. The paths illustrate different comparisons, not how a body adjusts its clocks, receptors or whole-person recovery. They cannot identify a particular chemical mechanism or establish which trajectory is healthier."
       ],
       "evidence": [
         "cc8-pulse-recovery",

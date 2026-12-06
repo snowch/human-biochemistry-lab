@@ -1,0 +1,22 @@
+{
+  "skip": "Skip to content",
+  "focusAfter": "main",
+  "searched": {
+    "open": true,
+    "visible": true
+  },
+  "planned": "Reporting a cautious conclusion",
+  "storedUnknownIdFixture": {
+    "read": [
+      "homeostasis",
+      "what-a-biomarker-measures"
+    ],
+    "lastVisited": "what-a-biomarker-measures"
+  },
+  "afterOpeningOlderLesson": {
+    "read": [
+      "homeostasis"
+    ],
+    "lastVisited": "homeostasis"
+  }
+}

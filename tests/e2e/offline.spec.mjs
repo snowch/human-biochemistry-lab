@@ -1,10 +1,13 @@
 import {expect, test} from '@playwright/test';
 
-test('explicit offline save, cold lesson load, failed retry, and scoped removal', async ({page, context}) => {
+test('offline first-download retry, quiet saved state, cold lessons, repair and scoped removal', async ({page, context}) => {
+  test.setTimeout(60000);
   await page.goto('./');
   await page.locator('#offline > summary').click();
   await expect(page.locator('#offline-save')).toBeEnabled();
-  await expect(page.locator('#offline-status')).toContainText('not saved');
+  await expect(page.locator('#offline-status')).toHaveText('Course not saved for offline use.');
+  await expect(page.locator('#offline-check')).toBeHidden();
+  await expect(page.locator('#offline-remove')).toBeHidden();
   const lessonPath = await page.evaluate(async () => {
     const response = await fetch('offline-manifest.json');
     const manifest = await response.json();
@@ -15,35 +18,78 @@ test('explicit offline save, cold lesson load, failed retry, and scoped removal'
   });
   expect(await page.evaluate(async () => (await caches.keys()).filter(name => name.startsWith('human-biochemistry-lab:')))).toEqual([]);
 
+  await context.setOffline(true);
   await page.locator('#offline-save').click();
-  await expect(page.locator('#offline-status')).toContainText('Downloaded and ready to use offline', {timeout: 30000});
+  await expect(page.locator('#offline-status')).toContainText('Reconnect to the internet and retry');
+  await expect(page.locator('#offline-save')).toHaveText('Retry download');
+  await expect(page.locator('#offline-check')).toBeHidden();
+  await context.setOffline(false);
+  await page.locator('#offline-save').click();
+  await expect(page.locator('#offline-status')).toContainText('Saved for offline use', {timeout: 30000});
+  await expect(page.locator('#offline-save')).toBeHidden();
+  await expect(page.locator('#offline-check')).toBeVisible();
+  await expect(page.locator('#offline-remove')).toBeVisible();
+
   await context.setOffline(true);
   const cold = await context.newPage();
   await cold.goto(lessonPath.slice(0, -1));
   expect(cold.url()).toMatch(new RegExp(lessonPath + '$'));
   await expect(cold.locator('main')).toBeVisible();
+  await expect(cold.locator('[data-worked-case]').first()).toBeVisible();
+  await cold.goto('lessons/receptors-and-target-cells/');
+  await cold.locator('details.optional-exploration > summary').click();
   await expect(cold.locator('[data-receptor-lab]')).toBeVisible();
   await cold.goto('chapters/biological-regulation/');
   await expect(cold.locator('main')).toContainText(/available/i);
   await cold.goto('lessons/homeostasis/');
+  await expect(cold.locator('[data-worked-case]').first()).toBeVisible();
+  await cold.locator('#mark-read').check();
+  await cold.goto('lessons/adaptation-and-recovery/');
+  await cold.locator('details.optional-exploration > summary').click();
   await expect(cold.locator('[data-feedback-lab]')).toBeVisible();
   await cold.goto('lessons/what-a-biomarker-measures/');
   await expect(cold.locator('main')).toContainText(/planned/i);
   await expect(cold.locator('#mark-read')).toHaveCount(0);
   await cold.locator('#offline > summary').click();
-  await expect(cold.locator('#offline-status')).toContainText('Downloaded and ready to use offline');
+  await expect(cold.locator('#offline-status')).toContainText('Saved for offline use');
+  await expect(cold.locator('#offline-save')).toBeHidden();
   await expect(cold.locator('#offline-check')).toBeEnabled();
 
-  // A connection failure during another explicit download must not destroy the
-  // previously verified copy; learners can retry on reconnection.
+  // Checking for an online update while disconnected must not invalidate the
+  // verified copy or offer a misleading routine re-download.
+  await cold.locator('#offline-check').click();
+  await expect(cold.locator('#offline-status')).toContainText('Could not check for updates');
+  await expect(cold.locator('#offline-status')).toContainText('Saved for offline use');
+  await expect(cold.locator('#offline-save')).toBeHidden();
+
+  await context.setOffline(false);
+  // Eviction/damage is detected by the next explicit integrity check, and
+  // repair restores the full verified release.
+  await cold.evaluate(async () => {
+    const key=(await caches.keys()).find(name=>name.startsWith('human-biochemistry-lab:') && name.includes(':release-'));
+    const cache=await caches.open(key);
+    const asset=(await cache.keys()).find(request=>request.url.endsWith('/chapters/biological-regulation/index.html'));
+    if (!asset || !await cache.delete(asset)) throw new Error('Fixture could not evict the release file');
+  });
+  await cold.locator('#offline-check').click();
+  await expect(cold.locator('#offline-status')).toContainText('incomplete or damaged');
+  await expect(cold.locator('#offline-save')).toHaveText('Repair offline copy');
   await cold.locator('#offline-save').click();
-  await expect(cold.locator('#offline-status')).toContainText('Retry using the offline controls', {timeout: 30000});
-  await expect(cold.locator('#offline-status')).toContainText('Downloaded and ready to use offline');
+  await expect(cold.locator('#offline-status')).toContainText('Saved for offline use', {timeout: 30000});
+
+  await context.setOffline(true);
+  await cold.locator('#offline-check').click();
+  await expect(cold.locator('#offline-status')).toContainText('Could not check for updates');
   await context.setOffline(false);
   cold.once('dialog', dialog => dialog.accept());
   await cold.locator('#offline-remove').click();
   await expect(cold.locator('#offline-status')).toContainText('Offline course files removed');
+  await expect(cold.locator('#offline-status')).not.toContainText('Could not check');
+  await expect(cold.locator('#offline-status')).not.toContainText('Saved for offline use');
+  await expect(cold.locator('#offline-save')).toHaveText('Save offline copy');
+  await expect(cold.locator('#offline-check')).toBeHidden();
   expect(await cold.evaluate(() => caches.keys())).toEqual(['another-course-fixture']);
+  expect(await cold.evaluate(()=>JSON.parse(localStorage.getItem('human-biochemistry-lab:reading:v1')).read)).toContain('homeostasis');
 });
 
 import {createServer} from 'node:http';
@@ -82,6 +128,7 @@ test('a damaged update keeps the previous release; verified update needs explici
     await expect(page.locator('#offline-save')).toBeEnabled();
     await page.locator('#offline-save').click();
     await expect(page.locator('#offline-status')).toContainText(`(release ${oldVersion.slice(0, 8)})`);
+    await expect(page.locator('#offline-save')).toBeHidden();
 
     const overview = join(fixture, 'index.html');
     const html = await readFile(overview, 'utf8');
@@ -94,20 +141,30 @@ test('a damaged update keeps the previous release; verified update needs explici
     await page.locator('#offline-check').click();
     await expect(page.locator('#offline-save')).toHaveText('Update offline copy');
     await page.locator('#offline-save').click();
-    await expect(page.locator('#offline-status')).toContainText('Could not verify course file');
+    await expect(page.locator('#offline-status')).toContainText('A downloaded course file could not be verified');
     await expect(page.locator('#offline-status')).toContainText(`(release ${oldVersion.slice(0, 8)})`);
+    await expect(page.locator('#offline-save')).toHaveText('Retry update');
     await expect(page.locator('#offline-reload')).toBeHidden();
 
     await writeFile(css, validCSS);
     await page.locator('#offline-save').click();
     await expect(page.locator('#offline-status')).toContainText(`(release ${updated.version.slice(0, 8)})`);
     await expect(page.locator('#offline-reload')).toBeVisible();
+    await expect(page.locator('#offline-save')).toBeHidden();
+    await expect(page.locator('#offline-check')).toBeHidden();
+    await expect(page.locator('#offline-remove')).toBeHidden();
     // Merely downloading the new release must not replace an open document.
     await expect(page.locator('meta[name="course-version"]')).toHaveAttribute('content', oldVersion);
     await expect(page.locator('#update-fixture-marker')).toHaveCount(0);
     await page.locator('#offline-reload').click();
     await expect(page.locator('meta[name="course-version"]')).toHaveAttribute('content', updated.version);
     await expect(page.locator('#update-fixture-marker')).toBeVisible();
+    if (!(await page.locator('#offline').evaluate(element=>element.open))) {
+      await page.locator('#offline > summary').click();
+    }
+    await expect(page.locator('#offline-status')).toContainText('Saved for offline use');
+    await expect(page.locator('#offline-reload')).toBeHidden();
+    await expect(page.locator('#offline-save')).toBeHidden();
   } finally {
     await new Promise(resolveClosed => server.close(resolveClosed));
     await rm(fixture, {recursive: true, force: true});

@@ -7,7 +7,8 @@ const controls = [$('offline-save'), $('offline-check'), $('offline-remove')];
 let registration;
 let snapshot = {savedVersion: null, ready: false, hasFiles: false};
 let latest = null;
-let checking = '';
+let checkFailed = false;
+let downloadProblem = null;
 let busy = false;
 let connected = false;
 let verificationFailed = false;
@@ -24,35 +25,49 @@ function progress(done, total) {
 }
 
 function render(message = '') {
-  const {savedVersion, ready, hasFiles} = snapshot;
-  const different = latest && latest !== (savedVersion || version);
+  const {savedVersion, hasFiles} = snapshot;
+  const ready = snapshot.ready && !verificationFailed;
   const needsReload = ready && savedVersion !== version;
-  $('offline-save').textContent = savedVersion
-    ? !ready ? 'Repair offline copy' : different ? 'Update offline copy' : 'Save offline copy again'
-    : 'Save offline copy';
-  $('offline-badge').textContent = busy ? '— working' : verificationFailed ? '— could not verify' :
-    ready ? '— ready' : savedVersion ? '— needs repair' : '— not saved';
-  for (const control of controls) control.disabled = busy || !connected;
-  $('offline-remove').disabled = busy || !connected || (!hasFiles && !verificationFailed);
-  $('offline-reload').hidden = !needsReload;
-  $('offline-reload').disabled = busy;
-  $('offline-progress').hidden = !busy;
-  const summary = ready
-    ? `Downloaded and ready to use offline (release ${short(savedVersion)}).`
-    : savedVersion
-      ? 'The saved copy is incomplete or damaged. Reconnect and repair it.'
-      : hasFiles
-        ? 'Course not saved for offline use. A partial download remains; retry or remove it.'
-        : 'Course not saved for offline use.';
-  const reloadNote = needsReload ? ' Select Reload saved course to load the verified saved release.' : '';
-  const latestNote = latest
-    ? different
-      ? ' An updated course release is available. Download it explicitly to replace the offline copy.'
-      : ' Up to date with the online release.'
-    : '';
-  status((verificationFailed ? 'Could not verify the saved copy. Recheck or retry. ' : '') +
-    summary + reloadNote + latestNote + (checking ? ' ' + checking : '') +
-    (message ? ' ' + message : ''));
+  const updateAvailable = ready && latest && latest !== savedVersion;
+  const repair = !ready && (hasFiles || savedVersion || verificationFailed);
+  const save = $('offline-save');
+  const check = $('offline-check');
+  const remove = $('offline-remove');
+  const reload = $('offline-reload');
+
+  // Ready is a quiet state, not another invitation to download the same copy.
+  // An installed replacement gets one clear next step rather than competing
+  // Save / Update / Remove buttons.
+  save.hidden = needsReload || (ready && !updateAvailable && !downloadProblem);
+  save.textContent = downloadProblem
+    ? ready ? 'Retry update' : repair ? 'Retry repair' : 'Retry download'
+    : ready ? 'Update offline copy' : repair ? 'Repair offline copy' : 'Save offline copy';
+  check.hidden = needsReload || (!ready && !verificationFailed);
+  check.textContent = verificationFailed ? 'Check saved copy' : 'Check for updates';
+  remove.hidden = needsReload || (!hasFiles && !verificationFailed);
+  reload.hidden = !needsReload;
+  $('offline-badge').textContent = busy ? '— working' : needsReload ? '— update ready' :
+    verificationFailed ? '— could not verify' : ready ? '— saved' : repair ? '— needs repair' :
+      downloadProblem ? '— download failed' : '— not saved';
+  for (const control of [...controls, reload]) control.disabled = busy || !connected;
+  $('offline-progress').hidden = true;
+
+  const summary = needsReload
+    ? `Updated copy saved (release ${short(savedVersion)}). Reload to use it.`
+    : verificationFailed
+      ? 'Could not verify the offline copy. Check again or repair it while connected.'
+      : ready
+        ? `Saved for offline use (release ${short(savedVersion)}).`
+        : repair
+          ? 'Offline copy incomplete or damaged. Reconnect to repair it.'
+          : 'Course not saved for offline use.';
+  const updateNote = !needsReload && updateAvailable && !downloadProblem
+    ? ' An update is available.' : '';
+  const checkNote = !needsReload && checkFailed && ready && !downloadProblem
+    ? ' Could not check for updates; reconnect and try again.' : '';
+  const failureNote = !needsReload && downloadProblem
+    ? ' ' + downloadProblem : '';
+  status(summary + updateNote + checkNote + failureNote + (message ? ' ' + message : ''));
 }
 
 async function connectWorker() {
@@ -92,8 +107,16 @@ function request(type, data = {}, onProgress = () => {}) {
 
 async function refreshStatus() {
   try {
+    const previous = snapshot;
     snapshot = await request('STATUS');
     verificationFailed = false;
+    // Another tab may have installed or removed a copy. Don't carry an old
+    // release's check/failure text into a different saved state.
+    if (previous.savedVersion !== snapshot.savedVersion || (previous.hasFiles && !snapshot.hasFiles)) {
+      latest = null;
+      checkFailed = false;
+      downloadProblem = null;
+    }
   } catch {
     verificationFailed = true;
   }
@@ -109,56 +132,103 @@ async function checkLatest() {
     const manifest = await response.json();
     if (!/^[a-f0-9]{64}$/.test(manifest.version)) throw new Error('Invalid manifest');
     latest = manifest.version;
-    checking = '';
+    checkFailed = false;
+    return true;
   } catch {
     latest = null;
-    checking = 'Could not check the online release. Your saved copy is not changed.';
+    checkFailed = true;
+    return false;
   }
 }
 
-async function perform(task, label) {
+function describeDownloadProblem(error) {
+  const detail = String(error?.message || '');
+  if (/course changed while preparing/i.test(detail)) {
+    latest = null; // A retry must not demand the now obsolete manifest.
+    return 'The online course changed during the download. Retry to save the current release.';
+  }
+  if (/could not verify course file/i.test(detail)) {
+    return 'A downloaded course file could not be verified. Retry the download when connected.';
+  }
+  if (/invalid course manifest|incomplete course manifest|invalid offline file list/i.test(detail)) {
+    return 'The course download information could not be verified. Reconnect and retry.';
+  }
+  if (/could not retain every file|quota|storage/i.test(detail)) {
+    return 'The browser could not store all course files. Free space and retry.';
+  }
+  if (/timed out/i.test(detail)) {
+    return 'Download timed out. Reconnect and retry.';
+  }
+  if (/failed to fetch|network|download the course manifest|connection/i.test(detail)) {
+    return 'Download failed. Reconnect to the internet and retry.';
+  }
+  return 'Could not complete the download. Check your connection and browser storage, then retry.';
+}
+
+async function perform(task, label, action = '') {
   if (busy || !connected) return;
+  const focused = document.activeElement;
   busy = true;
   render();
-  // Keep the native progress element hidden until a real transfer reports a total.
-  $('offline-progress').hidden = true;
   status(label);
-  let message;
+  let message = '';
   try {
     message = await task();
   } catch (error) {
     await refreshStatus();
-    message = `${error.message.replace(/[.?!]?$/, '.')} Retry using the offline controls when connected.`;
+    if (action === 'save') downloadProblem = describeDownloadProblem(error);
+    else message = action === 'remove'
+      ? 'Could not remove all offline files. Try Remove offline copy again.'
+      : 'Could not check the saved copy. Try again.';
   } finally {
     busy = false;
     render(message);
+    // If the just-used action is now hidden, keep keyboard focus on a
+    // meaningful remaining action, without stealing focus elsewhere.
+    if ([...controls, $('offline-reload')].includes(focused) && focused.hidden &&
+      (document.activeElement === focused || document.activeElement === document.body)) {
+      const next = [$('offline-reload'), $('offline-save'), $('offline-check'), $('offline-remove')]
+        .find(control => !control.hidden && !control.disabled);
+      next?.focus();
+    }
   }
 }
 
 if (!supported) {
   $('offline-badge').textContent = '— unavailable';
   status('Offline saving is not supported in this browser or connection. You can still read the course online.');
+  for (const control of controls) control.hidden = true;
 } else if ($('offline')) {
   $('offline-check').addEventListener('click', () => perform(async () => {
     await refreshStatus();
-    await checkLatest();
-  }, 'Checking the saved course and online version…'));
+    if (snapshot.ready && !verificationFailed && await checkLatest()) {
+      if (latest === snapshot.savedVersion) {
+        downloadProblem = null;
+        return 'No update found.';
+      }
+    }
+    return '';
+  }, 'Checking the saved course and online version…', 'check'));
 
   $('offline-save').addEventListener('click', () => perform(async () => {
     snapshot = await request('SAVE', {version: latest}, progress);
     verificationFailed = false;
     latest = snapshot.savedVersion;
-    checking = '';
-    return 'Offline download verified. You can disconnect now.';
-  }, 'Preparing the offline download…'));
+    checkFailed = false;
+    downloadProblem = null;
+    return '';
+  }, 'Preparing the offline download…', 'save'));
 
   $('offline-remove').addEventListener('click', () => {
     if (!window.confirm('Remove this course’s offline files? Reading progress and other courses will not be removed.')) return;
     perform(async () => {
       snapshot = await request('REMOVE');
       verificationFailed = false;
+      latest = null;
+      checkFailed = false;
+      downloadProblem = null;
       return 'Offline course files removed. Reading progress was not changed.';
-    }, 'Removing course offline files…');
+    }, 'Removing course offline files…', 'remove');
   });
 
   $('offline-reload').addEventListener('click', () => location.reload());
@@ -169,9 +239,8 @@ if (!supported) {
       await connectWorker();
       busy = true;
       await refreshStatus();
-      // A small manifest check is not an opt-in or course download.
-      if (navigator.onLine) await checkLatest();
-      else checking = 'Reconnect to check the online release.';
+      // Unsaved means exactly that: no routine download or freshness claim.
+      if (snapshot.ready && !verificationFailed && snapshot.savedVersion === version && navigator.onLine) await checkLatest();
       busy = false;
       render();
     } catch {
@@ -179,13 +248,14 @@ if (!supported) {
       connected = false;
       $('offline-badge').textContent = '— unavailable';
       status('Could not start offline access. Reload this page when connected to retry.');
+      for (const control of controls) control.hidden = true;
     }
   }
   initialize();
   // Recheck only on returning to an existing tab, not by periodically downloading.
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible' && connected && !busy) {
-      perform(async () => { await refreshStatus(); }, 'Checking the saved copy…');
+      perform(async () => { await refreshStatus(); }, 'Checking the saved copy…', 'check');
     }
   });
 }

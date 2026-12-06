@@ -1,0 +1,1927 @@
+[
+  {
+    "width": 320,
+    "lesson": 1,
+    "measure": {
+      "viewport": [
+        320,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 368,
+        "height": 81,
+        "bottom": 449,
+        "width": 283
+      },
+      "prediction": {
+        "top": 2097,
+        "height": 700,
+        "bottom": 2797,
+        "width": 283
+      },
+      "investigation": {
+        "top": 2829,
+        "height": 3228,
+        "bottom": 6057,
+        "width": 283
+      },
+      "control": {
+        "top": 3550,
+        "height": 645,
+        "bottom": 4195,
+        "width": 283
+      },
+      "signal": {
+        "top": 3623,
+        "height": 44,
+        "bottom": 3667,
+        "width": 249
+      },
+      "a": {
+        "top": 3792,
+        "height": 44,
+        "bottom": 3836,
+        "width": 249
+      },
+      "b": {
+        "top": 3989,
+        "height": 44,
+        "bottom": 4033,
+        "width": 249
+      },
+      "summary": {
+        "top": 4247,
+        "height": 167,
+        "bottom": 4413,
+        "width": 283
+      },
+      "table": {
+        "top": 4211,
+        "height": 529,
+        "bottom": 4740,
+        "width": 283
+      },
+      "chart": {
+        "top": 4987,
+        "height": 164,
+        "bottom": 5151,
+        "width": 283
+      },
+      "tableDisclosure": {
+        "top": 5270,
+        "height": 49,
+        "bottom": 5319,
+        "width": 283
+      },
+      "assumptions": {
+        "top": 5343,
+        "height": 714,
+        "bottom": 6057,
+        "width": 283
+      },
+      "interpretation": {
+        "top": 6089,
+        "height": 757,
+        "bottom": 6846,
+        "width": 283
+      },
+      "mainLength": {
+        "top": 231,
+        "height": 14650,
+        "bottom": 14881,
+        "width": 320
+      },
+      "progress": {
+        "top": 14557,
+        "height": 20,
+        "bottom": 14577,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "The journey of a message",
+        "A real example: insulin",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Evidence 4 · supported finding",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "lesson": 2,
+    "measure": {
+      "viewport": [
+        320,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 368,
+        "height": 81,
+        "bottom": 449,
+        "width": 283
+      },
+      "prediction": {
+        "top": 2152,
+        "height": 672,
+        "bottom": 2823,
+        "width": 283
+      },
+      "investigation": {
+        "top": 2855,
+        "height": 3285,
+        "bottom": 6140,
+        "width": 283
+      },
+      "control": {
+        "top": 3633,
+        "height": 645,
+        "bottom": 4278,
+        "width": 283
+      },
+      "signal": {
+        "top": 3706,
+        "height": 44,
+        "bottom": 3750,
+        "width": 249
+      },
+      "a": {
+        "top": 3875,
+        "height": 44,
+        "bottom": 3919,
+        "width": 249
+      },
+      "b": {
+        "top": 4072,
+        "height": 44,
+        "bottom": 4116,
+        "width": 249
+      },
+      "summary": {
+        "top": 4330,
+        "height": 167,
+        "bottom": 4496,
+        "width": 283
+      },
+      "table": {
+        "top": 4294,
+        "height": 529,
+        "bottom": 4823,
+        "width": 283
+      },
+      "chart": {
+        "top": 5070,
+        "height": 164,
+        "bottom": 5234,
+        "width": 283
+      },
+      "tableDisclosure": {
+        "top": 5352,
+        "height": 49,
+        "bottom": 5402,
+        "width": 283
+      },
+      "assumptions": {
+        "top": 5426,
+        "height": 714,
+        "bottom": 6140,
+        "width": 283
+      },
+      "interpretation": {
+        "top": 6172,
+        "height": 757,
+        "bottom": 6929,
+        "width": 283
+      },
+      "mainLength": {
+        "top": 231,
+        "height": 15105,
+        "bottom": 15336,
+        "width": 320
+      },
+      "progress": {
+        "top": 15036,
+        "height": 20,
+        "bottom": 15056,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Two routes, not two separate worlds",
+        "What is the message doing?",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Evidence 4 · established mechanism",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "lesson": 3,
+    "measure": {
+      "viewport": [
+        320,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 368,
+        "height": 81,
+        "bottom": 449,
+        "width": 283
+      },
+      "prediction": {
+        "top": 2124,
+        "height": 615,
+        "bottom": 2738,
+        "width": 283
+      },
+      "investigation": {
+        "top": 2770,
+        "height": 3228,
+        "bottom": 5998,
+        "width": 283
+      },
+      "control": {
+        "top": 3491,
+        "height": 645,
+        "bottom": 4136,
+        "width": 283
+      },
+      "signal": {
+        "top": 3564,
+        "height": 44,
+        "bottom": 3608,
+        "width": 249
+      },
+      "a": {
+        "top": 3733,
+        "height": 44,
+        "bottom": 3777,
+        "width": 249
+      },
+      "b": {
+        "top": 3930,
+        "height": 44,
+        "bottom": 3974,
+        "width": 249
+      },
+      "summary": {
+        "top": 4188,
+        "height": 167,
+        "bottom": 4354,
+        "width": 283
+      },
+      "table": {
+        "top": 4152,
+        "height": 529,
+        "bottom": 4681,
+        "width": 283
+      },
+      "chart": {
+        "top": 4928,
+        "height": 164,
+        "bottom": 5092,
+        "width": 283
+      },
+      "tableDisclosure": {
+        "top": 5210,
+        "height": 49,
+        "bottom": 5260,
+        "width": 283
+      },
+      "assumptions": {
+        "top": 5284,
+        "height": 714,
+        "bottom": 5998,
+        "width": 283
+      },
+      "interpretation": {
+        "top": 6030,
+        "height": 728,
+        "bottom": 6758,
+        "width": 283
+      },
+      "mainLength": {
+        "top": 231,
+        "height": 13862,
+        "bottom": 14093,
+        "width": 320
+      },
+      "progress": {
+        "top": 13769,
+        "height": 20,
+        "bottom": 13789,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Recognition starts a response",
+        "A finite number of places to bind",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "lesson": 4,
+    "measure": {
+      "viewport": [
+        320,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 368,
+        "height": 81,
+        "bottom": 449,
+        "width": 283
+      },
+      "prediction": {
+        "top": 2039,
+        "height": 700,
+        "bottom": 2739,
+        "width": 283
+      },
+      "investigation": {
+        "top": 2771,
+        "height": 3171,
+        "bottom": 5942,
+        "width": 283
+      },
+      "control": {
+        "top": 3435,
+        "height": 645,
+        "bottom": 4079,
+        "width": 283
+      },
+      "signal": {
+        "top": 3508,
+        "height": 44,
+        "bottom": 3552,
+        "width": 249
+      },
+      "a": {
+        "top": 3676,
+        "height": 44,
+        "bottom": 3720,
+        "width": 249
+      },
+      "b": {
+        "top": 3874,
+        "height": 44,
+        "bottom": 3918,
+        "width": 249
+      },
+      "summary": {
+        "top": 4131,
+        "height": 167,
+        "bottom": 4298,
+        "width": 283
+      },
+      "table": {
+        "top": 4095,
+        "height": 529,
+        "bottom": 4625,
+        "width": 283
+      },
+      "chart": {
+        "top": 4872,
+        "height": 164,
+        "bottom": 5035,
+        "width": 283
+      },
+      "tableDisclosure": {
+        "top": 5154,
+        "height": 49,
+        "bottom": 5203,
+        "width": 283
+      },
+      "assumptions": {
+        "top": 5227,
+        "height": 714,
+        "bottom": 5942,
+        "width": 283
+      },
+      "interpretation": {
+        "top": 5974,
+        "height": 814,
+        "bottom": 6787,
+        "width": 283
+      },
+      "mainLength": {
+        "top": 231,
+        "height": 13948,
+        "bottom": 14179,
+        "width": 320
+      },
+      "progress": {
+        "top": 13879,
+        "height": 20,
+        "bottom": 13899,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Different receptors, different tissues",
+        "One message, many processes; one effect, many messages",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · supported finding",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "lesson": 1,
+    "measure": {
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 339,
+        "height": 40,
+        "bottom": 379,
+        "width": 353
+      },
+      "prediction": {
+        "top": 1755,
+        "height": 621,
+        "bottom": 2376,
+        "width": 353
+      },
+      "investigation": {
+        "top": 2408,
+        "height": 2735,
+        "bottom": 5143,
+        "width": 353
+      },
+      "control": {
+        "top": 2987,
+        "height": 531,
+        "bottom": 3517,
+        "width": 353
+      },
+      "signal": {
+        "top": 3060,
+        "height": 44,
+        "bottom": 3104,
+        "width": 319
+      },
+      "a": {
+        "top": 3200,
+        "height": 44,
+        "bottom": 3244,
+        "width": 319
+      },
+      "b": {
+        "top": 3340,
+        "height": 44,
+        "bottom": 3384,
+        "width": 319
+      },
+      "summary": {
+        "top": 3569,
+        "height": 138,
+        "bottom": 3707,
+        "width": 353
+      },
+      "table": {
+        "top": 3533,
+        "height": 450,
+        "bottom": 3983,
+        "width": 353
+      },
+      "chart": {
+        "top": 4173,
+        "height": 204,
+        "bottom": 4377,
+        "width": 353
+      },
+      "tableDisclosure": {
+        "top": 4470,
+        "height": 49,
+        "bottom": 4519,
+        "width": 353
+      },
+      "assumptions": {
+        "top": 4543,
+        "height": 600,
+        "bottom": 5143,
+        "width": 353
+      },
+      "interpretation": {
+        "top": 5175,
+        "height": 616,
+        "bottom": 5791,
+        "width": 353
+      },
+      "mainLength": {
+        "top": 231,
+        "height": 12414,
+        "bottom": 12645,
+        "width": 390
+      },
+      "progress": {
+        "top": 12346,
+        "height": 20,
+        "bottom": 12366,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "The journey of a message",
+        "A real example: insulin",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Evidence 4 · supported finding",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "state": "L1 390 signal4 by keyboard",
+    "x": "4",
+    "A": "5.33",
+    "B": "2.00",
+    "scrollY": 2660
+  },
+  {
+    "state": "L1 390 B disabled",
+    "A": "5.33",
+    "B": "0.00",
+    "fraction": "Not applicable (no receptors)"
+  },
+  {
+    "width": 390,
+    "lesson": 2,
+    "measure": {
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 339,
+        "height": 81,
+        "bottom": 420,
+        "width": 353
+      },
+      "prediction": {
+        "top": 1822,
+        "height": 535,
+        "bottom": 2357,
+        "width": 353
+      },
+      "investigation": {
+        "top": 2389,
+        "height": 2792,
+        "bottom": 5181,
+        "width": 353
+      },
+      "control": {
+        "top": 3024,
+        "height": 531,
+        "bottom": 3555,
+        "width": 353
+      },
+      "signal": {
+        "top": 3097,
+        "height": 44,
+        "bottom": 3141,
+        "width": 319
+      },
+      "a": {
+        "top": 3238,
+        "height": 44,
+        "bottom": 3282,
+        "width": 319
+      },
+      "b": {
+        "top": 3378,
+        "height": 44,
+        "bottom": 3422,
+        "width": 319
+      },
+      "summary": {
+        "top": 3607,
+        "height": 138,
+        "bottom": 3745,
+        "width": 353
+      },
+      "table": {
+        "top": 3571,
+        "height": 450,
+        "bottom": 4021,
+        "width": 353
+      },
+      "chart": {
+        "top": 4211,
+        "height": 204,
+        "bottom": 4415,
+        "width": 353
+      },
+      "tableDisclosure": {
+        "top": 4508,
+        "height": 49,
+        "bottom": 4557,
+        "width": 353
+      },
+      "assumptions": {
+        "top": 4581,
+        "height": 600,
+        "bottom": 5181,
+        "width": 353
+      },
+      "interpretation": {
+        "top": 5213,
+        "height": 616,
+        "bottom": 5829,
+        "width": 353
+      },
+      "mainLength": {
+        "top": 231,
+        "height": 12732,
+        "bottom": 12963,
+        "width": 390
+      },
+      "progress": {
+        "top": 12663,
+        "height": 20,
+        "bottom": 12683,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Two routes, not two separate worlds",
+        "What is the message doing?",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Evidence 4 · established mechanism",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "lesson": 3,
+    "measure": {
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 339,
+        "height": 40,
+        "bottom": 379,
+        "width": 353
+      },
+      "prediction": {
+        "top": 1755,
+        "height": 507,
+        "bottom": 2262,
+        "width": 353
+      },
+      "investigation": {
+        "top": 2294,
+        "height": 2735,
+        "bottom": 5029,
+        "width": 353
+      },
+      "control": {
+        "top": 2873,
+        "height": 531,
+        "bottom": 3403,
+        "width": 353
+      },
+      "signal": {
+        "top": 2946,
+        "height": 44,
+        "bottom": 2990,
+        "width": 319
+      },
+      "a": {
+        "top": 3086,
+        "height": 44,
+        "bottom": 3130,
+        "width": 319
+      },
+      "b": {
+        "top": 3226,
+        "height": 44,
+        "bottom": 3270,
+        "width": 319
+      },
+      "summary": {
+        "top": 3455,
+        "height": 138,
+        "bottom": 3593,
+        "width": 353
+      },
+      "table": {
+        "top": 3419,
+        "height": 450,
+        "bottom": 3869,
+        "width": 353
+      },
+      "chart": {
+        "top": 4059,
+        "height": 204,
+        "bottom": 4263,
+        "width": 353
+      },
+      "tableDisclosure": {
+        "top": 4356,
+        "height": 49,
+        "bottom": 4405,
+        "width": 353
+      },
+      "assumptions": {
+        "top": 4429,
+        "height": 600,
+        "bottom": 5029,
+        "width": 353
+      },
+      "interpretation": {
+        "top": 5061,
+        "height": 588,
+        "bottom": 5649,
+        "width": 353
+      },
+      "mainLength": {
+        "top": 231,
+        "height": 11475,
+        "bottom": 11706,
+        "width": 390
+      },
+      "progress": {
+        "top": 11406,
+        "height": 20,
+        "bottom": 11426,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Recognition starts a response",
+        "A finite number of places to bind",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "lesson": 4,
+    "measure": {
+      "viewport": [
+        390,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 339,
+        "height": 81,
+        "bottom": 420,
+        "width": 353
+      },
+      "prediction": {
+        "top": 1822,
+        "height": 592,
+        "bottom": 2414,
+        "width": 353
+      },
+      "investigation": {
+        "top": 2446,
+        "height": 2678,
+        "bottom": 5124,
+        "width": 353
+      },
+      "control": {
+        "top": 2967,
+        "height": 531,
+        "bottom": 3498,
+        "width": 353
+      },
+      "signal": {
+        "top": 3040,
+        "height": 44,
+        "bottom": 3084,
+        "width": 319
+      },
+      "a": {
+        "top": 3181,
+        "height": 44,
+        "bottom": 3225,
+        "width": 319
+      },
+      "b": {
+        "top": 3321,
+        "height": 44,
+        "bottom": 3365,
+        "width": 319
+      },
+      "summary": {
+        "top": 3550,
+        "height": 138,
+        "bottom": 3688,
+        "width": 353
+      },
+      "table": {
+        "top": 3514,
+        "height": 450,
+        "bottom": 3964,
+        "width": 353
+      },
+      "chart": {
+        "top": 4154,
+        "height": 204,
+        "bottom": 4358,
+        "width": 353
+      },
+      "tableDisclosure": {
+        "top": 4451,
+        "height": 49,
+        "bottom": 4500,
+        "width": 353
+      },
+      "assumptions": {
+        "top": 4524,
+        "height": 600,
+        "bottom": 5124,
+        "width": 353
+      },
+      "interpretation": {
+        "top": 5156,
+        "height": 645,
+        "bottom": 5801,
+        "width": 353
+      },
+      "mainLength": {
+        "top": 231,
+        "height": 11757,
+        "bottom": 11988,
+        "width": 390
+      },
+      "progress": {
+        "top": 11688,
+        "height": 20,
+        "bottom": 11708,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Different receptors, different tissues",
+        "One message, many processes; one effect, many messages",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · supported finding",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "lesson": 1,
+    "measure": {
+      "viewport": [
+        820,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 242,
+        "height": 40,
+        "bottom": 282,
+        "width": 771
+      },
+      "prediction": {
+        "top": 1177,
+        "height": 407,
+        "bottom": 1583,
+        "width": 771
+      },
+      "investigation": {
+        "top": 1615,
+        "height": 2219,
+        "bottom": 3834,
+        "width": 771
+      },
+      "control": {
+        "top": 1995,
+        "height": 531,
+        "bottom": 2526,
+        "width": 771
+      },
+      "signal": {
+        "top": 2068,
+        "height": 44,
+        "bottom": 2112,
+        "width": 737
+      },
+      "a": {
+        "top": 2208,
+        "height": 44,
+        "bottom": 2252,
+        "width": 737
+      },
+      "b": {
+        "top": 2349,
+        "height": 44,
+        "bottom": 2393,
+        "width": 737
+      },
+      "summary": {
+        "top": 2578,
+        "height": 81,
+        "bottom": 2659,
+        "width": 771
+      },
+      "table": {
+        "top": 2542,
+        "height": 367,
+        "bottom": 2909,
+        "width": 771
+      },
+      "chart": {
+        "top": 3038,
+        "height": 369,
+        "bottom": 3407,
+        "width": 640
+      },
+      "tableDisclosure": {
+        "top": 3474,
+        "height": 49,
+        "bottom": 3523,
+        "width": 771
+      },
+      "assumptions": {
+        "top": 3547,
+        "height": 287,
+        "bottom": 3834,
+        "width": 771
+      },
+      "interpretation": {
+        "top": 3866,
+        "height": 360,
+        "bottom": 4226,
+        "width": 771
+      },
+      "mainLength": {
+        "top": 133,
+        "height": 8769,
+        "bottom": 8902,
+        "width": 820
+      },
+      "progress": {
+        "top": 8729,
+        "height": 20,
+        "bottom": 8749,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "The journey of a message",
+        "A real example: insulin",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Evidence 4 · supported finding",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "lesson": 2,
+    "measure": {
+      "viewport": [
+        820,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 242,
+        "height": 40,
+        "bottom": 282,
+        "width": 771
+      },
+      "prediction": {
+        "top": 1204,
+        "height": 407,
+        "bottom": 1611,
+        "width": 771
+      },
+      "investigation": {
+        "top": 1643,
+        "height": 2247,
+        "bottom": 3890,
+        "width": 771
+      },
+      "control": {
+        "top": 2051,
+        "height": 531,
+        "bottom": 2582,
+        "width": 771
+      },
+      "signal": {
+        "top": 2124,
+        "height": 44,
+        "bottom": 2168,
+        "width": 737
+      },
+      "a": {
+        "top": 2264,
+        "height": 44,
+        "bottom": 2308,
+        "width": 737
+      },
+      "b": {
+        "top": 2405,
+        "height": 44,
+        "bottom": 2449,
+        "width": 737
+      },
+      "summary": {
+        "top": 2634,
+        "height": 81,
+        "bottom": 2715,
+        "width": 771
+      },
+      "table": {
+        "top": 2598,
+        "height": 367,
+        "bottom": 2965,
+        "width": 771
+      },
+      "chart": {
+        "top": 3094,
+        "height": 369,
+        "bottom": 3463,
+        "width": 640
+      },
+      "tableDisclosure": {
+        "top": 3530,
+        "height": 49,
+        "bottom": 3579,
+        "width": 771
+      },
+      "assumptions": {
+        "top": 3603,
+        "height": 287,
+        "bottom": 3890,
+        "width": 771
+      },
+      "interpretation": {
+        "top": 3922,
+        "height": 360,
+        "bottom": 4282,
+        "width": 771
+      },
+      "mainLength": {
+        "top": 133,
+        "height": 8964,
+        "bottom": 9097,
+        "width": 820
+      },
+      "progress": {
+        "top": 8924,
+        "height": 20,
+        "bottom": 8944,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Two routes, not two separate worlds",
+        "What is the message doing?",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Evidence 4 · established mechanism",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "lesson": 3,
+    "measure": {
+      "viewport": [
+        820,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 242,
+        "height": 40,
+        "bottom": 282,
+        "width": 771
+      },
+      "prediction": {
+        "top": 1203,
+        "height": 407,
+        "bottom": 1610,
+        "width": 771
+      },
+      "investigation": {
+        "top": 1642,
+        "height": 2219,
+        "bottom": 3860,
+        "width": 771
+      },
+      "control": {
+        "top": 2021,
+        "height": 531,
+        "bottom": 2552,
+        "width": 771
+      },
+      "signal": {
+        "top": 2094,
+        "height": 44,
+        "bottom": 2138,
+        "width": 737
+      },
+      "a": {
+        "top": 2235,
+        "height": 44,
+        "bottom": 2279,
+        "width": 737
+      },
+      "b": {
+        "top": 2375,
+        "height": 44,
+        "bottom": 2419,
+        "width": 737
+      },
+      "summary": {
+        "top": 2604,
+        "height": 81,
+        "bottom": 2685,
+        "width": 771
+      },
+      "table": {
+        "top": 2568,
+        "height": 367,
+        "bottom": 2935,
+        "width": 771
+      },
+      "chart": {
+        "top": 3064,
+        "height": 369,
+        "bottom": 3433,
+        "width": 640
+      },
+      "tableDisclosure": {
+        "top": 3500,
+        "height": 49,
+        "bottom": 3550,
+        "width": 771
+      },
+      "assumptions": {
+        "top": 3574,
+        "height": 287,
+        "bottom": 3860,
+        "width": 771
+      },
+      "interpretation": {
+        "top": 3892,
+        "height": 332,
+        "bottom": 4224,
+        "width": 771
+      },
+      "mainLength": {
+        "top": 133,
+        "height": 8187,
+        "bottom": 8320,
+        "width": 820
+      },
+      "progress": {
+        "top": 8148,
+        "height": 20,
+        "bottom": 8168,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Recognition starts a response",
+        "A finite number of places to bind",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "lesson": 4,
+    "measure": {
+      "viewport": [
+        820,
+        844
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 242,
+        "height": 40,
+        "bottom": 282,
+        "width": 771
+      },
+      "prediction": {
+        "top": 1178,
+        "height": 407,
+        "bottom": 1585,
+        "width": 771
+      },
+      "investigation": {
+        "top": 1617,
+        "height": 2190,
+        "bottom": 3807,
+        "width": 771
+      },
+      "control": {
+        "top": 1968,
+        "height": 531,
+        "bottom": 2498,
+        "width": 771
+      },
+      "signal": {
+        "top": 2041,
+        "height": 44,
+        "bottom": 2085,
+        "width": 737
+      },
+      "a": {
+        "top": 2181,
+        "height": 44,
+        "bottom": 2225,
+        "width": 737
+      },
+      "b": {
+        "top": 2321,
+        "height": 44,
+        "bottom": 2365,
+        "width": 737
+      },
+      "summary": {
+        "top": 2550,
+        "height": 81,
+        "bottom": 2631,
+        "width": 771
+      },
+      "table": {
+        "top": 2514,
+        "height": 367,
+        "bottom": 2881,
+        "width": 771
+      },
+      "chart": {
+        "top": 3011,
+        "height": 369,
+        "bottom": 3379,
+        "width": 640
+      },
+      "tableDisclosure": {
+        "top": 3447,
+        "height": 49,
+        "bottom": 3496,
+        "width": 771
+      },
+      "assumptions": {
+        "top": 3520,
+        "height": 287,
+        "bottom": 3807,
+        "width": 771
+      },
+      "interpretation": {
+        "top": 3839,
+        "height": 360,
+        "bottom": 4199,
+        "width": 771
+      },
+      "mainLength": {
+        "top": 133,
+        "height": 8235,
+        "bottom": 8368,
+        "width": 820
+      },
+      "progress": {
+        "top": 8196,
+        "height": 20,
+        "bottom": 8216,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Different receptors, different tissues",
+        "One message, many processes; one effect, many messages",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · supported finding",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "lesson": 1,
+    "measure": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 201,
+        "height": 66,
+        "bottom": 268,
+        "width": 864
+      },
+      "prediction": {
+        "top": 1141,
+        "height": 425,
+        "bottom": 1566,
+        "width": 864
+      },
+      "investigation": {
+        "top": 1598,
+        "height": 2171,
+        "bottom": 3769,
+        "width": 864
+      },
+      "control": {
+        "top": 1930,
+        "height": 531,
+        "bottom": 2460,
+        "width": 864
+      },
+      "signal": {
+        "top": 2003,
+        "height": 44,
+        "bottom": 2047,
+        "width": 830
+      },
+      "a": {
+        "top": 2143,
+        "height": 44,
+        "bottom": 2187,
+        "width": 830
+      },
+      "b": {
+        "top": 2283,
+        "height": 44,
+        "bottom": 2327,
+        "width": 830
+      },
+      "summary": {
+        "top": 2512,
+        "height": 81,
+        "bottom": 2593,
+        "width": 864
+      },
+      "table": {
+        "top": 2476,
+        "height": 367,
+        "bottom": 2843,
+        "width": 864
+      },
+      "chart": {
+        "top": 2973,
+        "height": 369,
+        "bottom": 3342,
+        "width": 640
+      },
+      "tableDisclosure": {
+        "top": 3409,
+        "height": 49,
+        "bottom": 3458,
+        "width": 864
+      },
+      "assumptions": {
+        "top": 3482,
+        "height": 287,
+        "bottom": 3769,
+        "width": 864
+      },
+      "interpretation": {
+        "top": 3801,
+        "height": 341,
+        "bottom": 4142,
+        "width": 864
+      },
+      "mainLength": {
+        "top": 74,
+        "height": 8734,
+        "bottom": 8808,
+        "width": 950
+      },
+      "progress": {
+        "top": 8617,
+        "height": 20,
+        "bottom": 8637,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "The journey of a message",
+        "A real example: insulin",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Evidence 4 · supported finding",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "lesson": 2,
+    "measure": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 201,
+        "height": 66,
+        "bottom": 268,
+        "width": 864
+      },
+      "prediction": {
+        "top": 1174,
+        "height": 397,
+        "bottom": 1570,
+        "width": 864
+      },
+      "investigation": {
+        "top": 1602,
+        "height": 2200,
+        "bottom": 3802,
+        "width": 864
+      },
+      "control": {
+        "top": 1963,
+        "height": 531,
+        "bottom": 2493,
+        "width": 864
+      },
+      "signal": {
+        "top": 2036,
+        "height": 44,
+        "bottom": 2080,
+        "width": 830
+      },
+      "a": {
+        "top": 2176,
+        "height": 44,
+        "bottom": 2220,
+        "width": 830
+      },
+      "b": {
+        "top": 2316,
+        "height": 44,
+        "bottom": 2360,
+        "width": 830
+      },
+      "summary": {
+        "top": 2545,
+        "height": 81,
+        "bottom": 2626,
+        "width": 864
+      },
+      "table": {
+        "top": 2509,
+        "height": 367,
+        "bottom": 2876,
+        "width": 864
+      },
+      "chart": {
+        "top": 3006,
+        "height": 369,
+        "bottom": 3375,
+        "width": 640
+      },
+      "tableDisclosure": {
+        "top": 3442,
+        "height": 49,
+        "bottom": 3491,
+        "width": 864
+      },
+      "assumptions": {
+        "top": 3515,
+        "height": 287,
+        "bottom": 3802,
+        "width": 864
+      },
+      "interpretation": {
+        "top": 3834,
+        "height": 341,
+        "bottom": 4175,
+        "width": 864
+      },
+      "mainLength": {
+        "top": 74,
+        "height": 8853,
+        "bottom": 8927,
+        "width": 950
+      },
+      "progress": {
+        "top": 8735,
+        "height": 20,
+        "bottom": 8755,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Two routes, not two separate worlds",
+        "What is the message doing?",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Evidence 4 · established mechanism",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "lesson": 3,
+    "measure": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 201,
+        "height": 66,
+        "bottom": 268,
+        "width": 864
+      },
+      "prediction": {
+        "top": 1141,
+        "height": 425,
+        "bottom": 1566,
+        "width": 864
+      },
+      "investigation": {
+        "top": 1598,
+        "height": 2171,
+        "bottom": 3769,
+        "width": 864
+      },
+      "control": {
+        "top": 1930,
+        "height": 531,
+        "bottom": 2460,
+        "width": 864
+      },
+      "signal": {
+        "top": 2003,
+        "height": 44,
+        "bottom": 2047,
+        "width": 830
+      },
+      "a": {
+        "top": 2143,
+        "height": 44,
+        "bottom": 2187,
+        "width": 830
+      },
+      "b": {
+        "top": 2283,
+        "height": 44,
+        "bottom": 2327,
+        "width": 830
+      },
+      "summary": {
+        "top": 2512,
+        "height": 81,
+        "bottom": 2593,
+        "width": 864
+      },
+      "table": {
+        "top": 2476,
+        "height": 367,
+        "bottom": 2843,
+        "width": 864
+      },
+      "chart": {
+        "top": 2973,
+        "height": 369,
+        "bottom": 3342,
+        "width": 640
+      },
+      "tableDisclosure": {
+        "top": 3409,
+        "height": 49,
+        "bottom": 3458,
+        "width": 864
+      },
+      "assumptions": {
+        "top": 3482,
+        "height": 287,
+        "bottom": 3769,
+        "width": 864
+      },
+      "interpretation": {
+        "top": 3801,
+        "height": 313,
+        "bottom": 4113,
+        "width": 864
+      },
+      "mainLength": {
+        "top": 74,
+        "height": 8123,
+        "bottom": 8197,
+        "width": 950
+      },
+      "progress": {
+        "top": 8005,
+        "height": 20,
+        "bottom": 8025,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Recognition starts a response",
+        "A finite number of places to bind",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · established mechanism",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "lesson": 4,
+    "measure": {
+      "viewport": [
+        1440,
+        900
+      ],
+      "overflow": 0,
+      "heading": {
+        "top": 201,
+        "height": 66,
+        "bottom": 268,
+        "width": 864
+      },
+      "prediction": {
+        "top": 1174,
+        "height": 425,
+        "bottom": 1599,
+        "width": 864
+      },
+      "investigation": {
+        "top": 1631,
+        "height": 2171,
+        "bottom": 3802,
+        "width": 864
+      },
+      "control": {
+        "top": 1963,
+        "height": 531,
+        "bottom": 2493,
+        "width": 864
+      },
+      "signal": {
+        "top": 2036,
+        "height": 44,
+        "bottom": 2080,
+        "width": 830
+      },
+      "a": {
+        "top": 2176,
+        "height": 44,
+        "bottom": 2220,
+        "width": 830
+      },
+      "b": {
+        "top": 2316,
+        "height": 44,
+        "bottom": 2360,
+        "width": 830
+      },
+      "summary": {
+        "top": 2545,
+        "height": 81,
+        "bottom": 2626,
+        "width": 864
+      },
+      "table": {
+        "top": 2509,
+        "height": 367,
+        "bottom": 2876,
+        "width": 864
+      },
+      "chart": {
+        "top": 3006,
+        "height": 369,
+        "bottom": 3375,
+        "width": 640
+      },
+      "tableDisclosure": {
+        "top": 3442,
+        "height": 49,
+        "bottom": 3491,
+        "width": 864
+      },
+      "assumptions": {
+        "top": 3515,
+        "height": 287,
+        "bottom": 3802,
+        "width": 864
+      },
+      "interpretation": {
+        "top": 3834,
+        "height": 370,
+        "bottom": 4203,
+        "width": 864
+      },
+      "mainLength": {
+        "top": 74,
+        "height": 8261,
+        "bottom": 8335,
+        "width": 950
+      },
+      "progress": {
+        "top": 8144,
+        "height": 20,
+        "bottom": 8164,
+        "width": 20
+      },
+      "labels": [
+        "Terms to know",
+        "What do you expect?",
+        "Receptor explorer",
+        "Selected responses",
+        "What this model assumes",
+        "What do the results mean?",
+        "Different receptors, different tissues",
+        "One message, many processes; one effect, many messages",
+        "Try a new case",
+        "Key takeaway",
+        "Evidence and limitations",
+        "Evidence 1 · established mechanism",
+        "Evidence 2 · established mechanism",
+        "Evidence 3 · supported finding",
+        "Further reading",
+        "Private notes (optional)"
+      ]
+    }
+  }
+]

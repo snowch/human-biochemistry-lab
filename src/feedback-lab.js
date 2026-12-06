@@ -1,5 +1,5 @@
 import {
-  compareFeedback, resetFeedback, formatIndex, LAST_STEP, DISTURBANCE_STEP, REFERENCE_STEP, STRENGTHS,
+  compareFeedback, resetFeedback, formatIndex, LAST_STEP, DISTURBANCE_STEP, REFERENCE_STEP,
 } from './feedback-model.mjs';
 
 const svgNS = 'http://www.w3.org/2000/svg';
@@ -63,8 +63,8 @@ function renderTable(table, rows) {
     const th = document.createElement('th');
     th.scope = 'row';
     th.textContent = row.step;
-    if (row.disturbance !== 0) th.textContent += ' (disturbance)';
-    if (row.step === REFERENCE_STEP && row.reference !== 0) th.textContent += ' (new reference)';
+    if (row.disturbance !== 0) th.setAttribute('aria-label', row.step + ' (disturbance)');
+    if (row.step === REFERENCE_STEP && row.reference !== 0) th.setAttribute('aria-label', row.step + ' (new reference)');
     if (row.disturbance !== 0 || (row.step === REFERENCE_STEP && row.reference !== 0)) tr.className = 'feedback-event-row';
     tr.append(th);
     for (const key of ['reference', 'disturbance', 'A', 'B']) {
@@ -82,103 +82,126 @@ function mount(host, sequence) {
   const id = 'feedback-' + sequence;
   const root = document.createElement('div');
   root.className = 'feedback-explorer';
+  const lessonId = host.dataset.lessonId;
+  const storageKey = lessonId ? `human-biochemistry-lab:explorer:v1:feedback:${lessonId}` : null;
   root.innerHTML = `
-    <p class="feedback-badge">Interactive model · fictional values</p>
-    <p>Two fictional systems start at level zero and reference zero. Compare how they respond to the same one-time disturbance by changing Scenario B. An index can be above or below zero; these values are not measured concentrations, temperatures, or other bodily quantities.</p>
-    <fieldset class="feedback-controls">
-      <legend>Shared model inputs</legend>
-      <div class="feedback-control-grid">
-        <div class="feedback-control">
-          <label for="${id}-disturbance">Disturbance direction</label>
-          <select id="${id}-disturbance" data-feedback-input="disturbance" aria-describedby="${id}-disturbance-note">
-            <option value="4">Up (+4 index)</option>
-            <option value="-4">Down (−4 index)</option>
-          </select>
-          <small id="${id}-disturbance-note">Applied once, at step ${DISTURBANCE_STEP}, in both scenarios.</small>
-        </div>
-        <div class="feedback-control">
-          <label for="${id}-reference">Reference change at step ${REFERENCE_STEP}</label>
-          <select id="${id}-reference" data-feedback-input="referenceChange" aria-describedby="${id}-reference-note">
-            <option value="0">No change (0)</option>
-            <option value="2">Up to +2 index</option>
-            <option value="-2">Down to −2 index</option>
-          </select>
-          <small id="${id}-reference-note">Both scenarios share this reference.</small>
-        </div>
-      </div>
-    </fieldset>
-    <div class="feedback-scenarios">
-      <div class="feedback-scenario-card">
-        <h3><span class="feedback-key-a" aria-hidden="true"></span> Scenario A · fixed comparison</h3>
-        <p>Weak feedback, no delay. This scenario changes only when you change the shared disturbance or reference.</p>
-      </div>
-      <fieldset class="feedback-controls feedback-scenario-card">
-        <legend><span class="feedback-key-b" aria-hidden="true"></span> Scenario B · your comparison</legend>
-        <div class="feedback-control">
-          <label for="${id}-strength">Scenario B feedback strength</label>
-          <select id="${id}-strength" data-feedback-input="strength">
-            <option value="off">Off (0)</option>
-            <option value="weak">Weak (0.25)</option>
-            <option value="strong">Strong (0.60)</option>
-          </select>
-        </div>
-        <div class="feedback-control">
-          <label for="${id}-delay">Scenario B delay</label>
-          <select id="${id}-delay" data-feedback-input="delay" aria-describedby="${id}-delay-note">
-            <option value="0">No delay (0 steps)</option>
-            <option value="1">1 step</option>
-            <option value="2">2 steps</option>
-          </select>
-          <small id="${id}-delay-note">Delay means correcting using an older difference between level and reference.</small>
+    <p class="feedback-purpose"><strong>Explore your own comparison.</strong> Does stronger correction necessarily bring a level closer to its reference sooner when there is a delay? Keep the disturbance and reference fixed while comparing strength or delay. Choose a different direction or reference change to see whether your comparison still holds.</p>
+    <p class="feedback-caveat">Fictional signed model indices and update steps, not bodily measurements or predictions.</p>
+    <div class="feedback-workspace">
+      <fieldset class="feedback-controls">
+        <legend>Choose model inputs</legend>
+        <p class="feedback-fixed"><span class="feedback-key-a" aria-hidden="true"></span> A is fixed: weak feedback, no delay. Choose B's feedback; both share the disturbance and reference.</p>
+        <div class="feedback-control-grid">
+          <div class="feedback-control">
+            <label for="${id}-disturbance">Disturbance direction</label>
+            <select id="${id}-disturbance" data-feedback-input="disturbance" aria-describedby="${id}-events">
+              <option value="4">Up (+4)</option>
+              <option value="-4">Down (−4)</option>
+            </select>
+          </div>
+          <div class="feedback-control">
+            <label for="${id}-reference">Reference change</label>
+            <select id="${id}-reference" data-feedback-input="referenceChange" aria-label="Reference change at step ${REFERENCE_STEP}" aria-describedby="${id}-events">
+              <option value="0">None (0)</option>
+              <option value="2">Up (+2)</option>
+              <option value="-2">Down (−2)</option>
+            </select>
+          </div>
+          <div class="feedback-control">
+            <label for="${id}-strength">B feedback strength</label>
+            <select id="${id}-strength" data-feedback-input="strength" aria-label="Scenario B feedback strength">
+              <option value="off">Off (0)</option>
+              <option value="weak">Weak (0.25)</option>
+              <option value="strong">Strong (0.60)</option>
+            </select>
+          </div>
+          <div class="feedback-control">
+            <label for="${id}-delay">B delay</label>
+            <select id="${id}-delay" data-feedback-input="delay" aria-label="Scenario B delay">
+              <option value="0">0 steps</option>
+              <option value="1">1 step</option>
+              <option value="2">2 steps</option>
+            </select>
+          </div>
         </div>
       </fieldset>
-    </div>
-    <button type="button" data-feedback-reset>Reset model</button>
-    <div class="feedback-result">
-      <h3>Compare the responses</h3>
-      <p class="feedback-selected-summary" data-feedback-summary role="status" aria-live="polite" aria-atomic="true"></p>
-      <figure class="feedback-figure">
-        <figcaption><strong>Level and reference over model time</strong><br>One step is an iteration of the model, not a minute or other real time interval.</figcaption>
-        <div class="feedback-legend" aria-hidden="true">
-          <span><span class="feedback-key-a"></span> Scenario A (solid)</span>
-          <span><span class="feedback-key-b"></span> Scenario B (dashed)</span>
-          <span><span class="feedback-key-reference"></span> Reference (dotted)</span>
-        </div>
-        <svg data-feedback-chart class="feedback-chart" viewBox="0 0 440 254" role="img" aria-labelledby="${id}-chart-title ${id}-chart-desc"></svg>
-        <p class="feedback-note" data-feedback-events></p>
-        <p class="feedback-note">The lines join calculated steps to guide the eye; they are not continuous measurements. Lines can overlap when model levels match.</p>
-      </figure>
-      <details data-feedback-table>
-        <summary>Read all calculated values as a table</summary>
-        <p>The table displays each plotted data point and the shared disturbance. Values are rounded to two decimal places; 0.00 may be a small nonzero value.</p>
-        <div class="feedback-table-wrap" tabindex="0" role="region" aria-label="Feedback model values table">
-          <table>
-            <caption>Calculated levels at every model step (arbitrary indices)</caption>
-            <thead><tr><th scope="col">Step</th><th scope="col">Reference</th><th scope="col">Disturbance</th><th scope="col">A level</th><th scope="col">B level</th></tr></thead>
-            <tbody data-feedback-values></tbody>
-          </table>
-        </div>
-      </details>
-      <div class="feedback-interpretation">
-        <h3>What to notice</h3>
-        <p data-feedback-overshoot></p>
-        <p data-feedback-reference></p>
+      <div class="feedback-result">
+        <p class="feedback-selected-summary" data-feedback-summary role="status" aria-live="polite" aria-atomic="true"></p>
+        <figure class="feedback-figure">
+          <figcaption>Level and reference over model time</figcaption>
+          <div class="feedback-legend" aria-hidden="true">
+            <span><span class="feedback-key-a"></span> A (solid)</span>
+            <span><span class="feedback-key-b"></span> B (dashed)</span>
+            <span><span class="feedback-key-reference"></span> Reference (dotted)</span>
+          </div>
+          <svg data-feedback-chart class="feedback-chart" viewBox="0 0 440 254" role="img" aria-labelledby="${id}-chart-title ${id}-chart-desc"></svg>
+          <p class="feedback-note" id="${id}-events" data-feedback-events></p>
+        </figure>
       </div>
     </div>
-    <div class="feedback-assumptions">
-      <h3>What this model assumes</h3>
+    <div class="feedback-reset"><button type="button" data-feedback-reset>Reset model</button></div>
+    <div class="feedback-interpretation">
+      <p data-feedback-overshoot></p>
+      <p data-feedback-reference></p>
+    </div>
+    <details data-feedback-table>
+      <summary>Read all calculated values as a table</summary>
+      <p>Each row is a calculated model step, not continuous data; plotted lines may overlap. Values are rounded to two decimal places; 0.00 may be a small nonzero value.</p>
+      <div class="feedback-table-wrap" tabindex="0" role="region" aria-label="Feedback model values table">
+        <table>
+          <caption>Every model step (arbitrary indices). Ref. = reference; pulse = one-time disturbance.</caption>
+          <thead><tr><th scope="col">Step</th><th scope="col">Ref.</th><th scope="col">Pulse</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+          <tbody data-feedback-values></tbody>
+        </table>
+      </div>
+    </details>
+    <details class="feedback-assumptions">
+      <summary>Model formula and assumptions</summary>
       <ul>
         <li>The system updates in steps. At each step, the next level equals the previous level minus feedback strength times the observed difference (level minus reference), plus the disturbance if it occurs at that step.</li>
         <li>Without delay, the model uses the previous step's difference. With delay, it uses the stored difference from one or two additional steps earlier. Before step zero, the stored difference is zero.</li>
         <li>The reference is prescribed. It may change at step ${REFERENCE_STEP}, but the model does not explain why a real system's regulated range might shift.</li>
         <li>These are abstract, signed model indices and simplified rules. Living systems have interacting signals, changing ranges, variable delays and many other influences. This model cannot predict a person's response, physical measurements, or clinical outcomes.</li>
       </ul>
-    </div>`;
+    </details>
+    <p class="feedback-storage" data-explorer-storage>Fictional settings are kept in this tab’s browser session, when storage is available. Reset clears this explorer.</p>`;
 
   const inputs = Object.fromEntries([...root.querySelectorAll('[data-feedback-input]')].map(el => [el.dataset.feedbackInput, el]));
   const plot = root.querySelector('[data-feedback-chart]');
   const table = root.querySelector('[data-feedback-values]');
-  function render() {
+  const storageNote = root.querySelector('[data-explorer-storage]');
+
+  function storageUnavailable() {
+    storageNote.textContent = 'Settings cannot be restored after leaving or reloading this page. Reset still works here.';
+  }
+
+  function savedSettings() {
+    if (!storageKey) return resetFeedback();
+    let raw;
+    try { raw = sessionStorage.getItem(storageKey); }
+    catch { storageUnavailable(); return resetFeedback(); }
+    if (raw === null) return resetFeedback();
+    try {
+      const stored = JSON.parse(raw);
+      if (!stored || Object.keys(stored).length !== 4) throw new TypeError('Invalid stored feedback settings');
+      return compareFeedback(stored).settings;
+    } catch {
+      try { sessionStorage.removeItem(storageKey); } catch { storageUnavailable(); }
+      return resetFeedback();
+    }
+  }
+
+  function persist(settings) {
+    if (!storageKey) return;
+    try {
+      if (settings === null) sessionStorage.removeItem(storageKey);
+      else sessionStorage.setItem(storageKey, JSON.stringify({
+        disturbance: settings.disturbance, referenceChange: settings.referenceChange,
+        strength: settings.strength, delay: settings.delay,
+      }));
+    } catch { storageUnavailable(); }
+  }
+  function render(save = true) {
     const settings = {
       disturbance: Number(inputs.disturbance.value),
       referenceChange: Number(inputs.referenceChange.value),
@@ -190,7 +213,7 @@ function mount(host, sequence) {
     const distance = key => formatIndex(Math.abs(last[key] - last.reference));
     const delayLabel = settings.delay === 0 ? 'no delay' : settings.delay + '-step delay';
     root.querySelector('[data-feedback-summary]').textContent =
-      `Scenario B: ${titleCase(settings.strength)} feedback, ${delayLabel}. At step ${LAST_STEP}, distance from the reference: A ${distance('A')}, B ${distance('B')}. These are rounded model indices.`;
+      `B: ${titleCase(settings.strength)}, ${delayLabel}. Distance from reference at step ${LAST_STEP}: A ${distance('A')}, B ${distance('B')} (rounded).`;
     root.querySelector('[data-feedback-events]').textContent =
       `Disturbance: ${signed(settings.disturbance)} at step ${DISTURBANCE_STEP}. Reference: ${settings.referenceChange === 0 ? 'fixed at 0' : '0 until step ' + REFERENCE_STEP + ', then ' + signed(settings.referenceChange)}.`;
     const crossed = overshoot(rows, 'B', settings);
@@ -210,15 +233,21 @@ function mount(host, sequence) {
         : 'The reference moves during this run. The level need not jump with it; the model applies correction according to an observed difference. Compare distance from the new reference, rather than insisting on a return to zero.';
     draw(plot, id, rows, settings);
     renderTable(table, rows);
+    if (save) persist(settings);
   }
-  function reset() {
-    for (const [key, value] of Object.entries(resetFeedback())) inputs[key].value = value;
-    render();
+  function setInputs(settings) {
+    for (const [key, value] of Object.entries(settings)) inputs[key].value = value;
+    render(false);
   }
 
-  for (const input of Object.values(inputs)) input.addEventListener('change', render);
+  function reset() {
+    persist(null);
+    setInputs(resetFeedback());
+  }
+
+  for (const input of Object.values(inputs)) input.addEventListener('change', () => render());
   root.querySelector('[data-feedback-reset]').addEventListener('click', reset);
-  reset();
+  setInputs(savedSettings());
   host.replaceChildren(root);
   host.dataset.feedbackMounted = 'true';
 }

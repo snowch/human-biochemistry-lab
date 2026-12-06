@@ -1,0 +1,48 @@
+{
+  "main": {
+    "top": 182,
+    "bottom": 9186,
+    "height": 9005
+  },
+  "prediction": {
+    "top": 2176,
+    "bottom": 2911,
+    "height": 735
+  },
+  "investigation": {
+    "top": 2943,
+    "bottom": 5948,
+    "height": 3005
+  },
+  "worked": {
+    "top": 3172,
+    "bottom": 5948,
+    "height": 2776
+  },
+  "interpretation": {
+    "top": 5969,
+    "bottom": 6557,
+    "height": 588
+  },
+  "check": {
+    "top": 6589,
+    "bottom": 7299,
+    "height": 710
+  },
+  "completion": {
+    "top": 7570,
+    "bottom": 7665,
+    "height": 95
+  },
+  "evidence": {
+    "top": 7896,
+    "bottom": 8538,
+    "height": 641
+  },
+  "keyTable": {
+    "top": 3296,
+    "bottom": 3531,
+    "height": 235
+  },
+  "overflow": 0
+}

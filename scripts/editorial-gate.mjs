@@ -15,6 +15,7 @@ export const reviewerType = 'Independent Codex scientific editorial agent';
 // Add future scientifically relevant model/lab files here when introducing them.
 export const reviewSourcePaths = Object.freeze([
   'scripts/build.mjs',
+  'scripts/worked-cases.mjs',
   'src/communication-diagram.svg',
   'src/receptor-lab.js',
   'src/receptor-model.mjs',

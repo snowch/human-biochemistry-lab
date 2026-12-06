@@ -1,0 +1,985 @@
+{
+  "result": [
+    {
+      "id": "how-a-signal-reaches-a-cell",
+      "type": "receptor",
+      "width": 320,
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "overflow": 0,
+      "mainHeight": 14650,
+      "firstControl": {
+        "top": 3623,
+        "bottom": 3667,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 3989,
+        "bottom": 4033,
+        "height": 44
+      },
+      "summary": {
+        "top": 4247,
+        "bottom": 4413,
+        "height": 167
+      },
+      "chart": {
+        "top": 4987,
+        "bottom": 5151,
+        "height": 164
+      },
+      "prediction": {
+        "top": 2097,
+        "bottom": 2797,
+        "height": 700
+      },
+      "investigation": {
+        "top": 2829,
+        "bottom": 6057,
+        "height": 3228
+      },
+      "interpretation": {
+        "top": 6089,
+        "bottom": 6846,
+        "height": 757
+      },
+      "evidence": {
+        "top": 9430,
+        "bottom": 13267,
+        "height": 3837
+      },
+      "completion": {
+        "top": 14528,
+        "bottom": 14714,
+        "height": 187
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 3,
+      "modelTextWords": 290
+    },
+    {
+      "id": "receptors-and-target-cells",
+      "type": "receptor",
+      "width": 320,
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "overflow": 0,
+      "mainHeight": 13862,
+      "firstControl": {
+        "top": 3564,
+        "bottom": 3608,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 3930,
+        "bottom": 3974,
+        "height": 44
+      },
+      "summary": {
+        "top": 4188,
+        "bottom": 4354,
+        "height": 167
+      },
+      "chart": {
+        "top": 4928,
+        "bottom": 5092,
+        "height": 164
+      },
+      "prediction": {
+        "top": 2124,
+        "bottom": 2738,
+        "height": 615
+      },
+      "investigation": {
+        "top": 2770,
+        "bottom": 5998,
+        "height": 3228
+      },
+      "interpretation": {
+        "top": 6030,
+        "bottom": 6758,
+        "height": 728
+      },
+      "evidence": {
+        "top": 9309,
+        "bottom": 12450,
+        "height": 3142
+      },
+      "completion": {
+        "top": 13740,
+        "bottom": 13926,
+        "height": 187
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 3,
+      "modelTextWords": 290
+    },
+    {
+      "id": "homeostasis",
+      "type": "feedback",
+      "width": 320,
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "overflow": 0,
+      "mainHeight": 14191,
+      "firstControl": {
+        "top": 3901,
+        "bottom": 3945,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 4598,
+        "bottom": 4642,
+        "height": 44
+      },
+      "summary": {
+        "top": 4855,
+        "bottom": 5022,
+        "height": 167
+      },
+      "chart": {
+        "top": 5294,
+        "bottom": 5459,
+        "height": 164
+      },
+      "prediction": {
+        "top": 2054,
+        "bottom": 2925,
+        "height": 871
+      },
+      "investigation": {
+        "top": 2957,
+        "bottom": 7099,
+        "height": 4141
+      },
+      "interpretation": {
+        "top": 7131,
+        "bottom": 7945,
+        "height": 814
+      },
+      "evidence": {
+        "top": 10381,
+        "bottom": 12804,
+        "height": 2423
+      },
+      "completion": {
+        "top": 14094,
+        "bottom": 14280,
+        "height": 187
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 4,
+      "modelTextWords": 450
+    },
+    {
+      "id": "delays-and-changing-baselines",
+      "type": "feedback",
+      "width": 320,
+      "viewport": {
+        "w": 320,
+        "h": 780
+      },
+      "overflow": 0,
+      "mainHeight": 16456,
+      "firstControl": {
+        "top": 3915,
+        "bottom": 3959,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 4612,
+        "bottom": 4656,
+        "height": 44
+      },
+      "summary": {
+        "top": 4869,
+        "bottom": 5036,
+        "height": 167
+      },
+      "chart": {
+        "top": 5308,
+        "bottom": 5472,
+        "height": 164
+      },
+      "prediction": {
+        "top": 2097,
+        "bottom": 2939,
+        "height": 843
+      },
+      "investigation": {
+        "top": 2971,
+        "bottom": 7113,
+        "height": 4141
+      },
+      "interpretation": {
+        "top": 7145,
+        "bottom": 8015,
+        "height": 871
+      },
+      "evidence": {
+        "top": 10940,
+        "bottom": 15069,
+        "height": 4129
+      },
+      "completion": {
+        "top": 16358,
+        "bottom": 16545,
+        "height": 187
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 4,
+      "modelTextWords": 450
+    },
+    {
+      "id": "how-a-signal-reaches-a-cell",
+      "type": "receptor",
+      "width": 390,
+      "viewport": {
+        "w": 390,
+        "h": 780
+      },
+      "overflow": 0,
+      "mainHeight": 12414,
+      "firstControl": {
+        "top": 3060,
+        "bottom": 3104,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 3340,
+        "bottom": 3384,
+        "height": 44
+      },
+      "summary": {
+        "top": 3569,
+        "bottom": 3707,
+        "height": 138
+      },
+      "chart": {
+        "top": 4173,
+        "bottom": 4377,
+        "height": 204
+      },
+      "prediction": {
+        "top": 1755,
+        "bottom": 2376,
+        "height": 621
+      },
+      "investigation": {
+        "top": 2408,
+        "bottom": 5143,
+        "height": 2735
+      },
+      "interpretation": {
+        "top": 5175,
+        "bottom": 5791,
+        "height": 616
+      },
+      "evidence": {
+        "top": 8019,
+        "bottom": 11306,
+        "height": 3287
+      },
+      "completion": {
+        "top": 12317,
+        "bottom": 12503,
+        "height": 187
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 3,
+      "modelTextWords": 290
+    },
+    {
+      "id": "receptors-and-target-cells",
+      "type": "receptor",
+      "width": 390,
+      "viewport": {
+        "w": 390,
+        "h": 780
+      },
+      "overflow": 0,
+      "mainHeight": 11475,
+      "firstControl": {
+        "top": 2946,
+        "bottom": 2990,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 3226,
+        "bottom": 3270,
+        "height": 44
+      },
+      "summary": {
+        "top": 3455,
+        "bottom": 3593,
+        "height": 138
+      },
+      "chart": {
+        "top": 4059,
+        "bottom": 4263,
+        "height": 204
+      },
+      "prediction": {
+        "top": 1755,
+        "bottom": 2262,
+        "height": 507
+      },
+      "investigation": {
+        "top": 2294,
+        "bottom": 5029,
+        "height": 2735
+      },
+      "interpretation": {
+        "top": 5061,
+        "bottom": 5649,
+        "height": 588
+      },
+      "evidence": {
+        "top": 7718,
+        "bottom": 10338,
+        "height": 2620
+      },
+      "completion": {
+        "top": 11377,
+        "bottom": 11564,
+        "height": 187
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 3,
+      "modelTextWords": 290
+    },
+    {
+      "id": "homeostasis",
+      "type": "feedback",
+      "width": 390,
+      "viewport": {
+        "w": 390,
+        "h": 780
+      },
+      "overflow": 0,
+      "mainHeight": 11700,
+      "firstControl": {
+        "top": 3237,
+        "bottom": 3281,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 3806,
+        "bottom": 3850,
+        "height": 44
+      },
+      "summary": {
+        "top": 4042,
+        "bottom": 4180,
+        "height": 138
+      },
+      "chart": {
+        "top": 4361,
+        "bottom": 4566,
+        "height": 205
+      },
+      "prediction": {
+        "top": 1726,
+        "bottom": 2404,
+        "height": 678
+      },
+      "investigation": {
+        "top": 2436,
+        "bottom": 5898,
+        "height": 3462
+      },
+      "interpretation": {
+        "top": 5930,
+        "bottom": 6575,
+        "height": 645
+      },
+      "evidence": {
+        "top": 8614,
+        "bottom": 10564,
+        "height": 1950
+      },
+      "completion": {
+        "top": 11603,
+        "bottom": 11789,
+        "height": 187
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 4,
+      "modelTextWords": 450
+    },
+    {
+      "id": "delays-and-changing-baselines",
+      "type": "feedback",
+      "width": 390,
+      "viewport": {
+        "w": 390,
+        "h": 780
+      },
+      "overflow": 0,
+      "mainHeight": 13807,
+      "firstControl": {
+        "top": 3446,
+        "bottom": 3490,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 4015,
+        "bottom": 4059,
+        "height": 44
+      },
+      "summary": {
+        "top": 4250,
+        "bottom": 4388,
+        "height": 138
+      },
+      "chart": {
+        "top": 4570,
+        "bottom": 4775,
+        "height": 205
+      },
+      "prediction": {
+        "top": 1878,
+        "bottom": 2613,
+        "height": 735
+      },
+      "investigation": {
+        "top": 2645,
+        "bottom": 6107,
+        "height": 3462
+      },
+      "interpretation": {
+        "top": 6139,
+        "bottom": 6812,
+        "height": 673
+      },
+      "evidence": {
+        "top": 9238,
+        "bottom": 12670,
+        "height": 3432
+      },
+      "completion": {
+        "top": 13709,
+        "bottom": 13896,
+        "height": 187
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 4,
+      "modelTextWords": 450
+    },
+    {
+      "id": "how-a-signal-reaches-a-cell",
+      "type": "receptor",
+      "width": 820,
+      "viewport": {
+        "w": 820,
+        "h": 900
+      },
+      "overflow": 0,
+      "mainHeight": 8769,
+      "firstControl": {
+        "top": 2068,
+        "bottom": 2112,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 2349,
+        "bottom": 2393,
+        "height": 44
+      },
+      "summary": {
+        "top": 2578,
+        "bottom": 2659,
+        "height": 81
+      },
+      "chart": {
+        "top": 3038,
+        "bottom": 3407,
+        "height": 369
+      },
+      "prediction": {
+        "top": 1177,
+        "bottom": 1583,
+        "height": 407
+      },
+      "investigation": {
+        "top": 1615,
+        "bottom": 3834,
+        "height": 2219
+      },
+      "interpretation": {
+        "top": 3866,
+        "bottom": 4226,
+        "height": 360
+      },
+      "evidence": {
+        "top": 5663,
+        "bottom": 7989,
+        "height": 2325
+      },
+      "completion": {
+        "top": 8698,
+        "bottom": 8780,
+        "height": 82
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 3,
+      "modelTextWords": 290
+    },
+    {
+      "id": "receptors-and-target-cells",
+      "type": "receptor",
+      "width": 820,
+      "viewport": {
+        "w": 820,
+        "h": 900
+      },
+      "overflow": 0,
+      "mainHeight": 8187,
+      "firstControl": {
+        "top": 2094,
+        "bottom": 2138,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 2375,
+        "bottom": 2419,
+        "height": 44
+      },
+      "summary": {
+        "top": 2604,
+        "bottom": 2685,
+        "height": 81
+      },
+      "chart": {
+        "top": 3064,
+        "bottom": 3433,
+        "height": 369
+      },
+      "prediction": {
+        "top": 1203,
+        "bottom": 1610,
+        "height": 407
+      },
+      "investigation": {
+        "top": 1642,
+        "bottom": 3860,
+        "height": 2219
+      },
+      "interpretation": {
+        "top": 3892,
+        "bottom": 4224,
+        "height": 332
+      },
+      "evidence": {
+        "top": 5560,
+        "bottom": 7407,
+        "height": 1847
+      },
+      "completion": {
+        "top": 8117,
+        "bottom": 8199,
+        "height": 82
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 3,
+      "modelTextWords": 290
+    },
+    {
+      "id": "homeostasis",
+      "type": "feedback",
+      "width": 820,
+      "viewport": {
+        "w": 820,
+        "h": 900
+      },
+      "overflow": 0,
+      "mainHeight": 7906,
+      "firstControl": {
+        "top": 2164,
+        "bottom": 2208,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 2441,
+        "bottom": 2485,
+        "height": 44
+      },
+      "summary": {
+        "top": 2677,
+        "bottom": 2758,
+        "height": 81
+      },
+      "chart": {
+        "top": 2877,
+        "bottom": 3270,
+        "height": 393
+      },
+      "prediction": {
+        "top": 1208,
+        "bottom": 1644,
+        "height": 435
+      },
+      "investigation": {
+        "top": 1676,
+        "bottom": 4064,
+        "height": 2389
+      },
+      "interpretation": {
+        "top": 4096,
+        "bottom": 4456,
+        "height": 360
+      },
+      "evidence": {
+        "top": 5792,
+        "bottom": 7126,
+        "height": 1334
+      },
+      "completion": {
+        "top": 7835,
+        "bottom": 7917,
+        "height": 82
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 4,
+      "modelTextWords": 450
+    },
+    {
+      "id": "delays-and-changing-baselines",
+      "type": "feedback",
+      "width": 820,
+      "viewport": {
+        "w": 820,
+        "h": 900
+      },
+      "overflow": 0,
+      "mainHeight": 9298,
+      "firstControl": {
+        "top": 2192,
+        "bottom": 2236,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 2470,
+        "bottom": 2514,
+        "height": 44
+      },
+      "summary": {
+        "top": 2705,
+        "bottom": 2786,
+        "height": 81
+      },
+      "chart": {
+        "top": 2906,
+        "bottom": 3299,
+        "height": 393
+      },
+      "prediction": {
+        "top": 1208,
+        "bottom": 1672,
+        "height": 464
+      },
+      "investigation": {
+        "top": 1704,
+        "bottom": 4093,
+        "height": 2389
+      },
+      "interpretation": {
+        "top": 4125,
+        "bottom": 4542,
+        "height": 417
+      },
+      "evidence": {
+        "top": 6065,
+        "bottom": 8518,
+        "height": 2453
+      },
+      "completion": {
+        "top": 9227,
+        "bottom": 9309,
+        "height": 82
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 4,
+      "modelTextWords": 450
+    },
+    {
+      "id": "how-a-signal-reaches-a-cell",
+      "type": "receptor",
+      "width": 1440,
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflow": 0,
+      "mainHeight": 8734,
+      "firstControl": {
+        "top": 2003,
+        "bottom": 2047,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 2283,
+        "bottom": 2327,
+        "height": 44
+      },
+      "summary": {
+        "top": 2512,
+        "bottom": 2593,
+        "height": 81
+      },
+      "chart": {
+        "top": 2973,
+        "bottom": 3342,
+        "height": 369
+      },
+      "prediction": {
+        "top": 1141,
+        "bottom": 1566,
+        "height": 425
+      },
+      "investigation": {
+        "top": 1598,
+        "bottom": 3769,
+        "height": 2171
+      },
+      "interpretation": {
+        "top": 3801,
+        "bottom": 4142,
+        "height": 341
+      },
+      "evidence": {
+        "top": 5570,
+        "bottom": 7857,
+        "height": 2288
+      },
+      "completion": {
+        "top": 8586,
+        "bottom": 8668,
+        "height": 82
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 3,
+      "modelTextWords": 290
+    },
+    {
+      "id": "receptors-and-target-cells",
+      "type": "receptor",
+      "width": 1440,
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflow": 0,
+      "mainHeight": 8123,
+      "firstControl": {
+        "top": 2003,
+        "bottom": 2047,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 2283,
+        "bottom": 2327,
+        "height": 44
+      },
+      "summary": {
+        "top": 2512,
+        "bottom": 2593,
+        "height": 81
+      },
+      "chart": {
+        "top": 2973,
+        "bottom": 3342,
+        "height": 369
+      },
+      "prediction": {
+        "top": 1141,
+        "bottom": 1566,
+        "height": 425
+      },
+      "investigation": {
+        "top": 1598,
+        "bottom": 3769,
+        "height": 2171
+      },
+      "interpretation": {
+        "top": 3801,
+        "bottom": 4113,
+        "height": 313
+      },
+      "evidence": {
+        "top": 5468,
+        "bottom": 7246,
+        "height": 1778
+      },
+      "completion": {
+        "top": 7974,
+        "bottom": 8056,
+        "height": 82
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 3,
+      "modelTextWords": 290
+    },
+    {
+      "id": "homeostasis",
+      "type": "feedback",
+      "width": 1440,
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflow": 0,
+      "mainHeight": 7926,
+      "firstControl": {
+        "top": 2128,
+        "bottom": 2172,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 2406,
+        "bottom": 2450,
+        "height": 44
+      },
+      "summary": {
+        "top": 2641,
+        "bottom": 2722,
+        "height": 81
+      },
+      "chart": {
+        "top": 2842,
+        "bottom": 3235,
+        "height": 393
+      },
+      "prediction": {
+        "top": 1174,
+        "bottom": 1627,
+        "height": 454
+      },
+      "investigation": {
+        "top": 1659,
+        "bottom": 3972,
+        "height": 2313
+      },
+      "interpretation": {
+        "top": 4004,
+        "bottom": 4345,
+        "height": 341
+      },
+      "evidence": {
+        "top": 5728,
+        "bottom": 7049,
+        "height": 1321
+      },
+      "completion": {
+        "top": 7778,
+        "bottom": 7860,
+        "height": 82
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 4,
+      "modelTextWords": 450
+    },
+    {
+      "id": "delays-and-changing-baselines",
+      "type": "feedback",
+      "width": 1440,
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "overflow": 0,
+      "mainHeight": 9042,
+      "firstControl": {
+        "top": 2102,
+        "bottom": 2146,
+        "height": 44
+      },
+      "lastControl": {
+        "top": 2380,
+        "bottom": 2424,
+        "height": 44
+      },
+      "summary": {
+        "top": 2615,
+        "bottom": 2696,
+        "height": 81
+      },
+      "chart": {
+        "top": 2815,
+        "bottom": 3209,
+        "height": 393
+      },
+      "prediction": {
+        "top": 1147,
+        "bottom": 1601,
+        "height": 454
+      },
+      "investigation": {
+        "top": 1633,
+        "bottom": 3946,
+        "height": 2313
+      },
+      "interpretation": {
+        "top": 3978,
+        "bottom": 4319,
+        "height": 341
+      },
+      "evidence": {
+        "top": 5803,
+        "bottom": 8165,
+        "height": 2362
+      },
+      "completion": {
+        "top": 8894,
+        "bottom": 8976,
+        "height": 82
+      },
+      "hostBorder": "0px",
+      "innerBorder": "0px",
+      "nativeInputs": 4,
+      "modelTextWords": 450
+    }
+  ],
+  "sampledAt20": [
+    "00.000.00",
+    "22.502.50",
+    "43.333.33",
+    "104.174.17",
+    "20 (selected)4.554.55"
+  ],
+  "sampledAt16": [
+    "00.000.00",
+    "22.502.50",
+    "43.333.33",
+    "104.174.17",
+    "16 (selected)4.444.44",
+    "204.554.55"
+  ],
+  "restoration": {
+    "predictionSelected": 0,
+    "strength": "strong",
+    "delay": "2",
+    "markedRead": true
+  }
+}

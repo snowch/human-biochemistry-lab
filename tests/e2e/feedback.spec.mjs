@@ -14,7 +14,8 @@ test('all four Biological regulation lessons have distinct active tasks and clai
   for (const lesson of lessons) {
     expect((await page.goto(path(lesson))).status()).toBe(200);
     await expect(page.locator('main').getByRole('heading',{name:lesson.title,exact:true,level:1})).toBeVisible();
-    await expect(page.locator('[data-feedback-lab]')).toHaveAttribute('data-feedback-mounted','true');
+    await expect(page.locator('[data-worked-case]')).toBeVisible();
+    await expect(page.locator('#investigation [data-feedback-lab], #investigation select')).toHaveCount(0);
     await expect(page.locator('[data-receptor-lab]')).toHaveCount(0);
     await expect(page.getByText(lesson.lab.prompt,{exact:true})).toBeVisible();
     expect(prompts.has(lesson.lab.prompt)).toBeFalsy();
@@ -36,7 +37,8 @@ test('all four Biological regulation lessons have distinct active tasks and clai
 });
 
 test('feedback inputs change the plotted comparison and all 25 displayed rows agree with model', async ({page}) => {
-  await page.goto(path(lessons[0]));
+  await page.goto(path(lessons[3]));
+  await page.locator('.optional-exploration > summary').click();
   const lab=page.locator('[data-feedback-lab]');
   await expect(lab).toHaveAttribute('data-feedback-mounted','true');
   const table=lab.locator('[data-feedback-table]');
@@ -72,39 +74,58 @@ test('feedback inputs change the plotted comparison and all 25 displayed rows ag
   await expect(lab.locator('[data-feedback-summary]')).toBeVisible();
 });
 
-test('every non-JavaScript feedback case is computed from the same model', async ({browser}) => {
-  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:360,height:780}});
-  let count=0;
-  try {
-    const page=await ctx.newPage();
-    for (const lesson of lessons) {
-      await page.goto('http://127.0.0.1:4173/human-biochemistry-lab/'+path(lesson));
-      const fallback=page.locator('[data-feedback-fallback]');
-      await expect(fallback).toBeVisible();
-      await expect(fallback).toContainText('arbitrary model indices');
-      const cases=fallback.locator('[data-feedback-fallback-case]');
-      for(const section of await cases.all()) {
-        count++;
-        if(!(await section.evaluate(el=>el.open))) await section.locator('summary').click();
-        const settings=JSON.parse(await section.getAttribute('data-feedback-settings'));
-        const {rows}=compareFeedback(settings);
-        for (const step of [0,3,4,6,7,8,9,12,13,24]) {
-          const row=section.locator('[data-feedback-fallback-step="'+step+'"]');
-          await expect(row.locator('td')).toHaveText(['reference','disturbance','A','B'].map(key=>formatIndex(rows[step][key])));
+test('every directly presented feedback case is computed from the same model with or without JS', async ({browser}) => {
+  for (const javaScriptEnabled of [false,true]) {
+    const ctx=await browser.newContext({javaScriptEnabled,viewport:{width:360,height:780}});
+    let count=0;
+    try {
+      const page=await ctx.newPage();
+      for (const lesson of lessons) {
+        await page.goto('http://127.0.0.1:4173/human-biochemistry-lab/'+path(lesson));
+        const worked=page.locator('[data-worked-case]');
+        await expect(worked).toBeVisible();
+        await expect(worked).toContainText('arbitrary model numbers');
+        const keyRows=worked.locator('[data-feedback-key-case]');
+        const expectedKeyCount=lesson.id==='delays-and-changing-baselines'?2:lesson.id==='adaptation-and-recovery'?3:0;
+        await expect(keyRows).toHaveCount(expectedKeyCount);
+        for (const keyRow of await keyRows.all()){
+          const settings=JSON.parse(await keyRow.getAttribute('data-feedback-settings'));
+          const step=Number(await keyRow.getAttribute('data-feedback-step'));
+          const r=compareFeedback(settings).rows[step];
+          await expect(keyRow).toBeVisible();
+          await expect(keyRow.locator('td')).toHaveText([formatIndex(r.reference),formatIndex(r.B)]);
         }
-        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+        const cases=worked.locator('[data-feedback-case]');
+        for (const section of await cases.all()) {
+          count++;
+          const settings=JSON.parse(await section.getAttribute('data-feedback-settings'));
+          const {rows}=compareFeedback(settings);
+          const keys=settings.referenceChange?['reference','A','B']:['A','B'];
+          const selected=section.locator('.worked-table').first();
+          await expect(selected).toBeVisible();
+          const steps=await selected.locator('[data-feedback-step]').evaluateAll(rs=>rs.map(r=>Number(r.dataset.feedbackStep)));
+          expect(steps.length).toBeGreaterThan(1);
+          for (const step of steps) await expect(selected.locator('[data-feedback-step="'+step+'"] td')).toHaveText(keys.map(key=>formatIndex(rows[step][key])));
+          await section.locator('.worked-details > summary').click();
+          const full=section.locator('.worked-details [data-feedback-step]');
+          await expect(full).toHaveCount(25);
+          for(const step of [0,3,4,8,12,24]) await expect(section.locator('.worked-details [data-feedback-step="'+step+'"] td')).toHaveText(keys.map(key=>formatIndex(rows[step][key])));
+          expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBeTruthy();
+          await section.locator('.worked-details > summary').click();
+        }
+        await expect(page.locator('#investigation [data-feedback-input]')).toHaveCount(0);
       }
-      await expect(page.locator('[data-feedback-input]')).toHaveCount(0);
-    }
-    expect(count).toBe(11);
-  } finally {await ctx.close();}
+      expect(count).toBe(11);
+    } finally {await ctx.close();}
+  }
 });
 
 for (const width of [360,800,1440]) {
   test('feedback explorer accessible and responsive at '+width+'px', async ({page}) => {
     await page.setViewportSize({width,height:900});
     if(width===800) await page.emulateMedia({colorScheme:'dark'});
-    await page.goto(path(lessons[2]));
+    await page.goto(path(lessons[3]));
+    await page.locator('.optional-exploration > summary').click();
     const lab=page.locator('[data-feedback-lab]');
     await expect(lab).toHaveAttribute('data-feedback-mounted','true');
     const table=lab.locator('[data-feedback-table]');
